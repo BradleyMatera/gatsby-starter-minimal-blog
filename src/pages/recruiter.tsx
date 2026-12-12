@@ -45,8 +45,8 @@ export default RecruiterPage;
 export const Head: HeadFC = () => {
   return (
     <Seo
-      title="Professional Experience | ERP Support Specialist"
-      description="Bradley Matera’s current role at Helm Group, AWS internship, open-source contributions, credentials and selected projects in cloud and application development."
+      title="Professional Experience | Software Developer"
+      description="Bradley Matera’s professional profile — currently ERP Support Specialist at Helm Group — covering an AWS internship, open-source contributions, credentials and selected projects in cloud and application development."
       pathname="/recruiter/"
     />
   );

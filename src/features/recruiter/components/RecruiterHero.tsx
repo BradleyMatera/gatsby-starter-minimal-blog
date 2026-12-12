@@ -9,10 +9,10 @@ const RecruiterHero: React.FC = () => (
       <span className="recruiter-hero__eyebrow">Professional profile</span>
       <h1 id="recruiter-heading" className="recruiter-hero__headline">
         Bradley Matera<br />
-        <span className="recruiter-title-accent">{CURRENT_ROLE.title}</span>
+        <span className="recruiter-title-accent">Software developer</span>
       </h1>
       <p className="recruiter-hero__subheadline">
-        {CURRENT_ROLE.org} · {CURRENT_ROLE.period}. My background spans SQL and reporting, application development, AWS, AI integrations and business operations.
+        Currently {CURRENT_ROLE.title} at {CURRENT_ROLE.org} ({CURRENT_ROLE.period}). My background spans SQL and reporting, application development, AWS, AI integrations and business operations.
       </p>
       <div className="recruiter-actions">
         <a href="#contact-cta" className="recruiter-btn recruiter-btn--secondary">Contact me</a>

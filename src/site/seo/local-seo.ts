@@ -1,4 +1,3 @@
-import { CURRENT_ROLE } from "../experience";
 import { PROFILE } from "../profile";
 
 export const SITE_URL = "https://bradleymatera.dev";
@@ -65,8 +64,8 @@ export const personSchema = {
   "@id": `${SITE_URL}/#person`,
   name: "Bradley Matera",
   url: `${SITE_URL}/about/`,
-  jobTitle: CURRENT_ROLE.title,
-  worksFor: { "@type": "Organization", name: CURRENT_ROLE.org },
+  jobTitle: "Web Developer",
+  worksFor: { "@id": `${SITE_URL}/#organization` },
   address: {
     "@type": "PostalAddress",
     addressLocality: "Durand",

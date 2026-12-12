@@ -1,6 +1,6 @@
 # Bradley Matera — Technology portfolio
 
-> ERP Support Specialist at Helm Group since September 2026. Background in business operations, enterprise applications, SQL reporting, application development, AWS and AI integrations.
+> Web developer in Durand, Illinois. Builds websites, tools, and cloud projects — for small businesses through Matera Digital and as personal R&D. Background in enterprise applications, SQL reporting, application development, AWS and AI integrations. Currently employed as an ERP Support Specialist at Helm Group since September 2026.
 
 - [Professional experience](https://bradleymatera.dev/recruiter/) — employment, volunteer contributions and credentials
 - [Technical projects](https://bradleymatera.dev/projects/)
