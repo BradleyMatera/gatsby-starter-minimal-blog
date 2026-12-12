@@ -271,6 +271,7 @@ const DemosIndex: React.FC = () => {
           ))}
         </tbody>
       </table></TableScroll>
+    </Section>
     <Section
       eyebrow="Sources"
       title="Sources and verification"
@@ -286,7 +287,6 @@ const DemosIndex: React.FC = () => {
           <li><Link to="/services/">Services</Link></li>
           <li><Link to="/pricing/">Pricing - published packages</Link></li>
       </ul>
-    </Section>
     </Section>
     </div>
   </Layout>

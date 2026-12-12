@@ -216,8 +216,9 @@ const ForBusinessPage = () => (
         <Link data-variant="primary" to="/contact/">Contact me</Link>
         <Link data-variant="ghost" to="/pricing/">See pricing</Link>
       </div>
+    </Section>
     <Section eyebrow="Quick answer" title="Is a freelancer the right fit for a small business website?">
-      <p className="direct-answer"><strong>Is a freelancer the right fit?</strong> For a focused small-business site with a clear scope, usually yes - direct communication, lower overhead, and one accountable person. Larger multi-channel campaigns or products needing several disciplines at once may suit an agency better.</p>
+      <p className="direct-answer"><strong>Usually, yes.</strong> For a focused small-business site with a clear scope - direct communication, lower overhead, and one accountable person. Larger multi-channel campaigns or products needing several disciplines at once may suit an agency better.</p>
     </Section>
 
     <Section
@@ -236,7 +237,6 @@ const ForBusinessPage = () => (
           <li><Link to="/service-scope/">Service Scope</Link></li>
           <li><Link to="/work/">Work - example builds</Link></li>
       </ul>
-    </Section>
     </Section>
   </Layout>
 );

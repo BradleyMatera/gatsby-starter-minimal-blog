@@ -268,6 +268,7 @@ const ExamplePage = () => (
         <Link data-variant="ghost" to="/services/local-seo/">Local SEO services</Link>
         <Link data-variant="ghost" to="/pricing/">See pricing</Link>
       </div>
+    </Section>
     <Section
       eyebrow="Sources"
       title="Sources and verification"
@@ -284,7 +285,6 @@ const ExamplePage = () => (
           <li><Link to="/work/">Work - all examples</Link></li>
           <li><Link to="/services/">Services</Link></li>
       </ul>
-    </Section>
     </Section>
     </div>
   </Layout>

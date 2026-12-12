@@ -33,6 +33,13 @@ const yearOf = (d: string) => {
   const parts = d.split(".");
   return parts.length === 3 && parts[2].length === 4 ? parts[2] : d.slice(0, 4);
 };
+const displayDate = (d: string) => {
+  const iso = isoDate(d);
+  const parsed = new Date(`${iso}T00:00:00`);
+  return Number.isNaN(parsed.getTime())
+    ? d
+    : parsed.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+};
 
 const Tag = ({ data, pageContext }: { data: TagData; pageContext: TagPageContext }) => {
   const { slug, name } = pageContext;
@@ -55,14 +62,14 @@ const Tag = ({ data, pageContext }: { data: TagData; pageContext: TagPageContext
           Posts tagged &ldquo;{tagName}&rdquo;
         </h1>
         <p className="direct-answer">
-          <strong>What is the {tagName} tag?</strong> The {tagName} tag collects {posts.length} {posts.length === 1 ? "article" : "articles"} from Bradley Matera&apos;s portfolio covering {tagName}-related topics in web development, cloud engineering, and AI. Each article includes real project examples, code snippets, and verification steps — not generic tutorials.
+          <strong>What is the {tagName} tag?</strong> The {tagName} tag collects {posts.length} {posts.length === 1 ? "article" : "articles"} from Bradley Matera&apos;s portfolio on {tagName}. Each piece is written from direct experience — real projects, debugging sessions, and documented fixes — with source links where claims can be checked.
         </p>
         <p>
-          {posts.length} {posts.length === 1 ? "article" : "articles"} spanning {mostRecent && oldest ? `${yearOf(oldest.date)}–${yearOf(mostRecent.date)}` : ""}. Written by Bradley Matera, a web developer in Durand, Illinois, serving Northwest Illinois with website design, SEO, and full-stack development. Last updated {mostRecent ? mostRecent.date : "recently"}.
+          {posts.length} {posts.length === 1 ? "article" : "articles"} spanning {mostRecent && oldest ? `${yearOf(oldest.date)}–${yearOf(mostRecent.date)}` : ""}. Written by Bradley Matera, a web developer in Durand, Illinois, serving Northwest Illinois with website design, SEO, and full-stack development. Last updated {mostRecent ? displayDate(mostRecent.date) : "recently"}.
         </p>
         <h2>What you&apos;ll find in these articles</h2>
         <p>
-          These {posts.length} {posts.length === 1 ? "article covers" : "articles cover"} {tagName}-related topics from a practical, hands-on perspective. Each piece is based on real projects, experiments, or problems I solved — not theoretical overviews. You&apos;ll find code examples, before-and-after comparisons, and specific tools or techniques that worked in practice.
+          These {posts.length} {posts.length === 1 ? "article covers" : "articles cover"} {tagName} from a practical, hands-on perspective. Most pieces come out of real projects or problems I worked through — what was tried, what broke, and what finally worked. Code and commands are included where the topic calls for them.
         </p>
         <h2>Articles in this tag — compare dates and read times</h2>
         <p>
@@ -81,7 +88,7 @@ const Tag = ({ data, pageContext }: { data: TagData; pageContext: TagPageContext
               {sortedPosts.map((post) => (
                 <tr key={post.slug} style={{ borderBottom: "1px solid var(--color-border, #e1e4e8)" }}>
                   <td style={{ padding: "0.75rem" }}><Link to={post.slug}>{post.title}</Link></td>
-                  <td style={{ padding: "0.75rem" }}><time dateTime={isoDate(post.date)}>{post.date}</time></td>
+                  <td style={{ padding: "0.75rem" }}><time dateTime={isoDate(post.date)}>{displayDate(post.date)}</time></td>
                   <td style={{ padding: "0.75rem" }}>{typeof post.timeToRead === "number" ? `${post.timeToRead} min` : "—"}</td>
                 </tr>
               ))}
@@ -91,9 +98,9 @@ const Tag = ({ data, pageContext }: { data: TagData; pageContext: TagPageContext
         <Listing posts={sortedPosts} showTags={false} />
         <h2>Key takeaways from these {posts.length} {posts.length === 1 ? "article" : "articles"}</h2>
         <ul>
-          <li>Each {tagName} article is written from direct experience — building, debugging, or researching real projects. Source code is linked where available.</li>
-          <li>Code examples are tested and verified before publishing. Where claims reference external documentation (e.g., Google Search guidelines, MDN), source links are included inline.</li>
-          <li>Articles are dated and updated when tools or best practices change — check the article date for context.</li>
+          <li>Each {tagName} article comes from direct experience — building, debugging, or documenting real work. Source code and primary references are linked where available.</li>
+          <li>Examples and commands reflect what ran in the actual project — not paraphrased tutorial code.</li>
+          <li>Articles are dated so you can judge how current the details are.</li>
           <li>Author: <Link to="/about/">Bradley Matera</Link>, a web developer in Durand, Illinois. Questions or corrections? <Link to="/contact/">Contact me</Link> — I respond to reader questions.</li>
         </ul>
         <h2>Sources and editorial standard</h2>

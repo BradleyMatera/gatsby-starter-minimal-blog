@@ -252,8 +252,9 @@ const WorkPage = () => {
         <Link data-variant="primary" to="/contact/">Contact me</Link>
         <Link data-variant="ghost" to="/pricing/">See pricing</Link>
       </div>
+    </Section>
     <Section eyebrow="Quick answer" title="Which example should I look at first?">
-      <p className="direct-answer"><strong>Which example first?</strong> The NorthStar HVAC walkthrough - it is the most complete: specifications, the problem, the build, and technical details for a 7-page service-area site. The interactive demos show the same approach across other industries.</p>
+      <p className="direct-answer"><strong>Start with the NorthStar HVAC walkthrough.</strong> It is the most complete example: specifications, the problem, the build, and technical details for a 7-page service-area site. The interactive demos show the same approach across other industries.</p>
     </Section>
 
     <Section
@@ -272,7 +273,6 @@ const WorkPage = () => {
           <li><Link to="/projects/">Project write-ups</Link></li>
           <li><Link to="/services/">Services</Link></li>
       </ul>
-    </Section>
     </Section>
     </div>
   </Layout>

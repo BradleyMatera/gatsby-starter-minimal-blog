@@ -112,7 +112,7 @@ const Tags = ({ data }: { data: TagsData }) => {
         )) : <p>No topics match your search.</p>}
         <h2>How are these tags organized?</h2>
         <p className="direct-answer">
-          Tags are grouped into categories - Cloud and DevOps, Frontend, Security, Career, Local SEO, and project builds - then sorted by article count so the deepest topics surface first. Each tag page lists its articles with dates and read times.
+          Tags are grouped into categories - Cloud, DevOps, Frontend, Graphics, AI, Security, Career, Process, Local, and more - then sorted by article count so the deepest topics surface first. Each tag page lists its articles with dates and read times.
         </p>
         <h2>Where should I start reading?</h2>
         <p className="direct-answer">

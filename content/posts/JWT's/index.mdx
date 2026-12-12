@@ -10,7 +10,7 @@ theme: "Security"
 import ArticleVisual from "../../../src/features/blog/components/ArticleVisual";
 import articleVisuals from "../../../src/features/blog/article-visuals/jwt-ctf-lab.json";
 
-<p className="direct-answer"><strong>What is this post about?</strong> A hands-on JWT capture-the-flag lab - forging and verifying JSON Web Tokens, the classic 'none' algorithm and weak-secret attacks, and what they teach about real-world token handling.</p>
+<p className="direct-answer"><strong>What do JWT attacks look like in practice?</strong> A hands-on JWT capture-the-flag lab - forging and verifying JSON Web Tokens, the classic 'none' algorithm and weak-secret attacks, and what they teach about real-world token handling.</p>
 
 JWTs are not "magic auth." A JWT is just a string. (See [RFC 7519](https://datatracker.ietf.org/doc/html/rfc7519) for the official specification.) The only time it becomes useful is when you verify it correctly and treat its claims like untrusted input until that verification succeeds. Most JWT confusion comes from mixing up three different actions that sound similar but are not the same thing: creating a token, decoding a token, and verifying a token.
 

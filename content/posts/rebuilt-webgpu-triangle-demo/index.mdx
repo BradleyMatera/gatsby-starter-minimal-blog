@@ -10,7 +10,7 @@ theme: "Graphics"
 import ArticleVisual from "../../../src/features/blog/components/ArticleVisual";
 import articleVisuals from "../../../src/features/blog/article-visuals/rebuilt-webgpu-triangle-demo.json";
 
-<p className="direct-answer"><strong>What is this post about?</strong> Rebuilding a WebGPU triangle demo to match the browser's actual rendering - pipeline setup, WGSL shaders, and the small details that decide whether the triangle appears at all.</p>
+<p className="direct-answer"><strong>What does it take to render a triangle in WebGPU?</strong> Rebuilding a WebGPU triangle demo to match the browser's actual rendering - pipeline setup, WGSL shaders, and the small details that decide whether the triangle appears at all.</p>
 
 Small WebGPU demos break for boring reasons. Most of the time it is not the API that is wrong — it is a missing adapter check, a pipeline misconfiguration, or a render loop that forgets to clear the canvas. This post is a clean fix pass for a broken triangle demo. The goal is to isolate one issue at a time and prove the fix works before moving on.
 

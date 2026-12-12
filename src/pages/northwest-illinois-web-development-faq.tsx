@@ -153,6 +153,7 @@ const LocalFaqPage = () => (
           Contact page
         </Link>
       </div>
+    </Section>
     <Section
       eyebrow="Sources"
       title="Sources and verification"
@@ -170,7 +171,6 @@ const LocalFaqPage = () => (
           <li><Link to="/pricing/">Pricing - published packages</Link></li>
           <li><Link to="/contact/">Contact</Link></li>
       </ul>
-    </Section>
     </Section>
   </Layout>
 );
