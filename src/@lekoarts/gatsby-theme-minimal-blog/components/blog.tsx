@@ -8,6 +8,7 @@ import replaceSlashes from "../utils/replaceSlashes";
 import Seo from "./seo";
 import { Section } from "../../../ui";
 import { SearchIcon, TagIcon, ChevronLeftIcon, ChevronRightIcon } from "../../../site/icons";
+import WorkshopBand from "../../../features/workshop/WorkshopBand";
 
 import { useUrlState } from "../../../features/blog/useUrlState";
 import ResponsiveFilters from "../../../features/blog/components/ResponsiveFilters";
@@ -191,6 +192,7 @@ const Blog = ({ posts }: MBBlogProps) => {
           </>
         }
       >
+        <WorkshopBand variant="journal" />
         <div className="editorial-library-controls">
           <form className="editorial-search" role="search" onSubmit={(event) => event.preventDefault()}>
             <label htmlFor="blog-search">Search blog posts</label>

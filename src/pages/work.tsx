@@ -6,6 +6,7 @@ import Layout from "../@lekoarts/gatsby-theme-minimal-blog/components/layout";
 import Seo from "../@lekoarts/gatsby-theme-minimal-blog/components/seo";
 import useSiteMetadata from "../@lekoarts/gatsby-theme-minimal-blog/hooks/use-site-metadata";
 import { Link, Section } from "../ui";
+import WorkshopBand from "../features/workshop/WorkshopBand";
 
 const pathname = "/work/";
 const pageTitle = "Website Work and Examples | Bradley Matera";
@@ -65,6 +66,7 @@ const WorkPage = () => {
         </>
       }
     >
+      <WorkshopBand variant="gallery" />
       <div className="grid-three">
         <div className="pkg-card">
           <img src="/package-images/work-demos.svg" alt="Live demo websites illustration" className="pkg-card__bg" loading="lazy" />

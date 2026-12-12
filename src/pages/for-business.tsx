@@ -6,6 +6,7 @@ import Layout from "../@lekoarts/gatsby-theme-minimal-blog/components/layout";
 import Seo from "../@lekoarts/gatsby-theme-minimal-blog/components/seo";
 import useSiteMetadata from "../@lekoarts/gatsby-theme-minimal-blog/hooks/use-site-metadata";
 import { Card, Link, Section } from "../ui";
+import WorkshopBand from "../features/workshop/WorkshopBand";
 import { SERVICE_AREA_CITIES, CITY_IMAGES } from "../shared/city-data";
 
 const pathname = "/for-business/";
@@ -39,6 +40,7 @@ const ForBusinessPage = () => (
 
     <BusinessOverview />
     <Section eyebrow="For Business" title="Project planning">
+      <WorkshopBand variant="shop" />
       <div className="grid-three">
         <div className="pkg-card">
           <img src="/package-images/starting-price.svg" alt="Starter Presence starting price illustration" className="pkg-card__bg" loading="lazy" />

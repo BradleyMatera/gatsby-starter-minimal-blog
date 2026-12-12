@@ -458,3 +458,93 @@
   --r-shadow: #3a2c1a22;
   --r-shadow-hover: #3a2c1a33;
 }
+
+/* ── WorkshopBand: illustrated route headers ─────────────────────── */
+.workshop-band {
+  display: block;
+  width: min(100%, 1080px);
+  height: auto;
+  margin: 1.25rem auto 0;
+  overflow: visible;
+}
+.workshop-band .wb-tag { transform-box: fill-box; transform-origin: top center; }
+@media (prefers-reduced-motion: no-preference) {
+  .workshop-band .wb-tag { animation: wb-sway 5.2s ease-in-out infinite alternate; }
+  @keyframes wb-sway { from { transform: rotate(-2.2deg); } to { transform: rotate(2.6deg); } }
+}
+
+/* ── Editorial typography: field-journal article treatment ───────── */
+
+.editorial-post .editorial-meta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+
+/* drop cap on the article's first paragraph */
+.editorial-post .post-content > p:first-of-type::first-letter {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 3.6em;
+  line-height: 0.82;
+  float: left;
+  padding: 0.08em 0.14em 0 0;
+  color: var(--color-accent);
+}
+
+/* pull quotes — marginalia style */
+.editorial-post .post-content blockquote {
+  margin: 2rem 0;
+  padding: 1.1rem 1.5rem;
+  border-left: 3px solid var(--color-accent-warm);
+  border-radius: 0 var(--wj-cut) var(--wj-cut) 0;
+  background: var(--color-surface-alt);
+  font-family: var(--font-display);
+  font-size: 1.18em;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--color-text);
+}
+.editorial-post .post-content blockquote p { margin: 0; }
+
+/* section headings inside articles get a hand rule */
+.editorial-post .post-content h2 {
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--color-border);
+}
+
+/* inline code + blocks */
+.editorial-post .post-content :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 0.1em 0.4em;
+}
+.editorial-post .post-content pre {
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--wj-cut);
+  background: var(--color-code-bg);
+  color: var(--color-code-text);
+}
+
+/* article images — mounted plates */
+.editorial-post .post-content img {
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--wj-cut);
+  box-shadow: 0 8px 22px var(--color-paper-shadow);
+}
+
+/* ── Route-mount transition ───────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .matera-site .site-main > * {
+    animation: wj-mount 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes wj-mount {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+}

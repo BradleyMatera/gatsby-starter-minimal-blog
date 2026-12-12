@@ -7,6 +7,7 @@ import Layout from "../../@lekoarts/gatsby-theme-minimal-blog/components/layout"
 import Seo from "../../@lekoarts/gatsby-theme-minimal-blog/components/seo";
 import useSiteMetadata from "../../@lekoarts/gatsby-theme-minimal-blog/hooks/use-site-metadata";
 import { Section } from "../../ui";
+import WorkshopBand from "../../features/workshop/WorkshopBand";
 import {
   UtensilsIcon,
   LeafIcon,
@@ -161,6 +162,7 @@ const DemosIndex: React.FC = () => {
         </p>
       }
     >
+      <WorkshopBand variant="gallery" />
       <div className="demo-showroom__filters" role="search" aria-label="Find a website demo">
         <div><label htmlFor="demo-industry">Industry</label><select id="demo-industry" value={category} onChange={(event) => setCategory(event.target.value)}>{["All industries", ...Array.from(new Set(Object.values(categories)))].map((value) => <option key={value}>{value}</option>)}</select></div>
         <div><label htmlFor="demo-task">Primary task</label><select id="demo-task" value={task} onChange={(event) => setTask(event.target.value)}>{["All tasks", ...Array.from(new Set(Object.values(tasks)))].map((value) => <option key={value}>{value}</option>)}</select></div>

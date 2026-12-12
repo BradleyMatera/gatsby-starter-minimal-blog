@@ -10,8 +10,10 @@
 | font-atkinson | static/fonts/atkinson-{400,700}.woff2 | WOFF2 ~17KB×2 | @fontsource/atkinson-hyperlegible 5.3.1 | OFL 1.1 | global | Body/UI type | shipped |
 | font-plexmono | static/fonts/plexmono-{400,500,700}.woff2 | WOFF2 ~15KB×3 | @fontsource/ibm-plex-mono 5.3.2 | OFL 1.1 | global | Technical/code type | shipped |
 | tokens-workshop | src/styles/workshop.css | CSS | authored in-repo | repo | global | Palette/type tokens, ink+paper utilities | shipped |
-| scene-workshop | src/features/workshop/workshop3d.ts | TS/Three.js | authored in-repo (procedural) | repo | homepage `.folio-visuals` | Live NPR diorama: terminal, server stack, pendant, props | shipped |
-| marks-tier2 | src/features/workshop/marks.tsx | inline SVG | authored in-repo | repo | sections/categories | Illustrated category symbols: terminal, cloud-stack, journal, badge, switchboard, drafting, gauge | shipped |
+| scene-workshop | src/features/workshop/workshop3d.ts | TS/Three.js | authored in-repo (procedural) | repo | homepage `.folio-visuals` | Live NPR diorama v2: terminal w/ live screen, server stack, pendant, backdrop wall, books, blueprint rolls, dust motes, mug steam | shipped |
+| marks-tier2 | src/features/workshop/marks.tsx | inline SVG | authored in-repo | repo | homepage section labels | Illustrated category symbols: terminal, cloud-stack, journal, badge, switchboard, drafting, gauge | shipped |
+| band-routes | src/features/workshop/WorkshopBand.tsx | inline SVG | authored in-repo | repo | /projects, /blog, /demos, /work, /for-business, /404 | Illustrated shelf scenes per route (6 variants), swaying tags | shipped |
+| editorial-type | src/styles/workshop.css §Editorial | CSS | authored in-repo | repo | blog posts | Drop cap, marginalia blockquotes, mono meta, framed plates | shipped |
 | pre-render-stills | (pending) scripts/render-workshop.mjs → static/art/ | WebP | headless render of workshop3d | repo | hero/backplates | Pre-rendered painterly stills from same scene | planned |
 | wordmark | (pending) src/features/workshop/Wordmark.tsx | inline SVG | hand-drawn lettering | repo | header/footer | Custom "Bradley Matera" lettering | planned |
 | icons-tier1 | (pending) src/features/workshop/icons/ | inline SVG | hand-authored 24px grid | repo | UI controls | Ink-style micro icons | planned |

@@ -60,50 +60,74 @@ function paintedTexture(
   return tex;
 }
 
-/** Terminal screen — fake dashboard, painted glyphs. */
+/** Terminal screen — live dashboard. The canvas is redrawn on a throttle
+   inside update(): scrolling log rows, blinking cursor, walking chart. */
 function screenTexture(THREE: T) {
   const canvas = document.createElement("canvas");
   canvas.width = 256;
   canvas.height = 192;
   const ctx = canvas.getContext("2d")!;
-  ctx.fillStyle = SCREEN;
-  ctx.fillRect(0, 0, 256, 192);
-  ctx.strokeStyle = "rgba(95,227,208,0.25)";
-  ctx.lineWidth = 1;
-  for (let y = 24; y < 192; y += 24) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(256, y); ctx.stroke(); }
-  // header bar
-  ctx.fillStyle = "rgba(95,227,208,0.9)";
-  ctx.fillRect(8, 8, 90, 8);
-  ctx.fillStyle = "rgba(95,227,208,0.5)";
-  ctx.fillRect(104, 8, 40, 8);
-  // text rows (glyph-like dashes)
-  for (let r = 0; r < 5; r++) {
-    const y = 34 + r * 14;
-    let x = 10;
-    while (x < 240) {
-      const w = 6 + Math.random() * 22;
-      ctx.fillStyle = `rgba(95,227,208,${0.25 + Math.random() * 0.45})`;
-      ctx.fillRect(x, y, w, 5);
-      x += w + 5;
-    }
-  }
-  // mini chart
-  ctx.strokeStyle = "rgba(255,180,107,0.85)";
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(12, 168);
-  [140, 150, 144, 158, 149, 162, 152].forEach((y, i) => ctx.lineTo(12 + i * 34, y));
-  ctx.stroke();
-  // scanline vignette
-  const grad = ctx.createLinearGradient(0, 0, 0, 192);
-  grad.addColorStop(0, "rgba(0,0,0,0.15)");
-  grad.addColorStop(0.5, "rgba(0,0,0,0)");
-  grad.addColorStop(1, "rgba(0,0,0,0.35)");
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 256, 192);
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
+
+  const rows: number[][] = Array.from({ length: 5 }, () =>
+    Array.from({ length: 8 }, () => 6 + Math.random() * 22));
+  let phase = 0;
+  let wave: number[] = [140, 150, 144, 158, 149, 162, 152];
+
+  const draw = (t: number) => {
+    ctx.fillStyle = SCREEN;
+    ctx.fillRect(0, 0, 256, 192);
+    ctx.strokeStyle = "rgba(95,227,208,0.25)";
+    ctx.lineWidth = 1;
+    for (let y = 24; y < 192; y += 24) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(256, y); ctx.stroke(); }
+    // header bar
+    ctx.fillStyle = "rgba(95,227,208,0.9)";
+    ctx.fillRect(8, 8, 90, 8);
+    ctx.fillStyle = "rgba(95,227,208,0.5)";
+    ctx.fillRect(104, 8, 40, 8);
+    // text rows — shift a row every few ticks to fake a scrolling log
+    phase += 1;
+    if (phase % 3 === 0) {
+      rows.shift();
+      rows.push(Array.from({ length: 8 }, () => 6 + Math.random() * 22));
+    }
+    rows.forEach((row, r) => {
+      const y = 34 + r * 14;
+      let x = 10;
+      row.forEach(w => {
+        if (x < 240) {
+          ctx.fillStyle = `rgba(95,227,208,${0.25 + (w / 28) * 0.5})`;
+          ctx.fillRect(x, y, Math.min(w, 240 - x), 5);
+          x += w + 5;
+        }
+      });
+    });
+    // blinking block cursor on the last row
+    if (Math.sin(t * 5.2) > -0.2) {
+      ctx.fillStyle = "rgba(95,227,208,0.95)";
+      const lastRowWidth = rows[rows.length - 1].reduce((a, w) => a + w + 5, 10);
+      ctx.fillRect(Math.min(lastRowWidth, 236), 89, 9, 7);
+    }
+    // walking chart
+    if (phase % 4 === 0) { wave = [...wave.slice(1), 140 + Math.random() * 24]; }
+    ctx.strokeStyle = "rgba(255,180,107,0.85)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(12, wave[0]);
+    wave.forEach((y, i) => ctx.lineTo(12 + i * 34, y));
+    ctx.stroke();
+    // scanline vignette
+    const grad = ctx.createLinearGradient(0, 0, 0, 192);
+    grad.addColorStop(0, "rgba(0,0,0,0.15)");
+    grad.addColorStop(0.5, "rgba(0,0,0,0)");
+    grad.addColorStop(1, "rgba(0,0,0,0.35)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 256, 192);
+    tex.needsUpdate = true;
+  };
+  draw(0);
+  return { tex, draw };
 }
 
 /** Paper tag face. */
@@ -206,10 +230,11 @@ export function createWorkshopScene(THREE: T): WorkshopScene {
   // bezel + screen
   const bezel = add(new THREE.Mesh(track(roundedBox(THREE, 1.06, 0.82, 0.1, 0.04)), matDark), terminal, 1.02);
   bezel.position.set(0, 0.14, 0.5);
-  const screenTex = track(screenTexture(THREE));
+  const screenPaint = screenTexture(THREE);
+  track(screenPaint.tex);
   const screen = new THREE.Mesh(
     track(new THREE.PlaneGeometry(0.9, 0.66)),
-    track(new THREE.MeshBasicMaterial({ map: screenTex })),
+    track(new THREE.MeshBasicMaterial({ map: screenPaint.tex })),
   );
   screen.position.set(0, 0.14, 0.56);
   terminal.add(screen);
@@ -305,6 +330,56 @@ export function createWorkshopScene(THREE: T): WorkshopScene {
   tag.rotation.y = 0.4;
   group.add(tag);
 
+  /* --- backdrop wall (depth separation, dark sage panel) --------------- */
+  const wallTex = track(paintedTexture(THREE, "#22302b", "#2e4038", "#17211d", 256, 800, 1.1));
+  const wall = add(new THREE.Mesh(
+    track(roundedBox(THREE, 5.4, 3.4, 0.16, 0.05)),
+    track(new THREE.MeshToonMaterial({ map: wallTex, gradientMap: rampSoft })),
+  ), group);
+  wall.position.set(0, 0.55, -1.45);
+
+  /* --- reference books + rolled blueprints ----------------------------- */
+  const bookColors = [matCopper, matMetal, matPaper];
+  bookColors.forEach((mat, i) => {
+    const book = add(new THREE.Mesh(track(roundedBox(THREE, 0.52, 0.09, 0.38, 0.02)), mat), group, 1.025);
+    book.position.set(-1.55 + (i % 2) * 0.04, -0.9 + i * 0.1, -0.55 - i * 0.02);
+    book.rotation.y = 0.22 - i * 0.14;
+  });
+  // blueprint rolls leaning on the wall
+  for (let i = 0; i < 2; i++) {
+    const roll = add(new THREE.Mesh(track(new THREE.CylinderGeometry(0.055, 0.055, 0.95, 10)), matPaper), group, 1.04);
+    roll.position.set(1.7 + i * 0.16, -0.52, -0.85 - i * 0.05);
+    roll.rotation.z = 0.22 - i * 0.3;
+    roll.rotation.x = -0.12;
+  }
+
+  /* --- atmosphere: dust motes in the lamp cone + mug steam ------------- */
+  const moteCount = 70;
+  const moteGeo = track(new THREE.BufferGeometry());
+  const motePos = new Float32Array(moteCount * 3);
+  const moteSeed = new Float32Array(moteCount);
+  for (let i = 0; i < moteCount; i++) {
+    motePos[i * 3] = (Math.random() - 0.5) * 2.4 + 0.25;
+    motePos[i * 3 + 1] = Math.random() * 2.4 - 0.9;
+    motePos[i * 3 + 2] = (Math.random() - 0.5) * 1.4 + 0.3;
+    moteSeed[i] = Math.random() * Math.PI * 2;
+  }
+  moteGeo.setAttribute("position", new THREE.BufferAttribute(motePos, 3));
+  const moteMat = track(new THREE.PointsMaterial({ color: 0xffd9ae, size: 0.022, transparent: true, opacity: 0.55, sizeAttenuation: true, depthWrite: false }));
+  group.add(new THREE.Points(moteGeo, moteMat));
+
+  const steamCount = 14;
+  const steamGeo = track(new THREE.BufferGeometry());
+  const steamPos = new Float32Array(steamCount * 3);
+  for (let i = 0; i < steamCount; i++) {
+    steamPos[i * 3] = 1.95;
+    steamPos[i * 3 + 1] = -0.7 + Math.random() * 0.6;
+    steamPos[i * 3 + 2] = 0.4;
+  }
+  steamGeo.setAttribute("position", new THREE.BufferAttribute(steamPos, 3));
+  const steamMat = track(new THREE.PointsMaterial({ color: 0xdde4dd, size: 0.05, transparent: true, opacity: 0.4, sizeAttenuation: true, depthWrite: false }));
+  group.add(new THREE.Points(steamGeo, steamMat));
+
   /* --- lighting rig (bible §4) ---------------------------------------- */
   group.add(new THREE.HemisphereLight(0xd9e2dc, 0x2a2420, 0.85));
   const key = new THREE.DirectionalLight(0xffd9ae, 1.5);
@@ -315,6 +390,7 @@ export function createWorkshopScene(THREE: T): WorkshopScene {
   group.add(rim);
 
   /* --- animation ------------------------------------------------------ */
+  let lastPaint = -1;
   const update = (t: number) => {
     // LED chase on the stack
     leds.forEach((dot, i) => {
@@ -322,12 +398,33 @@ export function createWorkshopScene(THREE: T): WorkshopScene {
       const on = Math.sin(t * 2.4 + i * 1.7) > -0.35;
       m.color.setHex(on ? (i === 5 ? AMBER : EMIT) : 0x1a2f2c);
     });
-    // pendant sway + terminal fan-free idle
+    // pendant sway + tag drift
     pendant.rotation.z = Math.sin(t * 0.7) * 0.035;
     tag.rotation.z = Math.sin(t * 0.9 + 1.2) * 0.06;
+    // live terminal repaint (~8fps is enough for a painted screen)
+    if (t - lastPaint > 0.12) {
+      screenPaint.draw(t);
+      lastPaint = t;
+    }
     // screen shimmer
     screenGlow.intensity = 2.1 + Math.sin(t * 3.1) * 0.25 + Math.sin(t * 11.7) * 0.08;
     ledMat.color.setHex(Math.sin(t * 4.2) > 0 ? EMIT : 0x123832);
+    // dust motes drift in the lamp cone
+    const mp = moteGeo.attributes.position as THREE_NS.BufferAttribute;
+    for (let i = 0; i < moteCount; i++) {
+      const y = mp.getY(i) + 0.0011;
+      mp.setY(i, y > 1.5 ? -0.9 : y);
+      mp.setX(i, mp.getX(i) + Math.sin(t * 0.5 + moteSeed[i]) * 0.0011);
+    }
+    mp.needsUpdate = true;
+    // mug steam rises and fades
+    const sp = steamGeo.attributes.position as THREE_NS.BufferAttribute;
+    for (let i = 0; i < steamCount; i++) {
+      const y = sp.getY(i) + 0.0035 + i * 0.00012;
+      sp.setY(i, y > -0.05 ? -0.7 : y);
+      sp.setX(i, 1.95 + Math.sin(t * 1.4 + i) * 0.05);
+    }
+    sp.needsUpdate = true;
   };
 
   const dispose = () => disposables.forEach(d => d.dispose());
