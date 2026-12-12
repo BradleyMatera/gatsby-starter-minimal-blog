@@ -9,8 +9,10 @@ type VerticalNavProps = { nav: NavItem[] };
 const secondaryLinks: NavItem[] = [
   { title: "Website demos", slug: "/demos/" },
   { title: "Service areas", slug: "/service-areas/" },
-  { title: "Projects", slug: "/projects/" },
-  { title: "Blog", slug: "/blog/" },
+  { title: "Service packages", slug: "/services/" },
+  { title: "Work", slug: "/work/" },
+  { title: "Pricing", slug: "/pricing/" },
+
   { title: "Store", slug: "/store/" },
   { title: "Support", slug: "/support/" },
 ];
@@ -19,10 +21,10 @@ const VerticalNav = ({ nav }: VerticalNavProps) => {
   const [open, setOpen] = React.useState(false);
   const dialogRef = React.useRef<HTMLDialogElement>(null);
   const triggerRef = React.useRef<HTMLButtonElement>(null);
-  const primaryLinks = ["/services", "/work", "/pricing", "/about"].map((slug) =>
-    nav.find((item) => item.slug.replace(/\/$/, "") === slug) || { title: slug.slice(1), slug }
+  const primaryLinks = ["/projects", "/about", "/blog"].map((slug) =>
+    nav.find((item) => item.slug.replace(/\/$/, "") === slug) || { title: slug[1].toUpperCase() + slug.slice(2), slug: slug + "/" }
   );
-  const links = [...primaryLinks, { title: "Recruiter hub", slug: "/recruiter/" }];
+  const links = [...primaryLinks, { title: "Recruiter hub", slug: "/recruiter/" }, { title: "For business", slug: "/for-business/" }];
 
   React.useEffect(() => {
     const dialog = dialogRef.current;
@@ -47,9 +49,9 @@ const VerticalNav = ({ nav }: VerticalNavProps) => {
   return (
     <header className="site-header">
       <div className="site-header__inner">
-        <Link to="/" className="site-brand" aria-label="Matera Digital — Home">
+        <Link to="/" className="site-brand" aria-label="Bradley Matera — Home">
           <BrandLogo variant="mark" alt="" />
-          <span>Matera Digital<small>by Bradley Matera</small></span>
+          <span>Bradley Matera<small>Technology portfolio</small></span>
         </Link>
         <nav className="site-nav" aria-label="Main navigation">
           {links.map((item) => (
@@ -68,7 +70,7 @@ const VerticalNav = ({ nav }: VerticalNavProps) => {
       </div>
       <dialog ref={dialogRef} id="site-mobile-menu" className="site-menu" aria-labelledby="site-menu-title" onCancel={close} onClose={() => { setOpen(false); triggerRef.current?.focus(); }}>
         <div className="site-menu__top">
-          <h2 id="site-menu-title">Explore Matera Digital</h2>
+          <h2 id="site-menu-title">Explore the portfolio</h2>
           <button type="button" onClick={close} aria-label="Close menu"><CloseIcon size={24} /></button>
         </div>
         <nav aria-label="Mobile navigation" className="site-menu__primary">

@@ -5,17 +5,18 @@ import Layout from "../@lekoarts/gatsby-theme-minimal-blog/components/layout";
 import Seo from "../@lekoarts/gatsby-theme-minimal-blog/components/seo";
 import useSiteMetadata from "../@lekoarts/gatsby-theme-minimal-blog/hooks/use-site-metadata";
 import { Link, Section, AnchorNav } from "../ui";
+import { PACKAGES } from "../site/legal/business-identity";
 
 const pathname = "/process/";
 const pageTitle = "How I Build Websites — From First Call to Launch | Bradley Matera";
 const pageDescription =
-  "A clear 5-step process for building small business websites: consultation, scope, design, revisions, and launch. Starter sites built in 14 days.";
+  `A clear 5-step process for building small business websites: consultation, scope, design, revisions, and launch. ${PACKAGES[0].name} builds are typically ${PACKAGES[0].buildTimeShort}.`;
 
-const timelineRows = [
-  { tier: "Starter", time: "14 days", detail: "Up to 5 pages, mobile-ready, SEO-ready" },
-  { tier: "Growth", time: "3-4 weeks", detail: "Up to 10 pages, Google Business Profile, advanced schema" },
-  { tier: "Lead Engine", time: "Scoped per project", detail: "Custom integrations, page count defined in the written scope, AI features" },
-];
+const timelineRows = PACKAGES.map((plan) => ({
+  tier: plan.name,
+  time: plan.buildTimeShort,
+  detail: `${plan.maxPages}, ${plan.revisionRounds} revision round(s)`,
+}));
 
 const includedItems = [
   "Mobile-first responsive design",
@@ -24,7 +25,7 @@ const includedItems = [
   "Contact form setup",
   "Hosting configuration",
   "Google Analytics 4 setup",
-  "Two rounds of revisions",
+  "Revision rounds defined by the selected package",
   "30-day post-launch warranty",
 ];
 
@@ -55,7 +56,7 @@ const ProcessPage = () => (
         <>
           <p style={{ fontSize: "0.85rem", color: "var(--color-text-subtle)", marginBottom: "1rem" }}>Last updated: July 2026 · By Bradley Matera</p>
           <p className="direct-answer">
-            <strong>What is Bradley's process for building a website?</strong> Five steps: a free consultation to understand your business, a clear scope and proposal, a mobile-first design and build, a review period with revisions, and a launch with 30-day warranty and ongoing support. Starter sites ship in 14 days.
+            <strong>What is Bradley's process for building a website?</strong> Five steps: a free consultation to understand your business, a clear scope and proposal, a mobile-first design and build, a review period with revisions, and a launch with 30-day warranty and ongoing support. {PACKAGES[0].name} builds are typically {PACKAGES[0].buildTimeShort}.
           </p>
         </>
       }
@@ -101,7 +102,7 @@ const ProcessPage = () => (
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Step 4 — Review and revisions</h2>
             <p className="pkg-card__desc">
-              You see the site on a preview link, click around, and request changes. Two rounds of revisions included with every build. Nothing launches until you're happy.
+              You see the site on a preview link, click around, and request changes. Revision rounds depend on your selected package. Nothing launches until you're happy.
             </p>
           </div>
         </div>
@@ -110,7 +111,7 @@ const ProcessPage = () => (
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Step 5 — Launch and support</h2>
             <p className="pkg-card__desc">
-              I handle hosting setup, DNS, and go-live. Every build includes a 30-day warranty for bug fixes. Ongoing support starts at $37/month with written agreements included.
+              I handle hosting setup, DNS, and go-live. Every build includes a 30-day warranty for bug fixes. Optional care starts at {`$${PACKAGES[0].monthlyPrice}/month`} with written agreements included.
             </p>
           </div>
         </div>

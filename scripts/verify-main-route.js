@@ -8,16 +8,14 @@ const { resolve } = require("node:path");
 
 const projectRoot = resolve(__dirname, "..");
 const build = () => {
-  execSync("rm -rf .cache public && npm run build", { cwd: projectRoot, stdio: "inherit" });
+  execSync("npm run build", { cwd: projectRoot, stdio: "inherit" });
 };
 
 const verifyHome = () => {
   const indexPath = resolve(projectRoot, "public", "index.html");
   const html = readFileSync(indexPath, "utf8");
   const acceptedMarkers = [
-    "Small Business Web Design in Northwest Illinois | Bradley Matera",
-    "Bradley Matera — Portfolio",
-    "Bradley Matera — Full-stack and cloud systems",
+    "ERP Support Specialist",
   ];
   const found = acceptedMarkers.some((marker) => html.includes(marker));
   if (!found) {
@@ -28,7 +26,7 @@ const verifyHome = () => {
 };
 
 try {
-  build();
+  if (!process.argv.includes("--built")) build();
   verifyHome();
   console.log("Smoke test passed: index.html contains the expected title.");
 } catch (error) {

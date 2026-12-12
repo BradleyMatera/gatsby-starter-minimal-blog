@@ -70,7 +70,7 @@ test("same-page menu navigation restores unfiltered project state", async ({ pag
   await page.goto("/projects/?skill=Zig");
   await expect(page.locator(".editorial-project-card")).toHaveCount(1);
   await page.getByRole("button", { name: "Open menu", exact: true }).click();
-  await page.getByRole("navigation", { name: "More pages", exact: true }).getByRole("link", { name: "Projects", exact: true }).click();
+  await page.getByRole("navigation", { name: "Mobile navigation", exact: true }).getByRole("link", { name: "Projects", exact: true }).click();
   await expect(page).toHaveURL(/\/projects\/$/);
   await expect(page.locator(".editorial-project-card")).toHaveCount(11);
   await expect(page.getByLabel("Technology", { exact: true })).toHaveValue("");

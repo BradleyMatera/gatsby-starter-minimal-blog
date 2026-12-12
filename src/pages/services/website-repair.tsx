@@ -7,11 +7,12 @@ import Layout from "../../@lekoarts/gatsby-theme-minimal-blog/components/layout"
 import Seo from "../../@lekoarts/gatsby-theme-minimal-blog/components/seo";
 import useSiteMetadata from "../../@lekoarts/gatsby-theme-minimal-blog/hooks/use-site-metadata";
 import { Card, Link, Section, FAQAccordion, AnchorNav } from "../../ui";
+import { HOURLY_RATE, SITE_REFRESH_PRICE, PACKAGES } from "../../site/legal/business-identity";
 
 const pathname = "/services/website-repair/";
 const pageTitle = "Website Repair and Troubleshooting | Bradley Matera";
 const pageDescription =
-  "Website repair and troubleshooting for small businesses. Fix broken pages, forms, layouts, and errors. $65/hour or a full $597 site refresh. Fast turnaround.";
+  `Website repair and troubleshooting for small businesses. Fix broken pages, forms, layouts, and errors. $${HOURLY_RATE}/hour or a full $${SITE_REFRESH_PRICE} site refresh. Fast turnaround.`;
 
 const commonIssues = [
   "Broken contact forms that don't send emails",
@@ -29,7 +30,7 @@ const commonIssues = [
 const faqs = [
   {
     q: "How much does website repair cost?",
-    a: "I charge $65/hour for individual fixes with a one-hour minimum. For sites that need significant work, a full site refresh at $597 covers a complete update of your existing site with modern, fast, mobile-ready code.",
+    a: `I charge $${HOURLY_RATE}/hour for individual fixes with a one-hour minimum. For sites that need significant work, a full site refresh at $${SITE_REFRESH_PRICE} covers a complete update of your existing site with modern, fast, mobile-ready code.`,
   },
   {
     q: "How fast can you fix my website?",
@@ -41,7 +42,7 @@ const faqs = [
   },
   {
     q: "Should I repair my site or get a new one?",
-    a: "If your site has one or two specific problems, hourly repair is the right choice. If your site is outdated, slow, and has multiple issues, a $597 refresh or a new $447 build may be more cost-effective. I'll tell you honestly which makes sense.",
+    a: `If your site has one or two specific problems, hourly repair is the right choice. If your site is outdated, slow, and has multiple issues, a $${SITE_REFRESH_PRICE} refresh or a new $${PACKAGES[0].buildPrice} build may be more cost-effective. I'll tell you honestly which makes sense.`,
   },
 ];
 
@@ -75,7 +76,7 @@ const WebsiteRepairPage = () => (
         <>
           <p style={{ fontSize: "0.85rem", color: "var(--color-text-subtle)", marginBottom: "1rem" }}>Last updated: July 2026 · By Bradley Matera</p>
           <p className="direct-answer">
-            <strong>What is website repair?</strong> Fixing broken pages, forms, layouts, errors, and performance issues on your existing website. $65/hour for individual fixes, or a full $597 refresh for outdated sites. Fast turnaround, written agreements included.
+            <strong>What is website repair?</strong> Fixing broken pages, forms, layouts, errors, and performance issues on your existing website. ${HOURLY_RATE}/hour for individual fixes, or a full ${SITE_REFRESH_PRICE} refresh for outdated sites. Fast turnaround, written agreements included.
           </p>
         </>
       }
@@ -91,9 +92,9 @@ const WebsiteRepairPage = () => (
       <ServiceVisual kind="website-repair" />
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/repair-hourly.svg" alt="$65/hour illustration" className="pkg-card__bg" loading="lazy" />
+          <img src="/package-images/repair-hourly.svg" alt={`$${HOURLY_RATE}/hour illustration`} className="pkg-card__bg" loading="lazy" />
           <div className="pkg-card__body">
-            <h2 className="pkg-card__title">$65/hour</h2>
+            <h2 className="pkg-card__title">${HOURLY_RATE}/hour</h2>
             <p className="pkg-card__desc">
               One-hour minimum for individual fixes. You approve the scope before work starts. No surprise invoices.
             </p>
@@ -103,9 +104,9 @@ const WebsiteRepairPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/repair-refresh.svg" alt="$597 full refresh illustration" className="pkg-card__bg" loading="lazy" />
+          <img src="/package-images/repair-refresh.svg" alt={`$${SITE_REFRESH_PRICE} full refresh illustration`} className="pkg-card__bg" loading="lazy" />
           <div className="pkg-card__body">
-            <h2 className="pkg-card__title">$597 full refresh</h2>
+            <h2 className="pkg-card__title">${SITE_REFRESH_PRICE} full refresh</h2>
             <p className="pkg-card__desc">
               For sites with multiple issues. A complete update with modern, fast, mobile-ready code. Keep your content and domain.
             </p>
@@ -196,18 +197,18 @@ const WebsiteRepairPage = () => (
     >
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/repair-hourly-compare.svg" alt="Hourly repair — $65/hr illustration" className="pkg-card__bg" loading="lazy" />
+          <img src="/package-images/repair-hourly-compare.svg" alt={`Hourly repair — $${HOURLY_RATE}/hr illustration`} className="pkg-card__bg" loading="lazy" />
           <div className="pkg-card__body">
-            <h3 className="pkg-card__title">Hourly repair — $65/hr</h3>
+            <h3 className="pkg-card__title">Hourly repair — ${HOURLY_RATE}/hr</h3>
             <p className="pkg-card__desc">
               Best for one or two specific problems on a site that otherwise works. Broken form, broken page, slow load time.
             </p>
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/repair-refresh-compare.svg" alt="Full refresh — $597 illustration" className="pkg-card__bg" loading="lazy" />
+          <img src="/package-images/repair-refresh-compare.svg" alt={`Full refresh — $${SITE_REFRESH_PRICE} illustration`} className="pkg-card__bg" loading="lazy" />
           <div className="pkg-card__body">
-            <h3 className="pkg-card__title">Full refresh — $597</h3>
+            <h3 className="pkg-card__title">Full refresh — ${SITE_REFRESH_PRICE}</h3>
             <p className="pkg-card__desc">
               Best for sites with multiple issues that are also outdated. Complete update with modern code, keep your content.
             </p>
@@ -217,9 +218,9 @@ const WebsiteRepairPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/repair-newbuild-compare.svg" alt="New build — from $447 illustration" className="pkg-card__bg" loading="lazy" />
+          <img src="/package-images/repair-newbuild-compare.svg" alt={`New build — from $${PACKAGES[0].buildPrice} illustration`} className="pkg-card__bg" loading="lazy" />
           <div className="pkg-card__body">
-            <h3 className="pkg-card__title">New build — from $447</h3>
+            <h3 className="pkg-card__title">New build — from ${PACKAGES[0].buildPrice}</h3>
             <p className="pkg-card__desc">
               Best for sites beyond repair or when you want a fresh start. New custom site built from scratch.
             </p>
@@ -246,9 +247,9 @@ const WebsiteRepairPage = () => (
           <thead>
             <tr style={{ borderBottom: "2px solid var(--color-border)" }}>
               <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Feature</th>
-              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Hourly — $65/hr</th>
-              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Half-day — $260</th>
-              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Full refresh — $597</th>
+              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Hourly — ${HOURLY_RATE}/hr</th>
+              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Half-day — ${HOURLY_RATE * 4}</th>
+              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Full refresh — ${SITE_REFRESH_PRICE}</th>
             </tr>
           </thead>
           <tbody>
@@ -379,15 +380,15 @@ export const Head: HeadFC = () => {
       offers: [
         {
           "@type": "Offer",
-          name: "Hourly Repair — $65/hour",
-          price: "65",
+          name: `Hourly Repair — $${HOURLY_RATE}/hour`,
+          price: String(HOURLY_RATE),
           priceCurrency: "USD",
           description: "Individual fixes for broken pages, forms, layouts, and errors. One-hour minimum. 24-48 hour turnaround. 30-day warranty.",
         },
         {
           "@type": "Offer",
-          name: "Full Site Refresh — $597",
-          price: "597",
+          name: `Full Site Refresh — $${SITE_REFRESH_PRICE}`,
+          price: String(SITE_REFRESH_PRICE),
           priceCurrency: "USD",
           description: "Complete update of outdated sites with modern, fast, mobile-ready code. Keep content and domain. 3-4 week build time.",
         },

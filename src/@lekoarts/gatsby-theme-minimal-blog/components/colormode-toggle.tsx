@@ -1,6 +1,6 @@
 import * as React from "react";
 import { useColorMode } from "theme-ui";
-import { MoonIcon, SunIcon } from "../../site/icons";
+import { MoonIcon, SunIcon } from "../../../site/icons";
 
 const labels: Record<string, string> = {
   light: "Switch to dark mode",

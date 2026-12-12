@@ -20,6 +20,7 @@ type LayoutProps = {
 };
 
 const Layout = ({ children, className = `` }: LayoutProps) => {
+  const professional = className === "portfolio-home" || className.includes("editorial-about") || className.includes("editorial-portfolio") || className.includes("editorial-case-study") || className.includes("editorial-role");
   const [isBackToTopVisible, setIsBackToTopVisible] = React.useState(false);
 
   React.useEffect(() => {
@@ -104,12 +105,12 @@ const Layout = ({ children, className = `` }: LayoutProps) => {
         
         {/* Header includes VerticalNav */}
         <Header />
-        <ShopPromotionBanner />
+        {!professional && <ShopPromotionBanner />}
         
         <main id="site-main" className={`site-main ${className}`}>
           <div className="site-content" sx={{ ...CodeStyles }}>
             {children}
-            <SiteShopPromotion layoutClass={className} />
+            {!professional && <SiteShopPromotion layoutClass={className} />}
           </div>
         </main>
         

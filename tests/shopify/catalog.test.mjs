@@ -19,7 +19,7 @@ test("catalog sanitizes current published products with real media and an availa
 });
 
 test("unsafe destinations, media, handles and prices never enter the catalog", () => {
-  for (const onlineStoreUrl of ["https://evil.example/products/usb-keyboard", `${core.STORE_ORIGIN}.evil.example/products/usb-keyboard`, "javascript:alert(1)", `${core.STORE_ORIGIN}/products/another-product`, "https://user@realmallofamerica.myshopify.com/products/usb-keyboard"]) assert.equal(core.sanitizeProduct(product({ onlineStoreUrl })), null);
+  for (const onlineStoreUrl of ["https://evil.example/products/usb-keyboard", `${core.STORE_ORIGIN}.evil.example/products/usb-keyboard`, "javascript:alert(1)", `${core.STORE_ORIGIN}/products/another-product`, "https://user@materadigitalboutique.myshopify.com/products/usb-keyboard"]) assert.equal(core.sanitizeProduct(product({ onlineStoreUrl })), null);
   assert.equal(core.sanitizeProduct(product({ handle: "../../evil" })), null);
   assert.equal(core.sanitizeProduct(product({ featuredImage: { url: "data:image/svg+xml,evil" } })), null);
   assert.equal(core.sanitizeProduct(product({ selectedOrFirstAvailableVariant: { ...product().selectedOrFirstAvailableVariant, price: { amount: "NaN", currencyCode: "USD" } } })), null);

@@ -114,7 +114,7 @@ const testimonials = [
 const serviceAreas = ["Rockford", "Loves Park", "Machesney Park", "Byron", "Roscoe", "Rockton", "South Beloit", "Pecatonica", "Winnebago", "Freeport"];
 
 const StarRating: React.FC = () => (
-  <div className="demo-testimonial__stars" aria-label="5 out of 5 stars">{[0,1,2,3,4].map((i) => <StarIcon key={i} size={18} />)}</div>
+  <div className="demo-testimonial__stars" role="img" aria-label="5 out of 5 stars">{[0,1,2,3,4].map((i) => <StarIcon key={i} size={18} />)}</div>
 );
 
 const LandscapingDemo: React.FC = () => (
@@ -307,9 +307,9 @@ const LandscapingDemo: React.FC = () => (
               <li><CheckIcon size={16} /> Weekly mowing</li>
               <li><CheckIcon size={16} /> Edging along walks</li>
               <li><CheckIcon size={16} /> Blowing of hard surfaces</li>
-              <li style={{ opacity: 0.4 }}><CheckIcon size={16} /> Fertilization</li>
-              <li style={{ opacity: 0.4 }}><CheckIcon size={16} /> Weed control</li>
-              <li style={{ opacity: 0.4 }}><CheckIcon size={16} /> Aeration</li>
+              <li>Not included: Fertilization</li>
+              <li>Not included: Weed control</li>
+              <li>Not included: Aeration</li>
             </ul>
           </div>
           <div className="demo-plan demo-plan--featured">

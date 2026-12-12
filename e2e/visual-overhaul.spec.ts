@@ -11,7 +11,7 @@ test("mobile navigation contains the main destinations, closes on Escape and res
   await page.goto("/");
   const opener = page.getByRole("button", { name: "Open menu", exact: true });
   await opener.click();
-  const menu = page.getByRole("dialog", { name: "Explore Matera Digital" });
+  const menu = page.getByRole("dialog", { name: "Explore the portfolio" });
   await expect(menu).toBeVisible();
   await expect(menu.getByRole("link", { name: "Recruiter hub", exact: true })).toHaveAttribute("href", "/recruiter/");
   await page.keyboard.press("Escape");
@@ -97,8 +97,8 @@ test("all preset text and action colors meet enhanced contrast against their sur
 });
 
 
-test("homepage comparison supports keys and leaves normal scrolling available", async ({ page }) => {
-  await page.goto("/");
+test("business page comparison supports keys and leaves normal scrolling available", async ({ page }) => {
+  await page.goto("/for-business/");
   const comparison = page.getByRole("slider", { name: "Drag to compare the old website with the new one" });
   await comparison.focus();
   await page.keyboard.press("End");

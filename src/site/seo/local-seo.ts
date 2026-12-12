@@ -1,3 +1,6 @@
+import { CURRENT_ROLE } from "../experience";
+import { PROFILE } from "../profile";
+
 export const SITE_URL = "https://bradleymatera.dev";
 
 export const serviceAreaName = "Durand, Davis, Rockford, Freeport, Loves Park, Machesney Park, Byron, Roscoe, Rockton, South Beloit, Belvidere, Cherry Valley, Oregon, Mount Morris, Rochelle, Polo, Forreston, DeKalb, Sycamore, Sterling, Rock Falls, Dixon, Amboy, Ashton, Beloit, Janesville, Monroe, Brodhead, Evansville, Edgerton, Milton, Clinton, and Northwest Illinois and Southern Wisconsin";
@@ -62,18 +65,15 @@ export const personSchema = {
   "@id": `${SITE_URL}/#person`,
   name: "Bradley Matera",
   url: `${SITE_URL}/about/`,
-  jobTitle: "Web Developer",
+  jobTitle: CURRENT_ROLE.title,
+  worksFor: { "@type": "Organization", name: CURRENT_ROLE.org },
   address: {
     "@type": "PostalAddress",
     addressLocality: "Durand",
     addressRegion: "IL",
     addressCountry: "US",
   },
-  sameAs: [
-    "https://www.linkedin.com/in/bradmatera",
-    "https://github.com/BradleyMatera",
-    "https://dev.to/bradleymatera",
-  ],
+  sameAs: Object.values(PROFILE.social),
 };
 
 export const websiteSchema = {

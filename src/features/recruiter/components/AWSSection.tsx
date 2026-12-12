@@ -1,4 +1,5 @@
 import * as React from "react";
+import { CERTIFICATIONS } from "../../../site/certifications";
 
 /* --------------------------------------------------------------------------
    AWS Section — Animated architecture diagram with services.
@@ -183,7 +184,7 @@ const AWSSection: React.FC = () => {
               marginBottom: "0.25rem",
             }}
           >
-            AWS Solutions Architect Associate
+            AWS certifications
           </div>
           <div
             style={{
@@ -191,7 +192,7 @@ const AWSSection: React.FC = () => {
               color: "var(--recruiter-text-secondary)",
             }}
           >
-            SAA-C03 • Verified 2024 • AWS Certified AI Practitioner
+            {CERTIFICATIONS.filter(cert => cert.icon === "AWS").map(cert => `${cert.name} (${cert.date})`).join(" · ")}
           </div>
         </div>
       </div>

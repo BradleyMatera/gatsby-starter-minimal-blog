@@ -43,6 +43,8 @@ const hiddenPostSlugs = new Set([
 
 const CATEGORIES: { id: string; label: string; matches: string[] }[] = [
   { id: "all", label: "All", matches: [] },
+  { id: "business", label: "Small business & local SEO", matches: ["small-business", "local-seo", "web-design", "conversion"] },
+  { id: "engineering", label: "All engineering", matches: [] },
   { id: "webgpu", label: "WebGPU & Graphics", matches: ["webgpu", "graphics", "shaders", "webgl", "triangle", "gpu"] },
   { id: "frontend", label: "Frontend & React", matches: ["react", "javascript", "frontend", "gatsby", "html", "css", "typescript"] },
   { id: "cloud", label: "Cloud & AWS", matches: ["aws", "lambda", "dynamodb", "s3", "cloudfront", "docker", "devops", "cloud"] },
@@ -52,7 +54,7 @@ const CATEGORIES: { id: string; label: string; matches: string[] }[] = [
 
 const getCategoryForPost = (tags?: { name: string; slug: string }[]) => {
   if (!tags?.length) return "projects";
-  const tagSlugs = tags.map((t) => t.slug.toLowerCase());
+  const tagSlugs = tags.map((t) => t.slug.toLowerCase().split("/").filter(Boolean).pop() || "");
   for (let i = 1; i < CATEGORIES.length; i++) {
     if (CATEGORIES[i].matches.some((m) => tagSlugs.includes(m))) {
       return CATEGORIES[i].id;
@@ -123,7 +125,9 @@ const Blog = ({ posts }: MBBlogProps) => {
     const normalizedQuery = query.trim().toLowerCase();
     return visiblePosts.filter((post) => {
       const matchesTag = activeTag ? post.tags?.some((tag) => tag.slug === activeTag) : true;
-      const matchesCategory = activeCategory === "all" || getCategoryForPost(post.tags) === activeCategory;
+      const category = getCategoryForPost(post.tags);
+      const matchesCategory = activeCategory === "all" || category === activeCategory ||
+        (activeCategory === "engineering" && !["business", "career"].includes(category));
       if (!matchesTag || !matchesCategory) return false;
       if (!normalizedQuery) return true;
       const haystack = [post.title, post.description, post.excerpt, post.tags?.map((tag) => tag.name).join(" ")]

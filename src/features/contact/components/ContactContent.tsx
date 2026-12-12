@@ -2,7 +2,11 @@ import TableScroll from "../../demos/TableScroll";
 import * as React from "react";
 import { Section, Card, Link } from "../../../ui";
 
+const topics = ["website", "professional", "support", "general"];
+
 const ContactContent = () => {
+  const [topic, setTopic] = React.useState("website");
+  const quote = topic === "website";
   const sending = React.useRef(false);
   const [ready, setReady] = React.useState(false);
   const statusRef = React.useRef<HTMLDivElement>(null);
@@ -17,6 +21,8 @@ const ContactContent = () => {
 
   React.useEffect(() => {
     const params = new URLSearchParams(window.location.search);
+    const requested = params.get("topic");
+    if (requested && topics.includes(requested)) setTopic(requested);
     setAttribution({
       source: params.get("source") || "",
       sourceCity: params.get("city") || "",
@@ -36,8 +42,8 @@ const ContactContent = () => {
     const form = e.currentTarget;
     const formData = new FormData(form);
     const errors: Record<string, string> = {};
-    ["name", "business", "contact"].forEach(key => {
-      if (!String(formData.get(key) || "").trim()) errors[key] = `Please enter your ${key === "contact" ? "email or phone number" : key === "business" ? "business name" : "name"}.`;
+    (quote ? ["name", "business", "contact"] : ["name", "contact", "goal"]).forEach(key => {
+      if (!String(formData.get(key) || "").trim()) errors[key] = `Please enter your ${key === "goal" ? "message" : key === "contact" ? "email or phone number" : key === "business" ? "business name" : "name"}.`;
     });
     const contact = String(formData.get("contact") || "").trim();
     if (contact && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) && contact.replace(/\D/g, "").length < 7) errors.contact = "Enter a valid email address or phone number.";
@@ -72,7 +78,7 @@ const ContactContent = () => {
       eyebrow="Contact"
       title={
         <>
-          <strong>Get a free website plan</strong>
+          <strong>Professional inquiries, website plans and support</strong>
         </>
       }
       titleAs="h2"
@@ -82,7 +88,7 @@ const ContactContent = () => {
             <strong>How do I contact Bradley Matera?</strong> Send a message through the form below. Typical response time is within 24 hours. Bradley serves Durand, Davis, Rockford, Freeport, and nearby Northwest Illinois communities.
           </p>
           <p>
-            Tell me about your business and what you need. I will reply with honest feedback on whether I am the right fit, and if so, what the next step looks like. No pressure, no sales pitch.
+            Choose a topic. For order support, include your order reference, but no card details or private documents.
           </p>
         </>
       }
@@ -103,11 +109,18 @@ const ContactContent = () => {
             aria-busy={status === "submitting"}
             onSubmit={handleSubmit}
             style={{ display: "flex", flexDirection: "column", gap: "1rem" }}
-            data-analytics-form="website_plan"
+            data-analytics-form={quote ? "website_plan" : topic}
           >
+            <label htmlFor="topic">What can I help with?</label>
+            <select name="topic" id="topic" value={topic} onChange={event => { setTopic(event.target.value); setFieldErrors({}); }}>
+              <option value="website">Website plan or quote</option>
+              <option value="professional">Professional or recruiting inquiry</option>
+              <option value="support">Order or customer support</option>
+              <option value="general">General message</option>
+            </select>
             <input type="hidden" name="source" value={attribution.source} />
             <input type="hidden" name="landingPage" value={attribution.landingPage} />
-            {(attribution.sourceCity || attribution.packageInterest) && <fieldset className="contact-context">
+            {quote && (attribution.sourceCity || attribution.packageInterest) && <fieldset className="contact-context">
               <legend>Your project context</legend>
               <label htmlFor="sourceCity">City</label>
               <input id="sourceCity" name="sourceCity" value={attribution.sourceCity} onChange={e => setAttribution({ ...attribution, sourceCity: e.target.value })} />
@@ -122,25 +135,27 @@ const ContactContent = () => {
               <input type="text" id="name" name="name" autoComplete="name" aria-invalid={Boolean(fieldErrors.name)} aria-describedby={fieldErrors.name ? "name-error" : undefined} required style={{ padding: "0.75rem", borderRadius: "8px", border: "1px solid var(--color-border)", fontSize: "1rem" }} />
               {fieldErrors.name && <span className="contact-field-error" id="name-error">{fieldErrors.name}</span>}
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.25rem" }}>
+            {quote && (<div style={{ display: "flex", flexDirection: "column", gap: "0.25rem" }}>
               <label htmlFor="business" style={{ fontWeight: 600, fontSize: "0.9rem" }}>Business name *</label>
               <input type="text" id="business" name="business" autoComplete="organization" aria-invalid={Boolean(fieldErrors.business)} aria-describedby={fieldErrors.business ? "business-error" : undefined} required style={{ padding: "0.75rem", borderRadius: "8px", border: "1px solid var(--color-border)", fontSize: "1rem" }} />
               {fieldErrors.business && <span className="contact-field-error" id="business-error">{fieldErrors.business}</span>}
-            </div>
+            </div>)}
             <div style={{ display: "flex", flexDirection: "column", gap: "0.25rem" }}>
               <label htmlFor="contact" style={{ fontWeight: 600, fontSize: "0.9rem" }}>Email or phone *</label>
               <input type="text" id="contact" name="contact" aria-invalid={Boolean(fieldErrors.contact)} aria-describedby={fieldErrors.contact ? "contact-error" : undefined} required style={{ padding: "0.75rem", borderRadius: "8px", border: "1px solid var(--color-border)", fontSize: "1rem" }} />
               {fieldErrors.contact && <span className="contact-field-error" id="contact-error">{fieldErrors.contact}</span>}
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.25rem" }}>
+            {quote && (<div style={{ display: "flex", flexDirection: "column", gap: "0.25rem" }}>
               <label htmlFor="website" style={{ fontWeight: 600, fontSize: "0.9rem" }}>Existing website (optional)</label>
               <input type="url" id="website" name="website" autoComplete="url" aria-invalid={Boolean(fieldErrors.website)} aria-describedby={fieldErrors.website ? "website-error" : undefined} placeholder="https://" style={{ padding: "0.75rem", borderRadius: "8px", border: "1px solid var(--color-border)", fontSize: "1rem" }} />
               {fieldErrors.website && <span className="contact-field-error" id="website-error">{fieldErrors.website}</span>}
-            </div>
+            </div>)}
             <div style={{ display: "flex", flexDirection: "column", gap: "0.25rem" }}>
-              <label htmlFor="goal" style={{ fontWeight: 600, fontSize: "0.9rem" }}>Main goal — what should the website do for you?</label>
-              <textarea id="goal" name="goal" rows={3} style={{ padding: "0.75rem", borderRadius: "8px", border: "1px solid var(--color-border)", fontSize: "1rem", resize: "vertical" }} />
+              <label htmlFor="goal" style={{ fontWeight: 600, fontSize: "0.9rem" }}>{quote ? "Main goal — what should the website do for you?" : "Message *"}</label>
+              <textarea id="goal" name="goal" required={!quote} aria-invalid={Boolean(fieldErrors.goal)} aria-describedby={fieldErrors.goal ? "goal-error" : undefined} rows={4} style={{ padding: "0.75rem", borderRadius: "8px", border: "1px solid var(--color-border)", fontSize: "1rem", resize: "vertical" }} />
+              {fieldErrors.goal && <span className="contact-field-error" id="goal-error">{fieldErrors.goal}</span>}
             </div>
+            {quote && <>
             <div style={{ display: "flex", flexDirection: "column", gap: "0.25rem" }}>
               <label htmlFor="range" style={{ fontWeight: 600, fontSize: "0.9rem" }}>Approximate project range</label>
               <select id="range" name="range" style={{ padding: "0.75rem", borderRadius: "8px", border: "1px solid var(--color-border)", fontSize: "1rem" }}>
@@ -163,6 +178,7 @@ const ContactContent = () => {
                 <option value="no-rush">No rush, just exploring</option>
               </select>
             </div>
+            </>}
             <button
               type="submit"
               disabled={!ready || status === "submitting"}
@@ -179,7 +195,7 @@ const ContactContent = () => {
               }}
               data-analytics-click="form_submit"
             >
-              {status === "submitting" ? "Sending your message…" : "Get my free website plan"}
+              {status === "submitting" ? "Sending your message…" : quote ? "Get my free website plan" : "Send message"}
             </button>
           </form>
           )}
@@ -190,11 +206,11 @@ const ContactContent = () => {
           )}
           {status !== "success" && (
           <p className="contact-info__note" style={{ marginTop: "0.75rem" }}>
-            Typical response time: within 24 hours. No obligation, no long-term contract.
+            Typical response time: one business day.
           </p>
           )}
         </div>
-        <div className="contact-info">
+        {quote && <div className="contact-info">
           <h2 className="contact-info__headline">
             Free 5-point website review
           </h2>
@@ -210,12 +226,13 @@ const ContactContent = () => {
           </ul>
           <a className="contact-info__cta" href="#inquiry">Send a message</a>
           <p className="contact-info__note">
-            Typical response time: within 24 hours. No obligation, no long-term contract.
+            Typical response time: one business day.
           </p>
-        </div>
+        </div>}
       </Card>
     </Section>
 
+    {quote && <>
     <Section
       eyebrow="What happens next"
       title="Your free consultation, step by step"
@@ -227,7 +244,7 @@ const ContactContent = () => {
     >
       <Card variant="outline">
         <ol className="feature-list" style={{ paddingLeft: "1.5rem" }}>
-          <li><strong>You fill out the form or call</strong> — I respond within 1 business day, usually sooner.</li>
+          <li><strong>You fill out the form</strong> — I respond within 1 business day, usually sooner.</li>
           <li><strong>We talk for 15-30 minutes</strong> — a quick call about your business, your goals, and what you need from a website.</li>
           <li><strong>I send a written proposal</strong> — scope, price, and timeline in writing. No verbal-only quotes.</li>
           <li><strong>You decide</strong> — no pressure, no obligation. Take the proposal and think it over.</li>
@@ -264,6 +281,7 @@ const ContactContent = () => {
       </div>
     </Section>
 
+    </>}
     <Section
       eyebrow="Contact methods"
       title="Which contact method is right for you?"

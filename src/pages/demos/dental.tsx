@@ -122,7 +122,7 @@ const testimonials = [
 ];
 
 const StarRating: React.FC = () => (
-  <div className="demo-testimonial__stars" aria-label="5 out of 5 stars">{[0,1,2,3,4].map((i) => <StarIcon key={i} size={18} />)}</div>
+  <div className="demo-testimonial__stars" role="img" aria-label="5 out of 5 stars">{[0,1,2,3,4].map((i) => <StarIcon key={i} size={18} />)}</div>
 );
 
 const typicalCosts = [
@@ -179,7 +179,7 @@ const TypicalCostExplainer: React.FC = () => {
           <CheckIcon size={36} />
           <h3>{cost.range}</h3>
           <p><strong>Note:</strong> {cost.note}</p>
-          <p style={{ fontSize: "0.8rem", marginTop: "1rem", opacity: 0.7 }}>These are typical ranges for demonstration purposes only. Your actual cost depends on your specific case, treatment plan, and insurance benefits. We provide a written estimate before any treatment begins.</p>
+          <p style={{ fontSize: "0.8rem", marginTop: "1rem" }}>These are typical ranges for demonstration purposes only. Your actual cost depends on your specific case, treatment plan, and insurance benefits. We provide a written estimate before any treatment begins.</p>
         </div>
       )}
     </div>
@@ -215,7 +215,7 @@ const CoverageSummary: React.FC = () => {
           <p>Call <a href="#demo-disclosure" aria-label="Fictional demo phone; view disclosure">(815) 555-0387</a> with your insurance card — we work with many plans and can verify your coverage.</p>
         </div>
       )}
-      <p style={{ fontSize: "0.8rem", textAlign: "center", marginTop: "1rem", opacity: 0.7 }}>This is a demo summary. It is not a guarantee of coverage or eligibility.</p>
+      <p style={{ fontSize: "0.8rem", textAlign: "center", marginTop: "1rem" }}>This is a demo summary. It is not a guarantee of coverage or eligibility.</p>
     </div>
   );
 };
@@ -500,7 +500,7 @@ const DentalDemo: React.FC = () => (
           {insuranceProviders.map((p) => (
             <div key={p.name} className="demo-brand">
               <div style={{ fontWeight: 600 }}>{p.name}</div>
-              <div style={{ fontSize: "0.8rem", opacity: 0.7 }}>{p.network}</div>
+              <div style={{ fontSize: "0.8rem" }}>{p.network}</div>
             </div>
           ))}
         </div>

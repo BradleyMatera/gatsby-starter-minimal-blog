@@ -1,3 +1,4 @@
+import { OPEN_SOURCE } from "../../../site/experience";
 import * as React from "react";
 
 /* --------------------------------------------------------------------------
@@ -19,16 +20,16 @@ const CONTRIBUTIONS: Contribution[] = [
   {
     id: "ciris-node",
     org: "CIRIS AI Ethics Engine",
-    role: "Volunteer Contributor",
-    period: "2024 – Present",
+    role: OPEN_SOURCE.type + " contributor",
+    period: "May 2025",
     description:
-      "Followed setup docs, filed bugs I hit, and opened lightweight PRs (typo fixes, README clarifications). Documented every AI-assisted change in PR descriptions.",
+      "Contributed Python backend changes and reviewed setup documentation.",
     items: [
       "Updated README/setup steps after running through the project locally.",
       "Opened small PRs (typo fixes, lint cleanups) and logged bigger ideas as issues.",
       "Documented prompt logs + AI assistance for transparency.",
     ],
-    result: "Two small PRs merged; larger refactors still live in forks/practice branches.",
+    result: "Volunteer contributions documented in the CIRISNode pull request history.",
     links: [
       { label: "View merged PRs", url: "https://github.com/CIRISAI/CIRISNode/pulls?q=is%3Apr+author%3ABradleyMatera" },
       { label: "Organization", url: "https://github.com/CIRISAI" },
@@ -37,8 +38,8 @@ const CONTRIBUTIONS: Contribution[] = [
   {
     id: "ciris-covenant",
     org: "CIRIS Covenant Site",
-    role: "Frontend Helper",
-    period: "2024",
+    role: OPEN_SOURCE.type + " contributor",
+    period: "April 2025",
     description:
       "Paired with a maintainer on the contributor application form; added environment notes (Netlify variables, preview steps) after running through deployment.",
     items: [
@@ -73,7 +74,7 @@ const ContributionsShowcase: React.FC = () => {
             Community <span className="recruiter-gradient-text">Contributions</span>
           </h2>
           <p className="recruiter-section__subtitle">
-            Unpaid, student-level contributions with documentation focus and honest scope.
+            Volunteer work on open-source projects, with links to pull requests and documentation.
           </p>
         </div>
 

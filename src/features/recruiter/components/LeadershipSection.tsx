@@ -1,3 +1,4 @@
+import { OPEN_SOURCE } from "../../../site/experience";
 import * as React from "react";
 
 /* --------------------------------------------------------------------------
@@ -89,9 +90,9 @@ const LEADERSHIP_EXPERIENCES: Experience[] = [
   },
   {
     icon: <CodeBranchIcon />,
-    title: "Junior Frontend Developer",
-    org: "CIRIS Ethical AI — Freelance, Remote",
-    period: "Oct 2024 – Jun 2025",
+    title: OPEN_SOURCE.title,
+    org: "CIRIS Ethical AI — Volunteer",
+    period: OPEN_SOURCE.period,
     description:
       "Worked on CIRIS Ethical AI by improving onboarding documentation, contributing small merged PRs, and tracking larger improvements with GitHub Issues. Built communication skills through remote freelance collaboration.",
     skills: ["Documentation", "GitHub", "Collaboration", "Debugging"],

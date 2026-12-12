@@ -8,11 +8,12 @@ import Seo from "../../@lekoarts/gatsby-theme-minimal-blog/components/seo";
 import useSiteMetadata from "../../@lekoarts/gatsby-theme-minimal-blog/hooks/use-site-metadata";
 import { Card, Link, Section, FAQAccordion, AnchorNav } from "../../ui";
 import { SERVICE_AREA_CITIES, CITY_IMAGES } from "../../shared/city-data";
+import { SITE_REFRESH_PRICE, PACKAGES } from "../../site/legal/business-identity";
 
 const pathname = "/services/website-redesign/";
 const pageTitle = "Website Redesign for Small Businesses | Bradley Matera";
 const pageDescription =
-  "Update your outdated website with a modern, fast, mobile-ready design. Keep your content and domain. Starting at $597, 3-4 week builds, written agreements included.";
+  `Update your outdated website with a modern, fast, mobile-ready design. Keep your content and domain. Starting at $${SITE_REFRESH_PRICE}, 3-4 week builds, written agreements included.`;
 
 const deliverables = [
   "Modern, mobile-ready responsive design that replaces your outdated layout",
@@ -31,7 +32,7 @@ const serviceAreaCities = SERVICE_AREA_CITIES;
 const faqs = [
   {
     q: "How much does a website redesign cost?",
-    a: "Redesigns start at $597 for a full site refresh. You pay 50% upfront to start and 50% on launch. The final price depends on the number of pages and complexity of the existing site.",
+    a: `Redesigns start at $${SITE_REFRESH_PRICE} for a full site refresh. You pay 50% upfront to start and 50% on launch. The final price depends on the number of pages and complexity of the existing site.`,
   },
   {
     q: "How long does a website redesign take?",
@@ -77,7 +78,7 @@ const WebsiteRedesignPage = () => (
         <>
           <p style={{ fontSize: "0.85rem", color: "var(--color-text-subtle)", marginBottom: "1rem" }}>Last updated: July 2026 · By Bradley Matera</p>
           <p className="direct-answer">
-            <strong>What is a website redesign?</strong> A full refresh of your existing outdated website with a modern, fast, mobile-ready design. You keep your content, domain, and search rankings. Starting at $597, builds in 3-4 weeks, written agreements included.
+            <strong>What is a website redesign?</strong> A full refresh of your existing outdated website with a modern, fast, mobile-ready design. You keep your content, domain, and search rankings. Starting at ${SITE_REFRESH_PRICE}, builds in 3-4 weeks, written agreements included.
           </p>
         </>
       }
@@ -93,9 +94,9 @@ const WebsiteRedesignPage = () => (
       <ServiceVisual kind="website-redesign" />
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/redesign-price.svg" alt="Starting at $597 illustration" className="pkg-card__bg" loading="lazy" />
+          <img src="/package-images/redesign-price.svg" alt={`Starting at $${SITE_REFRESH_PRICE} illustration`} className="pkg-card__bg" loading="lazy" />
           <div className="pkg-card__body">
-            <h2 className="pkg-card__title">Starting at $597</h2>
+            <h2 className="pkg-card__title">Starting at ${SITE_REFRESH_PRICE}</h2>
             <p className="pkg-card__desc">
               50% deposit to start, 50% on launch. Price depends on page count and site complexity.
             </p>
@@ -238,9 +239,9 @@ const WebsiteRedesignPage = () => (
           <thead>
             <tr style={{ borderBottom: "2px solid var(--color-border)" }}>
               <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Feature</th>
-              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Site Refresh — $597</th>
-              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Full Redesign — $797</th>
-              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Premium Redesign — $1,497</th>
+              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Site Refresh — ${SITE_REFRESH_PRICE}</th>
+              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Full Redesign — ${PACKAGES[1].buildPrice}</th>
+              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Premium Redesign — ${PACKAGES[2].buildPrice.toLocaleString("en-US")}</th>
             </tr>
           </thead>
           <tbody>
@@ -377,8 +378,8 @@ export const Head: HeadFC = () => {
       offers: [
         {
           "@type": "Offer",
-          name: "Website Redesign — from $597",
-          price: "597",
+          name: `Website Redesign — from $${SITE_REFRESH_PRICE}`,
+          price: String(SITE_REFRESH_PRICE),
           priceCurrency: "USD",
           description: "Full site redesign with content migration, 301 redirects, mobile-ready design, SEO structure, schema markup, 2 rounds of revisions, 3-4 week build time.",
         },

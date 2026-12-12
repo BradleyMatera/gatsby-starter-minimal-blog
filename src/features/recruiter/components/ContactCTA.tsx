@@ -1,3 +1,4 @@
+import { PROFILE } from "../../../site/profile";
 import * as React from "react";
 import { GitHubIcon, LinkedInIcon } from "../../../site/icons";
 
@@ -15,14 +16,13 @@ const ContactCTA: React.FC = () => {
           <span className="recruiter-title-accent">Great</span>
         </h2>
         <p className="recruiter-section__subtitle contact-cta__subtitle">
-          If you have a role that needs someone who learns fast,
-          communicates clearly, and brings a mix of military discipline and modern development skills — let&apos;s talk.
+          Ask about a project, a contribution or my professional background.
         </p>
 
         <div className="contact-cta__actions">
-          <a href="/contact/" className="recruiter-btn recruiter-btn--primary contact-cta__btn">Contact me</a>
+          <a href={`${PROFILE.contact}?topic=professional`} className="recruiter-btn recruiter-btn--primary contact-cta__btn">Contact me</a>
           <a
-            href="https://www.linkedin.com/in/bradmatera"
+            href={PROFILE.social.linkedin}
             target="_blank"
             rel="noopener noreferrer"
             className="recruiter-btn magnetic-btn recruiter-btn--secondary contact-cta__btn"
@@ -31,7 +31,7 @@ const ContactCTA: React.FC = () => {
             <span>LinkedIn</span>
           </a>
           <a
-            href="https://github.com/BradleyMatera"
+            href={PROFILE.social.github}
             target="_blank"
             rel="noopener noreferrer"
             className="recruiter-btn magnetic-btn recruiter-btn--secondary contact-cta__btn"

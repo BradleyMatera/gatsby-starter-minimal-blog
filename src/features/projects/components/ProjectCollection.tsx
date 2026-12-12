@@ -1,11 +1,26 @@
 import * as React from "react";
 import { useUrlState } from "../../blog/useUrlState";
 import ResponsiveFilters from "../../blog/components/ResponsiveFilters";
-import type { ProjectCardProps } from "./ProjectCard";
+import ProjectCard from "./ProjectCard";
+import { PROJECTS, PROJECT_PAGES } from "../../../site/projects";
 
-const ProjectCollection = ({ children }: React.PropsWithChildren) => {
+const ProjectCollection = () => {
   const [filters, setFilters] = useUrlState({ q: "", skill: "" });
-  const projects = React.Children.toArray(children).filter(React.isValidElement) as React.ReactElement<ProjectCardProps>[];
+  const projects = PROJECTS.filter(project => PROJECT_PAGES[project.id]).map(project => (
+    <ProjectCard
+      key={project.id}
+      title={project.name}
+      meta={project.tagline}
+      summary={project.description}
+      stack={project.tech}
+      metrics={project.metrics.map(metric => `${metric.label}: ${metric.value}`)}
+      links={[
+        { label: `${project.name} write-up`, href: `/projects/${PROJECT_PAGES[project.id]}/`, variant: "primary" },
+        ...(project.github ? [{ label: project.id === "ciris" ? "My PRs" : "GitHub", href: project.github, external: true }] : []),
+        ...(project.demo ? [{ label: project.id === "ciris" ? "CIRISNode repo" : "Live demo", href: project.demo, external: true }] : []),
+      ]}
+    />
+  ));
   const skills = Array.from(new Set(projects.flatMap((project) => project.props.stack || []))).sort();
   const visible = projects.filter(({ props }) => {
     const text = [props.title, props.meta, typeof props.summary === "string" ? props.summary : "", ...(props.stack || [])].join(" ").toLowerCase();

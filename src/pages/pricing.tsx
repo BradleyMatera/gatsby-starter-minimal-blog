@@ -1,3 +1,4 @@
+import PackageComparison from "../features/services/PackageComparison";
 import * as React from "react";
 import type { HeadFC } from "gatsby";
 import Layout from "../@lekoarts/gatsby-theme-minimal-blog/components/layout";
@@ -6,11 +7,12 @@ import useSiteMetadata from "../@lekoarts/gatsby-theme-minimal-blog/hooks/use-si
 import { Card, Link, Section, FAQAccordion, AnchorNav } from "../ui";
 import BrandArtwork from "../site/components/BrandArtwork";
 import { ShopifySpotlight } from "../features/shopify";
-import TableScroll from "../features/demos/TableScroll";
 import {
   SELLER_LEGAL_NAME,
   SELLER_DISCLOSURE_SHORT,
   PACKAGES,
+  PACKAGE_OFFERS,
+  PAYMENT_TERMS,
   HOURLY_RATE,
   SITE_REFRESH_PRICE,
   REFUND_POLICY,
@@ -19,10 +21,9 @@ import {
 
 const pathname = "/pricing/";
 const pageTitle = "Pricing — Website Design & Web Development";
-const pageDescription =
-  "Transparent website pricing for Northwest Illinois. Starter $447, Growth $797, Lead Engine from $1,497. Written agreements, no hidden fees.";
-
 const [starterPkg, growthPkg, leadEnginePkg] = PACKAGES;
+const pageDescription =
+  `Transparent website pricing for Northwest Illinois. ${starterPkg.name} $${starterPkg.buildPrice}, ${growthPkg.name} $${growthPkg.buildPrice}, ${leadEnginePkg.name} from $${leadEnginePkg.buildPrice.toLocaleString("en-US")}. Written agreements, no hidden fees.`;
 
 const alaCarteItems = [
   "Domain registration (~$15/year)",
@@ -53,22 +54,22 @@ const faqs = [
   {
     question: "What's the deposit and payment schedule?",
     answer:
-      "50% deposit to start, 50% on launch. Work begins only after the service agreement, scope, and deposit are received. Monthly support starts when the site goes live.",
+      [PAYMENT_TERMS.depositDescription, PAYMENT_TERMS.finalBalanceDescription, PAYMENT_TERMS.monthlyBillingDescription].join(" "),
   },
   {
     question: "Can I upgrade tiers later?",
     answer:
-      "Yes. If you start on Starter and want to add features later, I'll quote the difference. No need to commit to the bigger tier upfront.",
+      `Yes. If you start on ${starterPkg.name} and want to add features later, I'll quote the difference. No need to commit to the bigger tier upfront.`,
   },
   {
     question: "Do you offer payment plans?",
     answer:
-      "For Growth and Lead Engine tiers, yes. I can split the build cost into 2 or 3 payments if needed. Just ask.",
+      `For ${growthPkg.name} and ${leadEnginePkg.name} tiers, yes. I can split the build cost into 2 or 3 payments if needed. Just ask.`,
   },
   {
     question: "How long does a build take?",
     answer:
-      `Starter sites typically take ${starterPkg.buildTime}. Growth projects run ${growthPkg.buildTime}. Lead Engine timelines are defined in the written scope.`,
+      `${starterPkg.name} sites typically take ${starterPkg.buildTimeShort}. ${growthPkg.name} projects run ${growthPkg.buildTimeShort}. ${leadEnginePkg.name} timelines are defined in the written scope.`,
   },
   {
     question: "Do you work with clients outside Illinois?",
@@ -120,10 +121,7 @@ const PricingPage = () => (
             exactly what you pay, what you get, and what costs extra.
           </p>
           <p className="direct-answer" style={{ fontSize: "1.05rem", lineHeight: 1.6, marginTop: "0.75rem" }}>
-            <strong>How much does a website cost?</strong> Website builds start at ${starterPkg.buildPrice} for a Starter
-            site (up to 5 pages, SEO-ready), ${growthPkg.buildPrice} for a Growth site (up to 10 pages, Google Business Profile alignment),
-            and ${leadEnginePkg.buildPrice.toLocaleString()} for a Lead Engine site (page count and timeline defined in the written scope). Monthly
-            support ranges from ${starterPkg.monthlyPrice} to ${leadEnginePkg.monthlyPrice}. {NO_CONTRACTS_REPLACEMENT} See <Link to="/work/">work examples</Link> for evidence of delivered projects.
+            <strong>How much does a website cost?</strong> Website builds start at ${starterPkg.buildPrice} for {starterPkg.name} ({starterPkg.maxPages}), ${growthPkg.buildPrice} for {growthPkg.name} ({growthPkg.maxPages}), and ${leadEnginePkg.buildPrice.toLocaleString("en-US")} for {leadEnginePkg.name} ({leadEnginePkg.maxPages}). Optional care ranges from ${starterPkg.monthlyPrice} to ${leadEnginePkg.monthlyPrice}. {NO_CONTRACTS_REPLACEMENT} See <Link to="/work/">work examples</Link> for evidence of delivered projects.
           </p>
         </>
       }
@@ -186,28 +184,7 @@ const PricingPage = () => (
       </div>
 
       <h2 className="section-title" style={{ marginTop: "2rem" }}>Pricing comparison at a glance</h2>
-      <TableScroll label="Compare website packages">
-      <table className="pricing-comparison-table" style={{ width: "100%", borderCollapse: "collapse", marginTop: "1rem" }}>
-        <thead>
-          <tr>
-            <th scope="col" style={{ textAlign: "left", padding: "0.5rem", borderBottom: "2px solid currentColor" }}>Feature</th>
-            <th scope="col" style={{ padding: "0.5rem", borderBottom: "2px solid currentColor" }}>Starter Presence (${starterPkg.buildPrice})</th>
-            <th scope="col" style={{ padding: "0.5rem", borderBottom: "2px solid currentColor" }}>Local Growth (${growthPkg.buildPrice})</th>
-            <th scope="col" style={{ padding: "0.5rem", borderBottom: "2px solid currentColor" }}>Lead Engine (${leadEnginePkg.buildPrice.toLocaleString()}+)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td style={{ padding: "0.5rem", borderBottom: "1px solid rgba(128,128,128,0.2)" }}>Pages</td><td style={{ textAlign: "center" }}>Up to 5</td><td style={{ textAlign: "center" }}>Up to 10</td><td style={{ textAlign: "center" }}>Per scope</td></tr>
-          <tr><td style={{ padding: "0.5rem", borderBottom: "1px solid rgba(128,128,128,0.2)" }}>Monthly support</td><td style={{ textAlign: "center" }}>${starterPkg.monthlyPrice}/mo</td><td style={{ textAlign: "center" }}>${growthPkg.monthlyPrice}/mo</td><td style={{ textAlign: "center" }}>${leadEnginePkg.monthlyPrice}/mo</td></tr>
-          <tr><td style={{ padding: "0.5rem", borderBottom: "1px solid rgba(128,128,128,0.2)" }}>SEO-ready</td><td style={{ textAlign: "center" }}>Yes</td><td style={{ textAlign: "center" }}>Yes</td><td style={{ textAlign: "center" }}>Yes</td></tr>
-          <tr><td style={{ padding: "0.5rem", borderBottom: "1px solid rgba(128,128,128,0.2)" }}>Google Business Profile</td><td style={{ textAlign: "center" }}>No</td><td style={{ textAlign: "center" }}>Yes</td><td style={{ textAlign: "center" }}>Yes</td></tr>
-          <tr><td style={{ padding: "0.5rem", borderBottom: "1px solid rgba(128,128,128,0.2)" }}>Schema markup</td><td style={{ textAlign: "center" }}>Basic</td><td style={{ textAlign: "center" }}>Advanced</td><td style={{ textAlign: "center" }}>Full</td></tr>
-          <tr><td style={{ padding: "0.5rem", borderBottom: "1px solid rgba(128,128,128,0.2)" }}>Revisions</td><td style={{ textAlign: "center" }}>{starterPkg.revisionRounds} round</td><td style={{ textAlign: "center" }}>{growthPkg.revisionRounds} rounds</td><td style={{ textAlign: "center" }}>{leadEnginePkg.revisionRounds} rounds</td></tr>
-          <tr><td style={{ padding: "0.5rem", borderBottom: "1px solid rgba(128,128,128,0.2)" }}>Build time</td><td style={{ textAlign: "center" }}>~14 days</td><td style={{ textAlign: "center" }}>3-4 weeks</td><td style={{ textAlign: "center" }}>Per scope</td></tr>
-          <tr><td style={{ padding: "0.5rem" }}>E-commerce</td><td style={{ textAlign: "center" }}>No</td><td style={{ textAlign: "center" }}>No</td><td style={{ textAlign: "center" }}>Custom quoted</td></tr>
-        </tbody>
-      </table>
-      </TableScroll>
+      <PackageComparison />
     </Section>
 
     <ShopifySpotlight context={{ path: "/pricing/", intent: "budget-workspace", title: "Small-business website budget" }} placement="pricing-options" />
@@ -269,50 +246,50 @@ const PricingPage = () => (
         <div className="pkg-card">
           <img src="/package-images/essential-care.svg" alt="Essential Care plan illustration" className="pkg-card__bg" loading="lazy" />
           <div className="pkg-card__body">
-            <h2 className="pkg-card__title">Essential Care — ${starterPkg.monthlyPrice}/month</h2>
+            <h2 className="pkg-card__title">{starterPkg.monthlyPlanName} — ${starterPkg.monthlyPrice}/month</h2>
             <ul className="feature-list">
               <li>Software and dependency updates</li>
               <li>Weekly backups</li>
               <li>Uptime monitoring</li>
               <li>Security checks</li>
-              <li>24-hour response time (acknowledgment)</li>
+              <li>{starterPkg.careResponse} response target (acknowledgment)</li>
             </ul>
             <div className="card-actions">
-              <Link data-variant="ghost" to="/services/website-care-plans/">View Essential Care details</Link>
+              <Link data-variant="ghost" to="/services/website-care-plans/">View {starterPkg.monthlyPlanName} details</Link>
             </div>
           </div>
         </div>
         <div className="pkg-card">
           <img src="/package-images/growth-care.svg" alt="Growth Care plan illustration" className="pkg-card__bg" loading="lazy" />
           <div className="pkg-card__body">
-            <h2 className="pkg-card__title">Growth Care — ${growthPkg.monthlyPrice}/month</h2>
-            <p className="pkg-card__desc"><strong>Essential Care plus:</strong></p>
+            <h2 className="pkg-card__title">{growthPkg.monthlyPlanName} — ${growthPkg.monthlyPrice}/month</h2>
+            <p className="pkg-card__desc"><strong>{starterPkg.monthlyPlanName} plus:</strong></p>
             <ul className="feature-list">
               <li>Content changes and updates</li>
               <li>Monthly performance report</li>
               <li>SEO monitoring and fixes</li>
               <li>Form and lead tracking</li>
-              <li>24-hour response time (acknowledgment)</li>
+              <li>{growthPkg.careResponse} response target (acknowledgment)</li>
             </ul>
             <div className="card-actions">
-              <Link data-variant="ghost" to="/services/website-care-plans/">View Growth Care details</Link>
+              <Link data-variant="ghost" to="/services/website-care-plans/">View {growthPkg.monthlyPlanName} details</Link>
             </div>
           </div>
         </div>
         <div className="pkg-card">
           <img src="/package-images/search-care.svg" alt="Search Care plan illustration" className="pkg-card__bg" loading="lazy" />
           <div className="pkg-card__body">
-            <h2 className="pkg-card__title">Search Care — ${leadEnginePkg.monthlyPrice}/month</h2>
-            <p className="pkg-card__desc"><strong>Growth Care plus:</strong></p>
+            <h2 className="pkg-card__title">{leadEnginePkg.monthlyPlanName} — ${leadEnginePkg.monthlyPrice}/month</h2>
+            <p className="pkg-card__desc"><strong>{growthPkg.monthlyPlanName} plus:</strong></p>
             <ul className="feature-list">
               <li>Content optimization</li>
               <li>Local visibility work</li>
               <li>Quarterly strategy call</li>
               <li>Competitor monitoring</li>
-              <li>Priority support (same-day acknowledgment)</li>
+              <li>Priority support ({leadEnginePkg.careResponse} acknowledgment)</li>
             </ul>
             <div className="card-actions">
-              <Link data-variant="ghost" to="/services/website-care-plans/">View Search Care details</Link>
+              <Link data-variant="ghost" to="/services/website-care-plans/">View {leadEnginePkg.monthlyPlanName} details</Link>
             </div>
           </div>
         </div>
@@ -358,7 +335,7 @@ const PricingPage = () => (
               New website builds are priced as fixed packages, not billed by the hour. You know the total cost before work begins, so there are no surprise invoices or scope creep charges. A fixed price means I absorb the risk of unexpected complexity — not you. If a build takes longer than estimated, you still pay the agreed price.
             </p>
             <p className="pkg-card__desc">
-              A 5-page Growth package typically takes 14-21 days from kickoff to launch. That timeline includes design, development, content review, revisions, and a final QA pass before going live.
+              {growthPkg.name}: {growthPkg.maxPages}. {growthPkg.buildTime}.
             </p>
           </div>
         </div>
@@ -389,7 +366,7 @@ const PricingPage = () => (
               The monthly care plan fee covers hosting, security updates, and ongoing support — not a lock-in contract. Plans are month-to-month. You can cancel before the next billing period with no penalty, and you take your site with you.
             </p>
             <p className="pkg-card__desc">
-              The ${starterPkg.monthlyPrice}/month Starter hosting includes SSL renewal, weekly backups, and uptime monitoring. Higher tiers add content updates, performance reports, and local SEO monitoring.
+              {starterPkg.monthlyPlanName} at ${starterPkg.monthlyPrice}/month includes SSL renewal, weekly backups, and uptime monitoring. Higher tiers add content updates, performance reports, and local SEO monitoring.
             </p>
           </div>
         </div>
@@ -528,30 +505,7 @@ export const Head: HeadFC = () => {
         { "@type": "AdministrativeArea", name: "Northwest Illinois" },
       ],
       offers: [
-        {
-          "@type": "Offer",
-          name: `${starterPkg.name} — $${starterPkg.buildPrice} build + $${starterPkg.monthlyPrice}/month`,
-          price: String(starterPkg.buildPrice),
-          priceCurrency: "USD",
-          description:
-            "Up to 5 pages, mobile responsive, contact form, basic SEO, accessibility baseline, analytics setup, 1 revision round, ~14-day build time.",
-        },
-        {
-          "@type": "Offer",
-          name: `${growthPkg.name} — $${growthPkg.buildPrice} build + $${growthPkg.monthlyPrice}/month`,
-          price: String(growthPkg.buildPrice),
-          priceCurrency: "USD",
-          description:
-            "Up to 10 pages, local SEO foundations, conversion tracking, Google Business Profile alignment, 2 revision rounds, 3-4 week build time.",
-        },
-        {
-          "@type": "Offer",
-          name: `${leadEnginePkg.name} — from $${leadEnginePkg.buildPrice.toLocaleString()} build + $${leadEnginePkg.monthlyPrice}/month`,
-          price: String(leadEnginePkg.buildPrice),
-          priceCurrency: "USD",
-          description:
-            "Page count and timeline defined in written scope, custom conversion plan, service-area architecture, technical SEO, 3 revision rounds, post-launch measurement review.",
-        },
+        ...PACKAGE_OFFERS,
         {
           "@type": "Offer",
           name: `Site Refresh — $${SITE_REFRESH_PRICE}`,

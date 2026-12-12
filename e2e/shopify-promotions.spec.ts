@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const merchant = "https://realmallofamerica.myshopify.com";
+const merchant = "https://materadigitalboutique.myshopify.com";
 const fixture = {
   id: "gid://shopify/Product/1", handle: "network-router", title: "Wi-Fi Router", description: "Networking router for a home lab", productType: "Computer Accessories", availableForSale: true,
   onlineStoreUrl: `${merchant}/products/network-router`, featuredImage: { url: "https://cdn.shopify.com/s/files/1/keyboard.jpg", altText: "Wi-Fi router", width: 800, height: 800 },
@@ -16,12 +16,12 @@ for (const mode of ["light", "dark"]) {
         localStorage.setItem("analytics-consent", "denied");
         localStorage.setItem("bm-style-lab", JSON.stringify({ activePresetId: null, customVariables: {}, mode }));
       }, mode);
-      await page.route("**/.netlify/functions/shopify-catalog*", (route) => route.fulfill({ json: { merchant: "Matera Digital", products: [fixture] } }));
+      await page.route("**/.netlify/functions/shopify-catalog*", (route) => route.fulfill({ json: { merchant: "Matera Digital Boutique", products: [fixture] } }));
       await page.route("https://cdn.shopify.com/s/files/1/keyboard.jpg", (route) => route.fulfill({ body: '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800"><rect x="80" y="260" width="640" height="280" rx="20" fill="#15243a"/></svg>', contentType: "image/svg+xml" }));
       await page.goto("/aws-free-tier-honest-guide/");
       const shelf = page.locator("article[itemtype='http://schema.org/Article'] .shopify-spotlight");
       await expect(shelf).toBeVisible();
-      await expect(shelf.getByText("Shop promotion · Merchant: Matera Digital")).toBeVisible();
+      await expect(shelf.getByText("Shop promotion · Merchant: Matera Digital Boutique")).toBeVisible();
       await expect(shelf.getByRole("heading", { name: "Wi-Fi Router" })).toBeVisible();
       await expect(shelf.locator(".shopify-product__price")).toHaveText("$29.95 USD");
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
@@ -51,7 +51,7 @@ test("empty and unavailable catalogs leave no empty promotion container", async 
   await expect(page.locator("article[itemtype='http://schema.org/Article'] .shopify-spotlight")).toHaveCount(0);
   await page.unroute("**/.netlify/functions/shopify-catalog*");
   await page.route("**/.netlify/functions/shopify-catalog*", (route) => route.fulfill({ status: 503, json: { products: [] } }));
-  await page.route("https://realmallofamerica.myshopify.com/api/**", (route) => route.abort());
+  await page.route("https://materadigitalboutique.myshopify.com/api/**", (route) => route.abort());
   await Promise.all([
     page.waitForEvent("requestfailed", (request) => request.url().startsWith(`${merchant}/api/`)),
     page.reload(),

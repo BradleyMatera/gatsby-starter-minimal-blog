@@ -19,7 +19,7 @@ const WeatherWidget: React.FC<WeatherWidgetProps> = ({
 }) => {
   const conditionIcon = {
     sunny: <SunIcon size={32} />,
-    cloudy: <CloudIcon size={32} />,
+    cloudy: <CloudIcon />,
     snow: <SnowflakeIcon size={32} />,
     rain: <DropletIcon size={32} />,
   };

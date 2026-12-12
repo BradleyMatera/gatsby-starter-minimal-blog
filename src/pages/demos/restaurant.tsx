@@ -96,7 +96,7 @@ const testimonials = [
 ];
 
 const StarRating: React.FC = () => (
-  <div className="demo-testimonial__stars" aria-label="5 out of 5 stars">
+  <div className="demo-testimonial__stars" role="img" aria-label="5 out of 5 stars">
     {[0,1,2,3,4].map((i) => <StarIcon key={i} size={18} />)}
   </div>
 );

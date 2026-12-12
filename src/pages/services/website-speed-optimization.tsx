@@ -7,11 +7,12 @@ import Layout from "../../@lekoarts/gatsby-theme-minimal-blog/components/layout"
 import Seo from "../../@lekoarts/gatsby-theme-minimal-blog/components/seo";
 import useSiteMetadata from "../../@lekoarts/gatsby-theme-minimal-blog/hooks/use-site-metadata";
 import { Card, Link, Section, FAQAccordion, AnchorNav } from "../../ui";
+import { HOURLY_RATE, SPEED_AUDIT_PRICE, SPEED_FULL_PRICE } from "../../site/legal/business-identity";
 
 const pathname = "/services/website-speed-optimization/";
 const pageTitle = "Website Speed Optimization and Core Web Vitals | Bradley Matera";
 const pageDescription =
-  "Website speed optimization for small businesses. Improve LCP, INP, and CLS scores. Faster load times, better search rankings, more conversions. $65/hour.";
+  `Website speed optimization for small businesses. Improve LCP, INP, and CLS scores. Faster load times, better search rankings, more conversions. $${HOURLY_RATE}/hour.`;
 
 const speedIssues = [
   "Largest Contentful Paint above 2.5 seconds",
@@ -29,7 +30,7 @@ const speedIssues = [
 const faqs = [
   {
     q: "How much does speed optimization cost?",
-    a: "I charge $65/hour for targeted fixes, or a flat project rate for full optimization. Most small business sites need 3-6 hours of work to get Core Web Vitals into the green range. I will give you a clear scope and cost estimate before starting.",
+    a: `I charge $${HOURLY_RATE}/hour for targeted fixes, or a flat project rate for full optimization. Most small business sites need 3-6 hours of work to get Core Web Vitals into the green range. I will give you a clear scope and cost estimate before starting.`,
   },
   {
     q: "What are Core Web Vitals?",
@@ -85,7 +86,7 @@ const WebsiteSpeedPage = () => (
         <>
           <p style={{ fontSize: "0.85rem", color: "var(--color-text-subtle)", marginBottom: "1rem" }}>Last updated: July 2026 · By Bradley Matera</p>
           <p className="direct-answer">
-            <strong>What is website speed optimization?</strong> Making your website load faster and respond more quickly to user interactions. I improve Core Web Vitals (LCP, INP, CLS), optimize images, reduce JavaScript, and eliminate render-blocking resources. $65/hour or flat-rate project pricing. Faster sites rank better and convert more visitors.
+            <strong>What is website speed optimization?</strong> Making your website load faster and respond more quickly to user interactions. I improve Core Web Vitals (LCP, INP, CLS), optimize images, reduce JavaScript, and eliminate render-blocking resources. ${HOURLY_RATE}/hour or flat-rate project pricing. Faster sites rank better and convert more visitors.
           </p>
         </>
       }
@@ -245,9 +246,9 @@ const WebsiteSpeedPage = () => (
           <thead>
             <tr style={{ borderBottom: "2px solid var(--color-border)" }}>
               <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Feature</th>
-              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Audit only — $197</th>
-              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Audit + fixes — $65/hr</th>
-              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Full optimization — $497+</th>
+              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Audit only — ${SPEED_AUDIT_PRICE}</th>
+              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Audit + fixes — ${HOURLY_RATE}/hr</th>
+              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Full optimization — ${SPEED_FULL_PRICE}+</th>
             </tr>
           </thead>
           <tbody>
@@ -379,8 +380,8 @@ export const Head: HeadFC = () => {
       ],
       offers: {
         "@type": "Offer",
-        name: "Speed Optimization — $65/hour",
-        price: "65",
+        name: `Speed Optimization — $${HOURLY_RATE}/hour`,
+        price: String(HOURLY_RATE),
         priceCurrency: "USD",
         description: "Hourly speed optimization with a one-hour minimum. Most sites need 3-6 hours for full Core Web Vitals improvement.",
       },

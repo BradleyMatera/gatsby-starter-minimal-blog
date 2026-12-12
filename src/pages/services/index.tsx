@@ -1,4 +1,5 @@
-import TableScroll from "../../features/demos/TableScroll";
+import { PACKAGE_OFFERS, PACKAGES, HOURLY_RATE, SITE_REFRESH_PRICE, LOCAL_SEO_MONTHLY_PRICE } from "../../site/legal/business-identity";
+import PackageComparison from "../../features/services/PackageComparison";
 import * as React from "react";
 import BrandArtwork from "../../site/components/BrandArtwork";
 import { MonitorIcon, CodeIcon, SearchIcon, ToolsIcon, AccessibilityIcon, BoltIcon, GearIcon } from "../../site/icons";
@@ -8,33 +9,34 @@ import Seo from "../../@lekoarts/gatsby-theme-minimal-blog/components/seo";
 import useSiteMetadata from "../../@lekoarts/gatsby-theme-minimal-blog/hooks/use-site-metadata";
 import { Card, Link, Section, AnchorNav } from "../../ui";
 
+const packageTiming = PACKAGES.map(plan => plan.name + ": " + plan.buildTime + ".").join(" ");
 const pathname = "/services/";
 const pageTitle = "Website Services for Small Businesses in Northwest Illinois | Bradley Matera";
 const pageDescription =
-  "Website design, redesign, local SEO, repair, and care plans for small businesses in Northwest Illinois. Starter sites from $447 with written agreements.";
+  `Website design, redesign, local SEO, repair, and care plans for small businesses in Northwest Illinois. ${PACKAGES[0].name} sites from $${PACKAGES[0].buildPrice} with written agreements.`;
 
 const serviceCards = [
   {
     title: "Small Business Web Design",
-    desc: "New websites built from scratch. Up to 5 pages, mobile-ready, SEO-ready, contact form. Starting at $447.",
+    desc: `New websites built from scratch. ${PACKAGES[0].maxPages}, mobile-ready, SEO-ready, contact form. Starting at $${PACKAGES[0].buildPrice}.`,
     href: "/services/small-business-web-design/",
     image: "web-design.svg",
   },
   {
     title: "Website Redesign",
-    desc: "Update your outdated site with a modern, fast, mobile-ready design. Keep your content and domain. Starting at $597.",
+    desc: `Update your outdated site with a modern, fast, mobile-ready design. Keep your content and domain. Starting at $${SITE_REFRESH_PRICE}.`,
     href: "/services/website-redesign/",
     image: "website-redesign.svg",
   },
   {
     title: "Local SEO",
-    desc: "Google Business Profile setup, local search optimization, schema markup, and review management. Starting at $67/month.",
+    desc: `Google Business Profile setup, local search optimization, schema markup, and review management. Starting at $${LOCAL_SEO_MONTHLY_PRICE}/month.`,
     href: "/services/local-seo/",
     image: "local-seo.svg",
   },
   {
     title: "Website Repair",
-    desc: "Fix broken pages, forms, layouts, and errors. $65/hour or a full $597 refresh for outdated sites.",
+    desc: `Fix broken pages, forms, layouts, and errors. $${HOURLY_RATE}/hour or a full $${SITE_REFRESH_PRICE} refresh for outdated sites.`,
     href: "/services/website-repair/",
     image: "website-repair.svg",
   },
@@ -46,13 +48,13 @@ const serviceCards = [
   },
   {
     title: "Website Speed Optimization",
-    desc: "Improve Core Web Vitals (LCP, INP, CLS). Faster load times, better search rankings, more conversions. $65/hour or flat-rate.",
+    desc: `Improve Core Web Vitals (LCP, INP, CLS). Faster load times, better search rankings, more conversions. $${HOURLY_RATE}/hour or flat-rate.`,
     href: "/services/website-speed-optimization/",
     image: "website-speed.svg",
   },
   {
     title: "Website Care Plans",
-    desc: "Ongoing maintenance, updates, backups, and monitoring. Three tiers from $37 to $97 per month. Written agreements included.",
+    desc: `Ongoing maintenance, updates, backups, and monitoring. Three tiers from $${PACKAGES[0].monthlyPrice} to $${PACKAGES[2].monthlyPrice} per month. Written agreements included.`,
     href: "/services/website-care-plans/",
     image: "website-care.svg",
   },
@@ -86,7 +88,7 @@ const ServicesPage = () => (
       description={
         <>
           <p className="direct-answer">
-            <strong>What website services does Bradley Matera offer?</strong> Website design, redesign, local SEO, repair, accessibility audits, and ongoing care plans for small businesses in Northwest Illinois and Southern Wisconsin. Starter sites from $447, builds in 14 days, written agreements included. Pick a service below to see pricing, deliverables, and process.
+            <strong>What website services does Bradley Matera offer?</strong> Website design, redesign, local SEO, repair, accessibility audits, and ongoing care plans for small businesses in Northwest Illinois and Southern Wisconsin. Builds start at {`$${PACKAGES[0].buildPrice}`} with a written scope. Pick a service below to see pricing, deliverables, and process.
           </p>
         </>
       }
@@ -123,92 +125,7 @@ const ServicesPage = () => (
         </p>
       }
     >
-      <TableScroll label="Package comparison table">
-<table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.95rem" }}>
-          <thead>
-            <tr style={{ borderBottom: "2px solid var(--color-border)" }}>
-              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Feature</th>
-              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Starter — $447</th>
-              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Growth — $797</th>
-              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Premium — $1,497</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr style={{ borderBottom: "1px solid var(--color-border)" }}>
-              <td style={{ padding: "0.75rem" }}>Pages</td>
-              <td style={{ padding: "0.75rem" }}>1 page</td>
-              <td style={{ padding: "0.75rem" }}>Up to 5 pages</td>
-              <td style={{ padding: "0.75rem" }}>Up to 10 pages</td>
-            </tr>
-            <tr style={{ borderBottom: "1px solid var(--color-border)" }}>
-              <td style={{ padding: "0.75rem" }}>Build time</td>
-              <td style={{ padding: "0.75rem" }}>7-14 days</td>
-              <td style={{ padding: "0.75rem" }}>14-21 days</td>
-              <td style={{ padding: "0.75rem" }}>21-28 days</td>
-            </tr>
-            <tr style={{ borderBottom: "1px solid var(--color-border)" }}>
-              <td style={{ padding: "0.75rem" }}>Mobile responsive</td>
-              <td style={{ padding: "0.75rem" }}>Yes</td>
-              <td style={{ padding: "0.75rem" }}>Yes</td>
-              <td style={{ padding: "0.75rem" }}>Yes</td>
-            </tr>
-            <tr style={{ borderBottom: "1px solid var(--color-border)" }}>
-              <td style={{ padding: "0.75rem" }}>Contact form</td>
-              <td style={{ padding: "0.75rem" }}>Yes</td>
-              <td style={{ padding: "0.75rem" }}>Yes</td>
-              <td style={{ padding: "0.75rem" }}>Yes</td>
-            </tr>
-            <tr style={{ borderBottom: "1px solid var(--color-border)" }}>
-              <td style={{ padding: "0.75rem" }}>SEO setup</td>
-              <td style={{ padding: "0.75rem" }}>Basic</td>
-              <td style={{ padding: "0.75rem" }}>Local SEO</td>
-              <td style={{ padding: "0.75rem" }}>Local SEO + schema</td>
-            </tr>
-            <tr style={{ borderBottom: "1px solid var(--color-border)" }}>
-              <td style={{ padding: "0.75rem" }}>Google Business Profile</td>
-              <td style={{ padding: "0.75rem" }}>No</td>
-              <td style={{ padding: "0.75rem" }}>Setup included</td>
-              <td style={{ padding: "0.75rem" }}>Setup + optimization</td>
-            </tr>
-            <tr style={{ borderBottom: "1px solid var(--color-border)" }}>
-              <td style={{ padding: "0.75rem" }}>Schema markup</td>
-              <td style={{ padding: "0.75rem" }}>Basic</td>
-              <td style={{ padding: "0.75rem" }}>Service + FAQ</td>
-              <td style={{ padding: "0.75rem" }}>Service + FAQ + Breadcrumb</td>
-            </tr>
-            <tr style={{ borderBottom: "1px solid var(--color-border)" }}>
-              <td style={{ padding: "0.75rem" }}>Accessibility</td>
-              <td style={{ padding: "0.75rem" }}>Baseline</td>
-              <td style={{ padding: "0.75rem" }}>WCAG 2.2 AA</td>
-              <td style={{ padding: "0.75rem" }}>WCAG 2.2 AA + audit</td>
-            </tr>
-            <tr style={{ borderBottom: "1px solid var(--color-border)" }}>
-              <td style={{ padding: "0.75rem" }}>Revisions</td>
-              <td style={{ padding: "0.75rem" }}>1 round</td>
-              <td style={{ padding: "0.75rem" }}>2 rounds</td>
-              <td style={{ padding: "0.75rem" }}>3 rounds</td>
-            </tr>
-            <tr style={{ borderBottom: "1px solid var(--color-border)" }}>
-              <td style={{ padding: "0.75rem" }}>30-day warranty</td>
-              <td style={{ padding: "0.75rem" }}>Yes</td>
-              <td style={{ padding: "0.75rem" }}>Yes</td>
-              <td style={{ padding: "0.75rem" }}>Yes</td>
-            </tr>
-            <tr style={{ borderBottom: "1px solid var(--color-border)" }}>
-              <td style={{ padding: "0.75rem" }}>Post-launch review</td>
-              <td style={{ padding: "0.75rem" }}>No</td>
-              <td style={{ padding: "0.75rem" }}>No</td>
-              <td style={{ padding: "0.75rem" }}>30-day measurement</td>
-            </tr>
-            <tr>
-              <td style={{ padding: "0.75rem" }}>Monthly care</td>
-              <td style={{ padding: "0.75rem" }}>$37/month optional</td>
-              <td style={{ padding: "0.75rem" }}>$67/month optional</td>
-              <td style={{ padding: "0.75rem" }}>$97/month optional</td>
-            </tr>
-          </tbody>
-        </table>
-</TableScroll>
+      <PackageComparison />
       <div className="card-actions" style={{ marginTop: "1.5rem" }}>
         <Link data-variant="primary" to="/pricing/">See full pricing</Link>
         <Link data-variant="ghost" to="/contact/">Get a free plan</Link>
@@ -230,13 +147,13 @@ const ServicesPage = () => (
         <Card>
           <h3 className="feature-card__title">2. Design and build</h3>
           <p className="feature-card__body">
-            I build a fast, mobile-ready site for your business. You see real progress. Two rounds of revisions included.
+            I build a fast, mobile-ready site for your business. You see real progress. Revision rounds depend on your selected package.
           </p>
         </Card>
         <Card>
           <h3 className="feature-card__title">3. Launch and support</h3>
           <p className="feature-card__body">
-            I launch your site, set up hosting, and handle updates. 24-hour response times, 30-day warranty, month-to-month care plans.
+            I launch your site, set up hosting, and handle updates. Care plans are month-to-month with package-defined response targets and a 30-day warranty.
           </p>
         </Card>
       </div>
@@ -249,13 +166,13 @@ const ServicesPage = () => (
         <Card variant="outline">
           <h3 className="feature-card__title">How much do website services cost?</h3>
           <p className="feature-card__body">
-            Starter sites start at $447, Growth sites at $797, and Premium sites at $1,497. Hourly repair work is $65/hour. Monthly care plans range from $37 to $97. All prices are flat-rate with no hidden fees.
+            {PACKAGES.map(plan => plan.name + ": $" + plan.buildPrice.toLocaleString("en-US")).join("; ")}. See pricing for optional care and repair rates.
           </p>
         </Card>
         <Card variant="outline">
           <h3 className="feature-card__title">How long does a website build take?</h3>
           <p className="feature-card__body">
-            A Starter site takes 7-14 days, a Growth site takes 14-21 days, and a Premium site takes 21-28 days. Timelines assume you provide content and feedback promptly. Rush builds are available if you have a deadline.
+            {packageTiming}
           </p>
         </Card>
         <Card variant="outline">
@@ -331,31 +248,25 @@ export const Head: HeadFC = () => {
         { "@type": "AdministrativeArea", name: "Northwest Illinois" },
       ],
       offers: [
+        ...PACKAGE_OFFERS,
         {
           "@type": "Offer",
-          name: "Small Business Web Design — from $447",
-          price: "447",
-          priceCurrency: "USD",
-          description: "Up to 5 pages, mobile-ready, SEO-ready, contact form, hosting setup, schema markup, 2 rounds of revisions, 14-day build time.",
-        },
-        {
-          "@type": "Offer",
-          name: "Website Redesign — from $597",
-          price: "597",
+          name: `Website Redesign — from $${SITE_REFRESH_PRICE}`,
+          price: String(SITE_REFRESH_PRICE),
           priceCurrency: "USD",
           description: "Modern redesign of existing outdated sites. Keep content and domain. Mobile-ready, SEO-ready, schema markup.",
         },
         {
           "@type": "Offer",
-          name: "Local SEO — from $67/month",
-          price: "67",
+          name: `Local SEO — from $${LOCAL_SEO_MONTHLY_PRICE}/month`,
+          price: String(LOCAL_SEO_MONTHLY_PRICE),
           priceCurrency: "USD",
           description: "Google Business Profile setup, local search optimization, schema markup, review management.",
         },
         {
           "@type": "Offer",
-          name: "Website Repair — $65/hour or $597 refresh",
-          price: "65",
+          name: `Website Repair — $${HOURLY_RATE}/hour or $${SITE_REFRESH_PRICE} refresh`,
+          price: String(HOURLY_RATE),
           priceCurrency: "USD",
           description: "Fix broken pages, forms, layouts, and errors. Hourly rate or full site refresh.",
         },

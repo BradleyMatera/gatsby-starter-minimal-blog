@@ -1,6 +1,10 @@
-# Bradley Matera — Small Business Web Design
+# Bradley Matera — Technology portfolio
 
-> Fast, accessible, locally optimized websites built directly by Bradley Matera, with transparent pricing, measurable deliverables, no long contract, and no agency handoff. Based in Durand, Illinois. Serving Northwest Illinois and Southern Wisconsin.
+> ERP Support Specialist at Helm Group since September 2026. Background in business operations, enterprise applications, SQL reporting, application development, AWS and AI integrations.
+
+- [Professional experience](https://bradleymatera.dev/recruiter/) — employment, volunteer contributions and credentials
+- [Technical projects](https://bradleymatera.dev/projects/)
+- [Matera Digital](https://bradleymatera.dev/for-business/) — independent website services
 
 ## Services
 

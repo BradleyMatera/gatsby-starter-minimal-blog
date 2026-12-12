@@ -393,7 +393,7 @@ async function runLocalChecks() {
   walkDir(PUBLIC_DIR, allFiles);
 
   for (const filePath of allFiles) {
-    const relPath = path.relative(PUBLIC_DIR, filePath);
+    const relPath = path.relative(PUBLIC_DIR, filePath).split(path.sep).join("/");
     const html = readHTMLFile(filePath);
     if (!html) continue;
     checkPage(relPath, html, relPath);

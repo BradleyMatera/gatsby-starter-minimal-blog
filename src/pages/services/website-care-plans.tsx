@@ -1,3 +1,4 @@
+import { PACKAGES, PAYMENT_TERMS, HOURLY_RATE } from "../../site/legal/business-identity";
 import TableScroll from "../../features/demos/TableScroll";
 import * as React from "react";
 import BrandArtwork from "../../site/components/BrandArtwork";
@@ -11,12 +12,12 @@ import { Card, Link, Section, FAQAccordion, AnchorNav } from "../../ui";
 const pathname = "/services/website-care-plans/";
 const pageTitle = "Website Care Plans and Maintenance | Bradley Matera";
 const pageDescription =
-  "Website care plans and ongoing maintenance for small businesses. Three tiers from $37 to $97 per month with updates, backups, monitoring, and support.";
+  `Website care plans and ongoing maintenance for small businesses. Three tiers from $${PACKAGES[0].monthlyPrice} to $${PACKAGES[2].monthlyPrice} per month with updates, backups, monitoring, and support.`;
 
 const careTiers = [
   {
-    name: "Essential",
-    price: "$37",
+    name: PACKAGES[0].monthlyPlanName,
+    price: "$" + PACKAGES[0].monthlyPrice,
     period: "/month",
     desc: "Keep your site secure, backed up, and online.",
     image: "/package-images/essential-care.svg",
@@ -25,37 +26,37 @@ const careTiers = [
       "Weekly off-site backups",
       "Uptime monitoring with email alerts",
       "30-minute monthly maintenance window",
-      "Email support, 48-hour response",
+      `Email support, ${PACKAGES[0].careResponse} response`,
     ],
   },
   {
-    name: "Growth",
-    price: "$67",
+    name: PACKAGES[1].monthlyPlanName,
+    price: "$" + PACKAGES[1].monthlyPrice,
     period: "/month",
     desc: "Updates, content changes, and faster support.",
     image: "/package-images/growth-care.svg",
     features: [
-      "Everything in Essential",
+      `Everything in ${PACKAGES[0].monthlyPlanName}`,
       "Bi-weekly security and plugin updates",
       "Daily off-site backups",
       "2 content updates per month (text, images, pages)",
-      "Priority email support, 24-hour response",
+      `Priority email support, ${PACKAGES[1].careResponse} response`,
       "Monthly uptime and performance report",
     ],
   },
   {
-    name: "Search",
-    price: "$97",
+    name: PACKAGES[2].monthlyPlanName,
+    price: "$" + PACKAGES[2].monthlyPrice,
     period: "/month",
     desc: "Maintenance plus local SEO and strategy.",
     image: "/package-images/search-care.svg",
     features: [
-      "Everything in Growth",
+      `Everything in ${PACKAGES[1].monthlyPlanName}`,
       "Weekly security updates",
       "Google Business Profile management",
       "Local SEO monitoring and monthly ranking report",
       "Monthly strategy call (30 minutes)",
-      "Priority support, same-day response",
+      `Priority support, ${PACKAGES[2].careResponse} response`,
     ],
   },
 ];
@@ -68,7 +69,7 @@ const comparisonRows = [
   { feature: "Google Business Profile", essential: "—", growth: "—", search: "Yes" },
   { feature: "Local SEO monitoring", essential: "—", growth: "—", search: "Yes" },
   { feature: "Monthly strategy call", essential: "—", growth: "—", search: "30 minutes" },
-  { feature: "Support response time", essential: "48 hours", growth: "24 hours", search: "Same day" },
+  { feature: "Support response time", essential: PACKAGES[0].careResponse, growth: PACKAGES[1].careResponse, search: PACKAGES[2].careResponse },
   { feature: "Monthly performance report", essential: "—", growth: "Yes", search: "Yes" },
 ];
 
@@ -79,11 +80,11 @@ const faqs = [
   },
   {
     q: "Are there contracts?",
-    a: "No. All care plans are month-to-month. You can cancel, upgrade, or downgrade anytime with 30 days notice. You own your site and all its content regardless.",
+    a: PAYMENT_TERMS.monthlyBillingDescription,
   },
   {
     q: "What counts as a content update?",
-    a: "A content update is changing text, swapping images, adding a blog post, or adding a new page. Major redesigns or new features are billed separately at $65/hour.",
+    a: `A content update is changing text, swapping images, adding a blog post, or adding a new page. Major redesigns or new features are billed separately at $${HOURLY_RATE}/hour.`,
   },
   {
     q: "What happens if my site goes down?",
@@ -121,7 +122,7 @@ const WebsiteCarePlansPage = () => (
         <>
           <p style={{ fontSize: "0.85rem", color: "var(--color-text-subtle)", marginBottom: "1rem" }}>Last updated: July 2026 · By Bradley Matera</p>
           <p className="direct-answer">
-            <strong>What are website care plans?</strong> Ongoing maintenance, security updates, backups, and support for your website. Three tiers from $37 to $97 per month. No long-term commitment. Website care plans are month-to-month. Every website project still uses a written service agreement and scope of work. Your site stays secure, backed up, and online.
+            <strong>What are website care plans?</strong> Ongoing maintenance, security updates, backups, and support for your website. Three tiers from {`$${PACKAGES[0].monthlyPrice} to $${PACKAGES[2].monthlyPrice}`} per month. No long-term commitment. Website care plans are month-to-month. Every website project still uses a written service agreement and scope of work. Your site stays secure, backed up, and online.
           </p>
         </>
       }
@@ -173,9 +174,7 @@ const WebsiteCarePlansPage = () => (
           <thead>
             <tr>
               <th>Feature</th>
-              <th>Essential ($37)</th>
-              <th>Growth ($67)</th>
-              <th>Search ($97)</th>
+              {PACKAGES.map(plan => <th scope="col" key={plan.id}>{plan.monthlyPlanName} (${plan.monthlyPrice})</th>)}
             </tr>
           </thead>
           <tbody>
@@ -230,7 +229,7 @@ const WebsiteCarePlansPage = () => (
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Content updates</h3>
             <p className="pkg-card__desc">
-              Growth and Search plans include content changes — text edits, image swaps, new pages, blog posts.
+              {PACKAGES[1].monthlyPlanName} and {PACKAGES[2].monthlyPlanName} plans include content changes — text edits, image swaps, new pages, blog posts.
             </p>
           </div>
         </div>
@@ -239,7 +238,7 @@ const WebsiteCarePlansPage = () => (
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Local SEO</h3>
             <p className="pkg-card__desc">
-              Search plan includes Google Business Profile management and monthly local ranking reports.
+              {PACKAGES[2].monthlyPlanName} includes Google Business Profile management and monthly local ranking reports.
             </p>
           </div>
         </div>
@@ -248,7 +247,7 @@ const WebsiteCarePlansPage = () => (
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Support</h3>
             <p className="pkg-card__desc">
-              Email support with target response times. Search plan includes a monthly strategy call.
+              Email support with target response times. {PACKAGES[2].monthlyPlanName} includes a monthly strategy call.
             </p>
           </div>
         </div>
@@ -270,9 +269,7 @@ const WebsiteCarePlansPage = () => (
           <thead>
             <tr style={{ borderBottom: "2px solid var(--color-border)" }}>
               <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Feature</th>
-              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Essential — $37/mo</th>
-              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Growth — $67/mo</th>
-              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Search — $97/mo</th>
+              {PACKAGES.map(plan => <th scope="col" key={plan.id}>{plan.monthlyPlanName} — ${plan.monthlyPrice}/mo</th>)}
             </tr>
           </thead>
           <tbody>
@@ -320,9 +317,9 @@ const WebsiteCarePlansPage = () => (
             </tr>
             <tr style={{ borderBottom: "1px solid var(--color-border)" }}>
               <td style={{ padding: "0.75rem" }}>Response time</td>
-              <td style={{ padding: "0.75rem" }}>48 hours</td>
-              <td style={{ padding: "0.75rem" }}>24 hours</td>
-              <td style={{ padding: "0.75rem" }}>Same day</td>
+              <td style={{ padding: "0.75rem" }}>{PACKAGES[0].careResponse}</td>
+              <td style={{ padding: "0.75rem" }}>{PACKAGES[1].careResponse}</td>
+              <td style={{ padding: "0.75rem" }}>{PACKAGES[2].careResponse}</td>
             </tr>
             <tr style={{ borderBottom: "1px solid var(--color-border)" }}>
               <td style={{ padding: "0.75rem" }}>Monthly report</td>
@@ -401,29 +398,13 @@ export const Head: HeadFC = () => {
         { "@type": "City", name: "Beloit, Wisconsin" },
         { "@type": "AdministrativeArea", name: "Northwest Illinois" },
       ],
-      offers: [
-        {
-          "@type": "Offer",
-          name: "Essential Care Plan — $37/month",
-          price: "37",
-          priceCurrency: "USD",
-          description: "Monthly security updates, weekly off-site backups, uptime monitoring, 48-hour email support.",
-        },
-        {
-          "@type": "Offer",
-          name: "Growth Care Plan — $67/month",
-          price: "67",
-          priceCurrency: "USD",
-          description: "Bi-weekly updates, daily backups, 2 content updates per month, 24-hour priority support, monthly performance report.",
-        },
-        {
-          "@type": "Offer",
-          name: "Search Care Plan — $97/month",
-          price: "97",
-          priceCurrency: "USD",
-          description: "Weekly updates, daily backups, Google Business Profile management, local SEO monitoring, monthly strategy call, same-day support.",
-        },
-      ],
+      offers: PACKAGES.map(plan => ({
+        "@type": "Offer",
+        name: plan.monthlyPlanName,
+        price: String(plan.monthlyPrice),
+        priceCurrency: "USD",
+        description: PAYMENT_TERMS.monthlyBillingDescription,
+      })),
     },
     {
       "@context": "https://schema.org",

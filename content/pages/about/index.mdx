@@ -3,7 +3,9 @@ title: "About"
 slug: "/about"
 ---
 
-import { ShopifySpotlight } from "../../../src/features/shopify";
+import { PROFILE } from "../../../src/site/profile";
+import { CURRENT_ROLE, EDUCATION, AWS_INTERNSHIP } from "../../../src/site/experience";
+import { CERTIFICATIONS } from "../../../src/site/certifications";
 import BrandArtwork from "../../../src/site/components/BrandArtwork";
 
 import { Section, Link } from "../../../src/ui";
@@ -13,7 +15,8 @@ import { MonitorIcon, ServerIcon, CloudIcon, BrainIcon } from "../../../src/site
 <div className="about-hero editorial-about-intro">
   <div>
     <h2>Hi, I'm Brad Matera</h2>
-    <p>I like building things and figuring out how they work.</p>
+    <p>{PROFILE.headline} · {CURRENT_ROLE.period}</p>
+    <p>My work connects enterprise applications and business operations. My technical background includes SQL, reporting, cloud support, software development and AI integrations.</p>
     <Link to="/contact/" data-variant="primary">Let's talk</Link>
   </div>
   <img src="/brand/bradley-matera-portrait.webp" alt="Bradley Matera" width="320" height="320" decoding="async" />
@@ -31,8 +34,7 @@ import { MonitorIcon, ServerIcon, CloudIcon, BrainIcon } from "../../../src/site
                 <div className="about-profile__bio">
                   <p>I built my first PC when I was around 12. It was an old Gateway machine, and that is where a lot of this started. I spent a lot of time messing with HTML pages, installing game mods, and figuring out what broke when you changed things.</p>
                   <p>I did not go straight into software after high school. I spent years working in different fields, including the Army as a medic and later in operations, logistics, case management, and rescue work. Those jobs were intense, but they taught me how to stay calm when things get messy and how important clear documentation is.</p>
-                  <p>I came back to tech seriously in 2023 when I enrolled in the Web Development program at Full Sail University. I graduated on October 31, 2025 with a Bachelor of Science in Web Development, finished as the salutatorian of the program, and graduated with a 3.64 GPA.</p>
-                  <p>That is the version of me this page is meant to reflect. I am not trying to sound like a senior engineer. What I can say honestly is that I have been building a lot since March 2024, and GitHub has become the place where I work through ideas, test them, and keep a record of what I learned.</p>
+                  <p>I returned to technology through {EDUCATION.org}, where I earned a {EDUCATION.title} in {EDUCATION.period}. My AWS internship brought cloud support and application development together.</p>
                   <p>If you are here because you searched for a web developer in Durand, Davis, or nearby Northwest Illinois, I also put together a separate <Link to="/web-developer-durand-davis-illinois/">local work page</Link> so the service area, proof, and fit are easy to scan without digging through the rest of the portfolio.</p>
                 </div>
               </div>
@@ -59,7 +61,7 @@ import { MonitorIcon, ServerIcon, CloudIcon, BrainIcon } from "../../../src/site
             <img className="about-project-preview" src="/images/projects/car-match.png" alt="Backend project preview" loading="lazy" width="720" height="450" />
             <SkillCategory icon={<ServerIcon />} title="Backend">
               <p>Backend work is a big part of that lab too. Projects like Car-Match pushed me into Express, auth, APIs, moderation and logging ideas, and the kind of data flow problems that make more sense once you try wiring the pieces together yourself.</p>
-              <p>I do not frame those as production systems. I frame them as real learning reps. Each one teaches me something about structure, debugging, deployment, or how small backend decisions ripple through the rest of the app.</p>
+              <p>I use these projects to explore how the interface, API and database fit together.</p>
             </SkillCategory>
           </div>
           <div className="build-card">
@@ -143,94 +145,26 @@ import { MonitorIcon, ServerIcon, CloudIcon, BrainIcon } from "../../../src/site
           <article className="about-panel about-panel--work feature-card how-i-work__focus">
             <div className="about-work__panel">
               <h3 className="feature-card__title"><strong>Degree</strong> - Full Sail University</h3>
-              <p>Bachelor of Science in Web Development, awarded October 31, 2025.</p>
-              <p>I graduated as the salutatorian of the Web Development program with a 3.64 GPA.</p>
+              <p>{EDUCATION.title}, {EDUCATION.period}.</p>
               <p>Coursework included web architecture, interface programming, database systems, server-side languages, cloud application development, secure application development, and deployment of web applications.</p>
             </div>
           </article>
           <article className="about-panel about-panel--work feature-card how-i-work__collaboration">
             <div className="about-work__panel">
-              <h3 className="feature-card__title"><strong>Recent experience</strong> - AWS internship</h3>
+              <h3 className="feature-card__title">{AWS_INTERNSHIP.title}</h3>
               <p>In summer 2025 I interned at Amazon as a Cloud Support Engineer intern, where I worked in training environments and practiced cloud troubleshooting workflows.</p>
               <p>That experience gave me more hands-on exposure to cloud systems, documentation, and the kind of troubleshooting process that makes more sense once you have to explain it to someone else.</p>
             </div>
           </article>
         </div>
         <div className="certification-cards">
-          <article className="certification-card">
-            <div className="certification-card__title">
-              <a href="https://www.credly.com/badges/fcbb3120-f086-4784-9cb5-80daca9fb61a/linked_in_profile" target="_blank" rel="noopener noreferrer">
-                AWS Certified AI Practitioner
-              </a>
-            </div>
-            <div className="certification-card__issuer">Amazon Web Services (AWS)</div>
-            <div className="certification-card__dates">Issued Aug 2025 · Expires Aug 2028</div>
-          </article>
-          <article className="certification-card">
-            <div className="certification-card__title">
-              <a href="https://www.credly.com/badges/fe12a8a4-dacf-43cb-bfe1-c8c75e20585f/linked_in_profile" target="_blank" rel="noopener noreferrer">
-                AWS Certified Solutions Architect - Associate
-              </a>
-            </div>
-            <div className="certification-card__issuer">Amazon Web Services (AWS)</div>
-            <div className="certification-card__dates">Issued Jul 2025 · Expires Jul 2028</div>
-          </article>
-          <article className="certification-card">
-            <div className="certification-card__title">
-              <a href="https://www.freecodecamp.org/certification/bradleymatera/foundational-c-sharp-with-microsoft" target="_blank" rel="noopener noreferrer">
-                Foundational C# with Microsoft
-              </a>
-            </div>
-            <div className="certification-card__issuer">freeCodeCamp</div>
-            <div className="certification-card__dates">Issued Jan 2025</div>
-            <div className="certification-card__id">Credential ID: bradleymatera-fcswm</div>
-          </article>
-          <article className="certification-card">
-            <div className="certification-card__title">
-              <a href="https://www.freecodecamp.org/certification/bradleymatera/javascript-algorithms-and-data-structures-v8" target="_blank" rel="noopener noreferrer">
-                JavaScript Algorithms and Data Structures
-              </a>
-            </div>
-            <div className="certification-card__issuer">freeCodeCamp</div>
-            <div className="certification-card__dates">Issued Dec 2024</div>
-            <div className="certification-card__id">Credential ID: bradleymatera-jaads</div>
-          </article>
+          {CERTIFICATIONS.map(cert => (
+            <article key={cert.id} className="certification-card">
+              <h3 className="certification-card__title"><a href={cert.verifyUrl}>{cert.name}</a></h3>
+              <p>{cert.issuer} · {cert.date}</p>
+            </article>
+          ))}
         </div>
-        <details className="certification-more">
-          <summary className="certification-more__summary">Other supporting certifications</summary>
-          <div className="certification-more__grid">
-            <article className="certification-card certification-card--compact">
-              <div className="certification-card__title">
-                <a href="https://www.freecodecamp.org/certification/bradleymatera/responsive-web-design" target="_blank" rel="noopener noreferrer">
-                  Responsive Web Design
-                </a>
-              </div>
-              <div className="certification-card__issuer">freeCodeCamp</div>
-              <div className="certification-card__dates">Issued Dec 2024</div>
-              <div className="certification-card__id">Credential ID: bradleymatera-rwd</div>
-            </article>
-            <article className="certification-card certification-card--compact">
-              <div className="certification-card__title">Creating Your Personal Brand</div>
-              <div className="certification-card__issuer">LinkedIn</div>
-              <div className="certification-card__dates">Issued Sep 2024</div>
-            </article>
-            <article className="certification-card certification-card--compact">
-              <div className="certification-card__title">Getting Things Done</div>
-              <div className="certification-card__issuer">LinkedIn</div>
-              <div className="certification-card__dates">Issued Sep 2024</div>
-            </article>
-            <article className="certification-card certification-card--compact">
-              <div className="certification-card__title">Interpersonal Communication (2020)</div>
-              <div className="certification-card__issuer">LinkedIn</div>
-              <div className="certification-card__dates">Issued Sep 2024</div>
-            </article>
-            <article className="certification-card certification-card--compact">
-              <div className="certification-card__title">Professional Networking</div>
-              <div className="certification-card__issuer">LinkedIn</div>
-              <div className="certification-card__dates">Issued Sep 2024</div>
-            </article>
-          </div>
-        </details>
       </div>
     </Section>
 
@@ -242,7 +176,6 @@ import { MonitorIcon, ServerIcon, CloudIcon, BrainIcon } from "../../../src/site
       </picture>
     </div>
 
-    <ShopifySpotlight context={{ path: "/about/", intent: "maker-workspace", title: "Bradley Matera: hands-on development and maker projects" }} placement="about-maker" />
 
     <Section
       className="section-surface about-section"
@@ -265,12 +198,12 @@ import { MonitorIcon, ServerIcon, CloudIcon, BrainIcon } from "../../../src/site
         <div className="about-panel">
           <div className="about-cta__grid">
             <div className="about-cta__left">
-              <h3 className="feature-card__title"><strong>Let's talk</strong> - Open to junior roles, freelance work, and collaborations</h3>
-              <p>I am looking for opportunities to grow and collaborate. If you need someone eager to learn, build useful things, and communicate clearly, whether that is a small freelance job or a junior developer role, I would like to talk.</p>
+              <h3 className="feature-card__title">Professional contact</h3>
+              <p>Ask about a technical project or get in touch about website services through Matera Digital.</p>
               <ul className="feature-list about-cta__list">
                 <li><a href="/contact/">Contact Bradley</a></li>
-                <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/bradmatera" target="_blank" rel="noopener noreferrer">/in/bradmatera</a></li>
-                <li><strong>GitHub:</strong> <a href="https://github.com/BradleyMatera" target="_blank" rel="noopener noreferrer">@BradleyMatera</a></li>
+                <li><strong>LinkedIn:</strong> <a href={PROFILE.social.linkedin} target="_blank" rel="noopener noreferrer">/in/bradmatera</a></li>
+                <li><strong>GitHub:</strong> <a href={PROFILE.social.github} target="_blank" rel="noopener noreferrer">@BradleyMatera</a></li>
               </ul>
               <div className="card-actions">
                 <Link to="/projects/" data-variant="primary">View case studies</Link>

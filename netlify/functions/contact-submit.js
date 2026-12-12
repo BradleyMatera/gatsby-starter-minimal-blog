@@ -30,6 +30,7 @@ exports.handler = async (event) => {
       const params = new URLSearchParams(event.body || "");
       data = {
         name: params.get("name") || "",
+        topic: params.get("topic") || "website",
         business: params.get("business") || "",
         contact: params.get("contact") || "",
         website: params.get("website") || "",
@@ -59,7 +60,15 @@ exports.handler = async (event) => {
     };
   }
 
-  if (!data.name || !data.business || !data.contact) {
+  const topics = new Map([
+    ["website", "Website plan request"],
+    ["support", "Order and customer support"],
+    ["professional", "Professional inquiry"],
+    ["general", "General inquiry"],
+  ]);
+  const topic = data.topic || "website";
+  const required = ["name", "contact", topic === "website" ? "business" : "goal"];
+  if (!topics.has(topic) || required.some(key => typeof data[key] !== "string" || !data[key].trim())) {
     return {
       statusCode: 400,
       headers: { "Content-Type": "application/json" },
@@ -68,11 +77,12 @@ exports.handler = async (event) => {
   }
 
   try {
-    const sent = await sendContactNotification(data);
+    const subject = topics.get(topic);
+    const sent = await sendContactNotification({ ...data, subject });
 
     // Also send to ops platform intake API (creates lead, task, contact, etc.)
     try {
-      await fetch("https://ops.bradleymatera.dev/api/intake/intake", {
+      if (topic === "website") await fetch("https://ops.bradleymatera.dev/api/intake/intake", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

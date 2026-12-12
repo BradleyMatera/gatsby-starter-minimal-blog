@@ -61,9 +61,11 @@ export interface PackageDefinition {
   buildPrice: number;
   monthlyPrice: number;
   monthlyPlanName: string;
+  careResponse: string;
   maxPages: string;
   revisionRounds: number;
   buildTime: string;
+  buildTimeShort: string;
   description: string;
   features: string[];
   notIncluded: string[];
@@ -76,9 +78,11 @@ export const PACKAGES: PackageDefinition[] = [
     buildPrice: 447,
     monthlyPrice: 37,
     monthlyPlanName: "Essential Care",
+    careResponse: "48 hours",
     maxPages: "Up to 5 pages",
     revisionRounds: 1,
     buildTime: "Approximately 14 days after required content is received",
+    buildTimeShort: "About 14 days",
     description:
       "A clean, conversion-focused website for new businesses or solo operators.",
     features: [
@@ -104,9 +108,11 @@ export const PACKAGES: PackageDefinition[] = [
     buildPrice: 797,
     monthlyPrice: 67,
     monthlyPlanName: "Growth Care",
+    careResponse: "24 hours",
     maxPages: "Up to 10 pages",
     revisionRounds: 2,
     buildTime: "Approximately 3–4 weeks after required content is received",
+    buildTimeShort: "About 3–4 weeks",
     description:
       "An established service business ready to compete in local search.",
     features: [
@@ -131,9 +137,11 @@ export const PACKAGES: PackageDefinition[] = [
     buildPrice: 1497,
     monthlyPrice: 97,
     monthlyPlanName: "Search Care",
+    careResponse: "Same day",
     maxPages: "Final page count defined in the written scope",
     revisionRounds: 3,
     buildTime: "Timeline defined in the written scope",
+    buildTimeShort: "Defined in written scope",
     description:
       "A comprehensive site for businesses focused on dominating their local market.",
     features: [
@@ -159,6 +167,20 @@ export const PACKAGES: PackageDefinition[] = [
 
 export const HOURLY_RATE = 65;
 export const SITE_REFRESH_PRICE = 597;
+export const LOCAL_SEO_MONTHLY_PRICE = 67;
+export const LOCAL_SEO_GROWTH_MONTHLY_PRICE = 97;
+export const ACCESSIBILITY_AUDIT_PRICE = 197;
+export const ACCESSIBILITY_FULL_PRICE = 897;
+export const SPEED_AUDIT_PRICE = 197;
+export const SPEED_FULL_PRICE = 497;
+
+export const PACKAGE_OFFERS = PACKAGES.map(plan => ({
+  "@type": "Offer",
+  name: plan.name,
+  price: String(plan.buildPrice),
+  priceCurrency: "USD",
+  description: `${plan.maxPages}. ${plan.buildTime}. ${plan.revisionRounds} revision round(s). Optional ${plan.monthlyPlanName}: $${plan.monthlyPrice}/month.`,
+}));
 
 /**
  * Canonical payment terms. Used by Terms, Payment Terms, and pricing pages.

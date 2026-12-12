@@ -2,9 +2,10 @@ import * as React from "react";
 
 const SECTIONS = [
   { id: "recruiter-hero", label: "Overview" },
-  { id: "project-explorer", label: "Projects" },
   { id: "experience-timeline", label: "Experience" },
+  { id: "skills-explorer", label: "Skills" },
   { id: "certifications", label: "Credentials" },
+  { id: "project-explorer", label: "Projects" },
   { id: "contact-cta", label: "Contact" },
 ];
 

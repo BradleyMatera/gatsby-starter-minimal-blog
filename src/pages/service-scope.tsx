@@ -7,9 +7,10 @@ import { Card, Link, Section, AnchorNav } from "../ui";
 import {
   POLICY_LAST_UPDATED,
   PACKAGES,
+  HOURLY_RATE,
 } from "../site/legal/business-identity";
 
-const leadEnginePkg = PACKAGES[2];
+const [starterPkg, growthPkg, leadEnginePkg] = PACKAGES;
 
 const pathname = "/service-scope/";
 const pageTitle = "Service Scope and What's Included | Bradley F. Matera";
@@ -174,27 +175,27 @@ const ServiceScopePage = () => (
         <div className="pkg-card">
           <img src="/package-images/scope-included.svg" alt="Starter Presence package illustration" className="pkg-card__bg" loading="lazy" />
           <div className="pkg-card__body">
-            <h3 className="pkg-card__title">Starter Presence</h3>
+            <h3 className="pkg-card__title">{starterPkg.name}</h3>
             <p className="pkg-card__desc">
-              Up to 5 pages, mobile-ready, SEO-ready, contact form, hosting setup, schema markup, 1 revision round, 14-day build time.
+              {starterPkg.maxPages}, mobile-ready, SEO-ready, contact form, hosting setup, schema markup, {starterPkg.revisionRounds} revision round, {starterPkg.buildTimeShort}.
             </p>
           </div>
         </div>
         <div className="pkg-card">
           <img src="/package-images/scope-included.svg" alt="Local Growth package illustration" className="pkg-card__bg" loading="lazy" />
           <div className="pkg-card__body">
-            <h3 className="pkg-card__title">Local Growth</h3>
+            <h3 className="pkg-card__title">{growthPkg.name}</h3>
             <p className="pkg-card__desc">
-              Up to 10 pages, Google Business Profile setup, advanced schema markup, copywriting assistance, GA4 setup, 2 revision rounds, 3-4 week build time.
+              {growthPkg.maxPages}, Google Business Profile setup, advanced schema markup, copywriting assistance, GA4 setup, {growthPkg.revisionRounds} revision rounds, {growthPkg.buildTimeShort}.
             </p>
           </div>
         </div>
         <div className="pkg-card">
           <img src="/package-images/scope-included.svg" alt="Lead Engine package illustration" className="pkg-card__bg" loading="lazy" />
           <div className="pkg-card__body">
-            <h3 className="pkg-card__title">Lead Engine</h3>
+            <h3 className="pkg-card__title">{leadEnginePkg.name}</h3>
             <p className="pkg-card__desc">
-              {leadEnginePkg.maxPages}. Advanced integrations (custom quoted), custom conversion planning, service-area architecture, technical SEO, post-launch measurement review, {leadEnginePkg.revisionRounds} revision rounds.
+              {leadEnginePkg.maxPages}. Advanced integrations (custom quoted), custom conversion planning, service-area architecture, technical SEO, post-launch measurement review, {leadEnginePkg.revisionRounds} revision rounds, {leadEnginePkg.buildTimeShort}.
             </p>
           </div>
         </div>
@@ -229,9 +230,9 @@ const ServiceScopePage = () => (
           <tbody>
             <tr>
               <th scope="row">Max pages</th>
-              <td data-label="Starter Presence">Up to 5</td>
-              <td data-label="Local Growth">Up to 10</td>
-              <td data-label="Lead Engine">Defined in written scope</td>
+              <td data-label="Starter Presence">{starterPkg.maxPages}</td>
+              <td data-label="Local Growth">{growthPkg.maxPages}</td>
+              <td data-label="Lead Engine">{leadEnginePkg.maxPages}</td>
             </tr>
             <tr>
               <th scope="row">Mobile-responsive design</th>
@@ -265,9 +266,9 @@ const ServiceScopePage = () => (
             </tr>
             <tr>
               <th scope="row">Revision rounds</th>
-              <td data-label="Starter Presence">1</td>
-              <td data-label="Local Growth">2</td>
-              <td data-label="Lead Engine">3</td>
+              <td data-label="Starter Presence">{starterPkg.revisionRounds}</td>
+              <td data-label="Local Growth">{growthPkg.revisionRounds}</td>
+              <td data-label="Lead Engine">{leadEnginePkg.revisionRounds}</td>
             </tr>
             <tr>
               <th scope="row">Google Business Profile alignment</th>
@@ -331,9 +332,9 @@ const ServiceScopePage = () => (
             </tr>
             <tr>
               <th scope="row">Build time</th>
-              <td data-label="Starter Presence">~14 days</td>
-              <td data-label="Local Growth">3&ndash;4 weeks</td>
-              <td data-label="Lead Engine">Defined in scope</td>
+              <td data-label="Starter Presence">{starterPkg.buildTimeShort}</td>
+              <td data-label="Local Growth">{growthPkg.buildTimeShort}</td>
+              <td data-label="Lead Engine">{leadEnginePkg.buildTimeShort}</td>
             </tr>
           </tbody>
         </table>
@@ -354,27 +355,27 @@ const ServiceScopePage = () => (
         <div className="pkg-card">
           <img src="/package-images/scope-process.svg" alt="Essential care plan illustration" className="pkg-card__bg" loading="lazy" />
           <div className="pkg-card__body">
-            <h3 className="pkg-card__title">Essential — $37/month</h3>
+            <h3 className="pkg-card__title">{starterPkg.monthlyPlanName} — ${starterPkg.monthlyPrice}/month</h3>
             <p className="pkg-card__desc">
-              Hosting, security updates, backups, uptime monitoring, 24-hour response time. For Starter Presence sites that just need to stay live.
+              Hosting, security updates, backups, uptime monitoring, {starterPkg.careResponse} response target. For {starterPkg.name} sites that just need to stay live.
             </p>
           </div>
         </div>
         <div className="pkg-card">
           <img src="/package-images/scope-process.svg" alt="Growth care plan illustration" className="pkg-card__bg" loading="lazy" />
           <div className="pkg-card__body">
-            <h3 className="pkg-card__title">Growth — $67/month</h3>
+            <h3 className="pkg-card__title">{growthPkg.monthlyPlanName} — ${growthPkg.monthlyPrice}/month</h3>
             <p className="pkg-card__desc">
-              Everything in Essential plus content updates, performance monitoring, monthly reports, 24-hour response time. For Local Growth sites that change regularly.
+              Everything in {starterPkg.monthlyPlanName} plus content updates, performance monitoring, monthly reports, {growthPkg.careResponse} response target. For {growthPkg.name} sites that change regularly.
             </p>
           </div>
         </div>
         <div className="pkg-card">
           <img src="/package-images/scope-process.svg" alt="Search care plan illustration" className="pkg-card__bg" loading="lazy" />
           <div className="pkg-card__body">
-            <h3 className="pkg-card__title">Search — $97/month</h3>
+            <h3 className="pkg-card__title">{leadEnginePkg.monthlyPlanName} — ${leadEnginePkg.monthlyPrice}/month</h3>
             <p className="pkg-card__desc">
-              Everything in Growth plus local SEO monitoring, ranking tracking, schema updates, same-day response time. For Lead Engine sites focused on search visibility.
+              Everything in {growthPkg.monthlyPlanName} plus local SEO monitoring, ranking tracking, schema updates, {leadEnginePkg.careResponse} response target. For {leadEnginePkg.name} sites focused on search visibility.
             </p>
           </div>
         </div>
@@ -388,7 +389,7 @@ const ServiceScopePage = () => (
     >
       <Card variant="outline">
         <ul>
-          <li><strong>Rate:</strong> $65/hour with a 1-hour minimum per task.</li>
+          <li><strong>Rate:</strong> {`$${HOURLY_RATE}/hour`} with a 1-hour minimum per task.</li>
           <li><strong>Billable time includes:</strong> design changes, code updates, content updates, bug fixes, consultations, and research directly related to your request.</li>
           <li><strong>Not billable:</strong> time spent on bugs I caused within the 30-day warranty period.</li>
           <li><strong>Billing:</strong> Invoiced after work is completed. You approve scope before work begins.</li>
@@ -423,27 +424,27 @@ const ServiceScopePage = () => (
         <div className="pkg-card">
           <img src="/package-images/scope-process.svg" alt="Essential plan response time illustration" className="pkg-card__bg" loading="lazy" />
           <div className="pkg-card__body">
-            <h3 className="pkg-card__title">Essential plan</h3>
+            <h3 className="pkg-card__title">{starterPkg.monthlyPlanName}</h3>
             <p className="pkg-card__desc">
-              24-hour response time for support requests during business days.
+              {starterPkg.careResponse} response target for support requests during business days.
             </p>
           </div>
         </div>
         <div className="pkg-card">
           <img src="/package-images/scope-process.svg" alt="Growth plan response time illustration" className="pkg-card__bg" loading="lazy" />
           <div className="pkg-card__body">
-            <h3 className="pkg-card__title">Growth plan</h3>
+            <h3 className="pkg-card__title">{growthPkg.monthlyPlanName}</h3>
             <p className="pkg-card__desc">
-              24-hour response time for support requests during business days.
+              {growthPkg.careResponse} response target for support requests during business days.
             </p>
           </div>
         </div>
         <div className="pkg-card">
           <img src="/package-images/scope-process.svg" alt="Search plan response time illustration" className="pkg-card__bg" loading="lazy" />
           <div className="pkg-card__body">
-            <h3 className="pkg-card__title">Search plan</h3>
+            <h3 className="pkg-card__title">{leadEnginePkg.monthlyPlanName}</h3>
             <p className="pkg-card__desc">
-              Same-day response time for support requests during business days.
+              {leadEnginePkg.careResponse} response target for support requests during business days.
             </p>
           </div>
         </div>

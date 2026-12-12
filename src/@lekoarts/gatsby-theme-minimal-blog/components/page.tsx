@@ -1,4 +1,6 @@
 /** @jsx jsx */
+import { PROFILE } from "../../../site/profile"
+import { PROJECTS, PROJECT_PAGES } from "../../../site/projects"
 import type { HeadFC, PageProps } from "gatsby"
 import { jsx, Heading } from "theme-ui"
 import Layout from "./layout"
@@ -68,28 +70,14 @@ export const Head: HeadFC<MBPageProps> = ({ data: { page } }) => {
     }
   > = {
     "/about/": {
-      seoTitle: "About Bradley Matera, Web Developer in Northwest Illinois",
-      seoDescription:
-        "Background, training, GitHub activity, and project work from Bradley Matera, a web developer serving Durand, Davis, and nearby Northwest Illinois communities.",
+      seoTitle: "About Bradley Matera | Enterprise application support",
+      seoDescription: PROFILE.description,
       breadcrumbs: [{ name: "Home", path: "/" }, { name: "About", path: "/about/" }],
-      structuredData: buildProfessionalServiceSchema({
-        path: "/about/",
-        serviceName: "Web development background and capabilities",
-        description:
-          "Background, education, and development experience from Bradley Matera, a web developer serving Durand, Davis, and nearby Northwest Illinois communities.",
-      }),
     },
     "/projects/": {
-      seoTitle: "Web Development Projects and Examples in Northwest Illinois",
-      seoDescription:
-        "Project write-ups, shipped demos, and proof of work from Bradley Matera, a web developer serving Durand, Davis, and nearby Northwest Illinois communities.",
+      seoTitle: "Software, cloud and AI projects",
+      seoDescription: "Explore Bradley Matera's application development, cloud automation, AI and graphics projects with technical write-ups, source repositories and working demos.",
       breadcrumbs: [{ name: "Home", path: "/" }, { name: "Projects", path: "/projects/" }],
-      structuredData: buildProfessionalServiceSchema({
-        path: "/projects/",
-        serviceName: "Web development project examples and write-ups",
-        description:
-          "Project write-ups, shipped demos, and proof of work from Bradley Matera for Durand, Davis, and nearby Northwest Illinois communities.",
-      }),
     },
     "/projects/aws-serverless-metadata-workflow/": {
       seoTitle: "AWS Serverless Metadata Workflow | Bradley Matera",
@@ -102,16 +90,9 @@ export const Head: HeadFC<MBPageProps> = ({ data: { page } }) => {
       ],
     },
     "/contact/": {
-      seoTitle: "Contact Bradley Matera, Web Developer in Durand and Northwest Illinois",
-      seoDescription:
-        "Contact Bradley Matera about website builds, front-end work, or full-stack web projects in Durand, Davis, and nearby Northwest Illinois communities.",
+      seoTitle: "Contact Bradley Matera | Projects and customer support",
+      seoDescription: "Contact Bradley Matera about a technical project, professional inquiry, website quote or an existing order. Get support for payments and digital downloads.",
       breadcrumbs: [{ name: "Home", path: "/" }, { name: "Contact", path: "/contact/" }],
-      structuredData: buildProfessionalServiceSchema({
-        path: "/contact/",
-        serviceName: "Web development contact and project inquiries",
-        description:
-          "Contact Bradley Matera for website builds, UI improvements, and full-stack web projects in Durand, Davis, and nearby Northwest Illinois communities.",
-      }),
     },
     "/support/": {
       seoTitle: "Website Support and Web Development Help in Northwest Illinois",
@@ -175,12 +156,13 @@ export const Head: HeadFC<MBPageProps> = ({ data: { page } }) => {
     },
   }
 
+  const project = PROJECTS.find(item => normalizedSlug === `/projects/${PROJECT_PAGES[item.id]}/`)
   const override = pageOverrides[normalizedSlug]
 
   return (
     <Seo
       title={override?.seoTitle || page.title}
-      description={override?.seoDescription || page.excerpt || serviceAreaDescription}
+      description={override?.seoDescription || project?.tagline || page.excerpt || serviceAreaDescription}
       pathname={page.slug}
       robots={noindexPaths.has(page.slug) ? "noindex,nofollow" : "index,follow"}
       breadcrumbs={override?.breadcrumbs}

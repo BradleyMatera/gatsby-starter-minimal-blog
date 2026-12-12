@@ -1,5 +1,6 @@
+import BusinessOverview from "../@lekoarts/gatsby-theme-minimal-blog/texts/hero.mdx";
+import { PACKAGE_OFFERS, PACKAGES, HOURLY_RATE, SITE_REFRESH_PRICE, PAYMENT_TERMS } from "../site/legal/business-identity";
 import * as React from "react";
-import BrandArtwork from "../site/components/BrandArtwork";
 import type { HeadFC } from "gatsby";
 import Layout from "../@lekoarts/gatsby-theme-minimal-blog/components/layout";
 import Seo from "../@lekoarts/gatsby-theme-minimal-blog/components/seo";
@@ -8,7 +9,7 @@ import { Card, Link, Section } from "../ui";
 import { SERVICE_AREA_CITIES, CITY_IMAGES } from "../shared/city-data";
 
 const pathname = "/for-business/";
-const pageTitle = "For Business — Website Design & Development | Bradley Matera";
+const pageTitle = "Matera Digital | Website Design & Development";
 const pageDescription =
   "Websites for small businesses in Northwest Illinois. Live website examples, transparent pricing, and city-specific pages. Free consultation, written agreements included.";
 
@@ -36,47 +37,24 @@ const ForBusinessPage = () => (
       </ol>
     </nav>
 
-    <Section
-      eyebrow="For Business"
-      titleAs="h1"
-      visual={<BrandArtwork variant="digital-architecture" eager />}
-      title={
-        <>
-          <strong>Websites that get you</strong> more customers.
-        </>
-      }
-      description={
-        <>
-          <p style={{ fontSize: "0.85rem", color: "var(--color-text-subtle)", marginBottom: "1rem" }}>Last updated: July 2026 · By Bradley Matera</p>
-          <p className="direct-answer">
-            <strong>What does Bradley Matera offer small businesses?</strong> Website design, development, and local SEO for small businesses in Northwest Illinois and Southern Wisconsin. Starter sites from $447, builds in 14 days, written agreements included. See live website examples below, then request a free consultation.
-          </p>
-        </>
-      }
-      actions={
-        <>
-          <Link data-variant="primary" to="/contact/">
-            Free consultation
-          </Link>
-        </>
-      }
-    >
+    <BusinessOverview />
+    <Section eyebrow="For Business" title="Project planning">
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/starting-price.svg" alt="$447 starting price illustration" className="pkg-card__bg" loading="lazy" />
+          <img src="/package-images/starting-price.svg" alt="Starter Presence starting price illustration" className="pkg-card__bg" loading="lazy" />
           <div className="pkg-card__body">
-            <h2 className="pkg-card__title">$447 starting price</h2>
-            <p className="pkg-card__desc">No hidden fees. 50% deposit to start, 50% on launch. Month-to-month support starting at $37/month.</p>
+            <h2 className="pkg-card__title">${PACKAGES[0].buildPrice} starting price</h2>
+            <p className="pkg-card__desc">No hidden fees. {PAYMENT_TERMS.depositDescription} {PAYMENT_TERMS.finalBalanceDescription} Month-to-month support starting at {`$${PACKAGES[0].monthlyPrice}/month`}.</p>
             <div className="card-actions">
               <Link data-variant="ghost" to="/pricing/">See full pricing</Link>
             </div>
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/fast-builds.svg" alt="14-day builds illustration" className="pkg-card__bg" loading="lazy" />
+          <img src="/package-images/fast-builds.svg" alt="Starter Presence timeline illustration" className="pkg-card__bg" loading="lazy" />
           <div className="pkg-card__body">
-            <h2 className="pkg-card__title">14-day builds</h2>
-            <p className="pkg-card__desc">Starter sites in 14 days. Growth sites in 3-4 weeks. You see real progress, not radio silence.</p>
+            <h2 className="pkg-card__title">Starter timeline</h2>
+            <p className="pkg-card__desc">{PACKAGES[0].name}: {PACKAGES[0].buildTime}. {PACKAGES[1].name}: {PACKAGES[1].buildTime}.</p>
             <div className="card-actions">
               <Link data-variant="ghost" to="/northwest-illinois-web-development-faq/">Read the FAQ</Link>
             </div>
@@ -110,37 +88,37 @@ const ForBusinessPage = () => (
           <tbody>
             <tr>
               <td data-label="Service">New website</td>
-              <td data-label="Starting price">$447</td>
-              <td data-label="Timeline">14 days</td>
+              <td data-label="Starting price">${PACKAGES[0].buildPrice}</td>
+              <td data-label="Timeline">{PACKAGES[0].buildTime}</td>
               <td data-label="Best for">New businesses and solo operators needing a first site</td>
             </tr>
             <tr>
               <td data-label="Service">Redesign</td>
-              <td data-label="Starting price">$597</td>
-              <td data-label="Timeline">2-3 weeks</td>
+              <td data-label="Starting price">${SITE_REFRESH_PRICE}</td>
+              <td data-label="Timeline">3-4 weeks</td>
               <td data-label="Best for">Existing sites that look dated or perform poorly</td>
             </tr>
             <tr>
               <td data-label="Service">Repair</td>
-              <td data-label="Starting price">$65/hour</td>
+              <td data-label="Starting price">${HOURLY_RATE}/hour</td>
               <td data-label="Timeline">Varies by issue</td>
               <td data-label="Best for">Broken features, bugs, or small fixes on an existing site</td>
             </tr>
             <tr>
               <td data-label="Service">Local SEO</td>
-              <td data-label="Starting price">Included in builds; ongoing from $37/month</td>
+              <td data-label="Starting price">Foundations in builds; local SEO from ${PACKAGES[1].monthlyPrice}/month</td>
               <td data-label="Timeline">Ongoing</td>
               <td data-label="Best for">Businesses wanting to rank in their service area</td>
             </tr>
             <tr>
               <td data-label="Service">Accessibility</td>
-              <td data-label="Starting price">$65/hour</td>
+              <td data-label="Starting price">${HOURLY_RATE}/hour</td>
               <td data-label="Timeline">Varies by audit scope</td>
               <td data-label="Best for">Sites needing WCAG compliance or audit fixes</td>
             </tr>
             <tr>
               <td data-label="Service">Speed optimization</td>
-              <td data-label="Starting price">$65/hour</td>
+              <td data-label="Starting price">${HOURLY_RATE}/hour</td>
               <td data-label="Timeline">Varies by site</td>
               <td data-label="Best for">Slow sites that need faster load times and better Core Web Vitals</td>
             </tr>
@@ -210,13 +188,13 @@ const ForBusinessPage = () => (
         <Card>
           <h3 className="feature-card__title">2. Design and build</h3>
           <p className="feature-card__body">
-            I build a fast, mobile-ready site for your business. You see real progress. Two rounds of revisions included.
+            I build a fast, mobile-ready site for your business. You see real progress. Revision rounds depend on your selected package.
           </p>
         </Card>
         <Card>
           <h3 className="feature-card__title">3. Launch and support</h3>
           <p className="feature-card__body">
-            I launch your site, set up hosting, and handle updates. 24-hour response times, 30-day warranty, month-to-month care plans.
+            I launch your site, set up hosting, and handle updates. Care plans are month-to-month with package-defined response targets and a 30-day warranty.
           </p>
         </Card>
       </div>
@@ -270,29 +248,7 @@ export const Head: HeadFC = () => {
         { "@type": "City", name: "Beloit, Wisconsin" },
         { "@type": "AdministrativeArea", name: "Northwest Illinois" },
       ],
-      offers: [
-        {
-          "@type": "Offer",
-          name: "Starter — $447 build + $37/month",
-          price: "447",
-          priceCurrency: "USD",
-          description: "Up to 5 pages, mobile-ready, SEO-ready, contact form, hosting setup, schema markup, 2 rounds of revisions, 14-day build time.",
-        },
-        {
-          "@type": "Offer",
-          name: "Growth — $797 build + $67/month",
-          price: "797",
-          priceCurrency: "USD",
-          description: "Up to 10 pages, Google Business Profile setup, advanced schema markup, copywriting assistance, GA4 setup, 3 rounds of revisions.",
-        },
-        {
-          "@type": "Offer",
-          name: "Premium — $1,497 build + $97/month",
-          price: "1497",
-          priceCurrency: "USD",
-          description: "Page count defined in the written scope, custom integrations, AI chat assistant, priority support, monthly strategy call.",
-        },
-      ],
+      offers: PACKAGE_OFFERS,
     },
     {
       "@context": "https://schema.org",

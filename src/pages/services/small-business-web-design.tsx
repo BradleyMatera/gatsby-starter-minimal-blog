@@ -1,4 +1,5 @@
-import TableScroll from "../../features/demos/TableScroll";
+import { PACKAGE_OFFERS, PACKAGES } from "../../site/legal/business-identity";
+import PackageComparison from "../../features/services/PackageComparison";
 import * as React from "react";
 import BrandArtwork from "../../site/components/BrandArtwork";
 import ServiceVisual from "../../features/services/ServiceVisual";
@@ -9,20 +10,22 @@ import useSiteMetadata from "../../@lekoarts/gatsby-theme-minimal-blog/hooks/use
 import { Card, Link, Section, FAQAccordion, AnchorNav } from "../../ui";
 import { SERVICE_AREA_CITIES, CITY_IMAGES } from "../../shared/city-data";
 
+const packageTiming = PACKAGES.map(plan => plan.name + ": " + plan.buildTime + ".").join(" ");
+const starterPkg = PACKAGES[0];
 const pathname = "/services/small-business-web-design/";
 const pageTitle = "Small Business Website Packages in Northwest Illinois";
 const pageDescription =
-  "Custom small business websites built from scratch. Up to 5 pages, mobile-ready, SEO-ready, contact form. Starting at $447 with 14-day builds.";
+  `Custom small business websites built from scratch. ${starterPkg.maxPages}, mobile-ready, SEO-ready, contact form. Starting at $${starterPkg.buildPrice} with ${starterPkg.buildTimeShort} builds.`;
 
 const deliverables = [
-  "Up to 5 custom pages (Home, About, Services, Contact, plus one more)",
+  `${starterPkg.maxPages} custom pages (Home, About, Services, Contact, plus one more)`,
   "Mobile-ready responsive design that works on all screen sizes",
   "SEO-ready structure with proper headings, meta tags, and schema markup",
   "Contact form with spam protection and email delivery",
   "Google Analytics 4 setup and Google Search Console verification",
   "Hosting setup and domain configuration",
   "SSL certificate and HTTPS enforcement",
-  "Two rounds of revisions during the build",
+  "Revision rounds as listed in your selected package",
   "30-day post-launch warranty covering bugs and fixes",
 ];
 
@@ -31,11 +34,11 @@ const serviceAreaCities = SERVICE_AREA_CITIES;
 const faqs = [
   {
     q: "How much does a small business website cost?",
-    a: "Starter sites begin at $447 for up to 5 pages. You pay 50% upfront to start and 50% on launch. There are no hidden fees. Optional ongoing support starts at $37/month.",
+    a: `${starterPkg.name} begins at $${starterPkg.buildPrice} for ${starterPkg.maxPages}. You pay 50% upfront to start and 50% on launch. There are no hidden fees. Optional care starts at $${PACKAGES[0].monthlyPrice}/month.`,
   },
   {
     q: "How long does it take to build a website?",
-    a: "Starter sites are built in 14 days from the time I receive your content and deposit. Larger sites with more pages take 3-4 weeks. You see real progress throughout the build.",
+    a: packageTiming,
   },
   {
     q: "Do I own my website after it's built?",
@@ -77,7 +80,7 @@ const SmallBusinessWebDesignPage = () => (
         <>
 
           <p className="direct-answer">
-            <strong>What is small business web design?</strong> A custom website built from scratch for your small business — up to 5 pages, mobile-ready, SEO-ready, with a contact form and schema markup. Built in 14 days, starting at $447. Written agreements included, you own everything.
+            <strong>What is small business web design?</strong> A custom website built from scratch for your small business — {starterPkg.maxPages}, mobile-ready, SEO-ready, with a contact form and schema markup. Built in {starterPkg.buildTimeShort}, starting at {`$${starterPkg.buildPrice}`}. Written agreements included, you own everything.
           </p>
         </>
       }
@@ -93,11 +96,11 @@ const SmallBusinessWebDesignPage = () => (
       <ServiceVisual kind="small-business-web-design" />
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/web-design-price.svg" alt="Starting at $447 illustration" className="pkg-card__bg" loading="lazy" />
+          <img src="/package-images/web-design-price.svg" alt="Starter Presence starting price illustration" className="pkg-card__bg" loading="lazy" />
           <div className="pkg-card__body">
-            <h2 className="pkg-card__title">Starting at $447</h2>
+            <h2 className="pkg-card__title">Starting at {`$${starterPkg.buildPrice}`}</h2>
             <p className="pkg-card__desc">
-              50% deposit to start, 50% on launch. No hidden fees. Optional support from $37/month.
+              50% deposit to start, 50% on launch. No hidden fees. Optional care from {`$${PACKAGES[0].monthlyPrice}/month`}.
             </p>
             <div className="card-actions">
               <Link data-variant="ghost" to="/pricing/">See full pricing</Link>
@@ -105,11 +108,11 @@ const SmallBusinessWebDesignPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/web-design-14day.svg" alt="14-day builds illustration" className="pkg-card__bg" loading="lazy" />
+          <img src="/package-images/web-design-14day.svg" alt="Starter Presence timeline illustration" className="pkg-card__bg" loading="lazy" />
           <div className="pkg-card__body">
-            <h2 className="pkg-card__title">14-day builds</h2>
+            <h2 className="pkg-card__title">Starter timeline</h2>
             <p className="pkg-card__desc">
-              Starter sites delivered in 14 days. You see real progress, not radio silence.
+              {starterPkg.name} builds are typically {starterPkg.buildTimeShort}. You see real progress, not radio silence.
             </p>
             <div className="card-actions">
               <Link data-variant="ghost" to="/contact/">Start your build</Link>
@@ -170,7 +173,7 @@ const SmallBusinessWebDesignPage = () => (
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">2. Design and build</h3>
             <p className="pkg-card__desc">
-              I build a fast, mobile-ready site for your business. You see real progress. Two rounds of revisions included.
+              I build a fast, mobile-ready site for your business. You see real progress. Revision rounds depend on your selected package.
             </p>
           </div>
         </div>
@@ -179,7 +182,7 @@ const SmallBusinessWebDesignPage = () => (
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">3. Launch and support</h3>
             <p className="pkg-card__desc">
-              I launch your site, set up hosting, and handle updates. 24-hour response times, 30-day warranty, month-to-month care plans.
+              I launch your site, set up hosting, and handle updates. Care plans are month-to-month with package-defined response targets and a 30-day warranty.
             </p>
           </div>
         </div>
@@ -189,7 +192,7 @@ const SmallBusinessWebDesignPage = () => (
     <Section
       id="section-timeline"
       eyebrow="Timeline"
-      title="What to expect during the build"
+      title="Starter Presence timeline"
     >
       <Card variant="outline">
         <ul className="feature-list">
@@ -234,80 +237,7 @@ const SmallBusinessWebDesignPage = () => (
         </p>
       }
     >
-      <TableScroll label="Small business web design comparison table">
-<table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.95rem" }}>
-          <thead>
-            <tr style={{ borderBottom: "2px solid var(--color-border)" }}>
-              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Feature</th>
-              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Starter — $447</th>
-              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Growth — $797</th>
-              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Premium — $1,497</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr style={{ borderBottom: "1px solid var(--color-border)" }}>
-              <td style={{ padding: "0.75rem" }}>Pages</td>
-              <td style={{ padding: "0.75rem" }}>1 page</td>
-              <td style={{ padding: "0.75rem" }}>Up to 5 pages</td>
-              <td style={{ padding: "0.75rem" }}>Up to 10 pages</td>
-            </tr>
-            <tr style={{ borderBottom: "1px solid var(--color-border)" }}>
-              <td style={{ padding: "0.75rem" }}>Build time</td>
-              <td style={{ padding: "0.75rem" }}>7-14 days</td>
-              <td style={{ padding: "0.75rem" }}>14-21 days</td>
-              <td style={{ padding: "0.75rem" }}>21-28 days</td>
-            </tr>
-            <tr style={{ borderBottom: "1px solid var(--color-border)" }}>
-              <td style={{ padding: "0.75rem" }}>Mobile responsive</td>
-              <td style={{ padding: "0.75rem" }}>Yes</td>
-              <td style={{ padding: "0.75rem" }}>Yes</td>
-              <td style={{ padding: "0.75rem" }}>Yes</td>
-            </tr>
-            <tr style={{ borderBottom: "1px solid var(--color-border)" }}>
-              <td style={{ padding: "0.75rem" }}>Contact form</td>
-              <td style={{ padding: "0.75rem" }}>Yes</td>
-              <td style={{ padding: "0.75rem" }}>Yes</td>
-              <td style={{ padding: "0.75rem" }}>Yes</td>
-            </tr>
-            <tr style={{ borderBottom: "1px solid var(--color-border)" }}>
-              <td style={{ padding: "0.75rem" }}>SEO setup</td>
-              <td style={{ padding: "0.75rem" }}>Basic</td>
-              <td style={{ padding: "0.75rem" }}>Local SEO</td>
-              <td style={{ padding: "0.75rem" }}>Local SEO + schema</td>
-            </tr>
-            <tr style={{ borderBottom: "1px solid var(--color-border)" }}>
-              <td style={{ padding: "0.75rem" }}>Google Business Profile</td>
-              <td style={{ padding: "0.75rem" }}>No</td>
-              <td style={{ padding: "0.75rem" }}>Setup included</td>
-              <td style={{ padding: "0.75rem" }}>Setup + optimization</td>
-            </tr>
-            <tr style={{ borderBottom: "1px solid var(--color-border)" }}>
-              <td style={{ padding: "0.75rem" }}>Schema markup</td>
-              <td style={{ padding: "0.75rem" }}>Basic</td>
-              <td style={{ padding: "0.75rem" }}>Service + FAQ</td>
-              <td style={{ padding: "0.75rem" }}>Service + FAQ + Breadcrumb</td>
-            </tr>
-            <tr style={{ borderBottom: "1px solid var(--color-border)" }}>
-              <td style={{ padding: "0.75rem" }}>Accessibility</td>
-              <td style={{ padding: "0.75rem" }}>Baseline</td>
-              <td style={{ padding: "0.75rem" }}>WCAG 2.2 AA</td>
-              <td style={{ padding: "0.75rem" }}>WCAG 2.2 AA + audit</td>
-            </tr>
-            <tr style={{ borderBottom: "1px solid var(--color-border)" }}>
-              <td style={{ padding: "0.75rem" }}>Revisions</td>
-              <td style={{ padding: "0.75rem" }}>1 round</td>
-              <td style={{ padding: "0.75rem" }}>2 rounds</td>
-              <td style={{ padding: "0.75rem" }}>3 rounds</td>
-            </tr>
-            <tr style={{ borderBottom: "1px solid var(--color-border)" }}>
-              <td style={{ padding: "0.75rem" }}>30-day warranty</td>
-              <td style={{ padding: "0.75rem" }}>Yes</td>
-              <td style={{ padding: "0.75rem" }}>Yes</td>
-              <td style={{ padding: "0.75rem" }}>Yes</td>
-            </tr>
-          </tbody>
-        </table>
-</TableScroll>
+      <PackageComparison />
     </Section>
 
     <Section
@@ -375,22 +305,7 @@ export const Head: HeadFC = () => {
         { "@type": "City", name: "Beloit, Wisconsin" },
         { "@type": "AdministrativeArea", name: "Northwest Illinois" },
       ],
-      offers: [
-        {
-          "@type": "Offer",
-          name: "Starter — $447 build + $37/month",
-          price: "447",
-          priceCurrency: "USD",
-          description: "Up to 5 pages, mobile-ready, SEO-ready, contact form, hosting setup, schema markup, 2 rounds of revisions, 14-day build time.",
-        },
-        {
-          "@type": "Offer",
-          name: "Growth — $797 build + $67/month",
-          price: "797",
-          priceCurrency: "USD",
-          description: "Up to 10 pages, Google Business Profile setup, advanced schema markup, copywriting assistance, GA4 setup, 3 rounds of revisions.",
-        },
-      ],
+      offers: PACKAGE_OFFERS,
     },
     {
       "@context": "https://schema.org",

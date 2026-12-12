@@ -7,6 +7,7 @@ import Layout from "../../@lekoarts/gatsby-theme-minimal-blog/components/layout"
 import Seo from "../../@lekoarts/gatsby-theme-minimal-blog/components/seo";
 import useSiteMetadata from "../../@lekoarts/gatsby-theme-minimal-blog/hooks/use-site-metadata";
 import { Card, Link, Section, FAQAccordion, AnchorNav } from "../../ui";
+import { ACCESSIBILITY_AUDIT_PRICE, ACCESSIBILITY_FULL_PRICE, HOURLY_RATE } from "../../site/legal/business-identity";
 
 const pathname = "/services/website-accessibility/";
 const pageTitle = "Website Accessibility Services — WCAG 2.2 AA Compliance | Bradley Matera";
@@ -47,7 +48,7 @@ const faqs = [
   },
   {
     q: "How much does an accessibility audit cost?",
-    a: "Accessibility audits start at $197 for a full report. Fixing the issues found in the audit is billed at $65/hour or quoted as a fixed project. Most small business sites need 4-8 hours of remediation work.",
+    a: `Accessibility audits start at $${ACCESSIBILITY_AUDIT_PRICE} for a full report. Fixing the issues found in the audit is billed at $${HOURLY_RATE}/hour or quoted as a fixed project. Most small business sites need 4-8 hours of remediation work.`,
   },
   {
     q: "How long does accessibility remediation take?",
@@ -85,7 +86,7 @@ const WebsiteAccessibilityPage = () => (
         <>
           <p style={{ fontSize: "0.85rem", color: "var(--color-text-subtle)", marginBottom: "1rem" }}>Last updated: July 2026 · By Bradley Matera</p>
           <p className="direct-answer">
-            <strong>What are website accessibility services?</strong> Audits and fixes to bring your website up to WCAG 2.2 AA compliance — keyboard navigation, screen reader support, color contrast, ARIA labels, and form accessibility. Audits from $197, remediation at $65/hour.
+            <strong>What are website accessibility services?</strong> Audits and fixes to bring your website up to WCAG 2.2 AA compliance — keyboard navigation, screen reader support, color contrast, ARIA labels, and form accessibility. Audits from ${ACCESSIBILITY_AUDIT_PRICE}, remediation at ${HOURLY_RATE}/hour.
           </p>
         </>
       }
@@ -113,9 +114,9 @@ const WebsiteAccessibilityPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/a11y-audit.svg" alt="Audits from $197 illustration" className="pkg-card__bg" loading="lazy" />
+          <img src="/package-images/a11y-audit.svg" alt={`Audits from $${ACCESSIBILITY_AUDIT_PRICE} illustration`} className="pkg-card__bg" loading="lazy" />
           <div className="pkg-card__body">
-            <h2 className="pkg-card__title">Audits from $197</h2>
+            <h2 className="pkg-card__title">Audits from ${ACCESSIBILITY_AUDIT_PRICE}</h2>
             <p className="pkg-card__desc">
               Full report listing every issue with severity, location, and fix recommendation. No obligation to hire me for remediation.
             </p>
@@ -125,9 +126,9 @@ const WebsiteAccessibilityPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/a11y-remediation.svg" alt="Remediation at $65/hr illustration" className="pkg-card__bg" loading="lazy" />
+          <img src="/package-images/a11y-remediation.svg" alt={`Remediation at $${HOURLY_RATE}/hr illustration`} className="pkg-card__bg" loading="lazy" />
           <div className="pkg-card__body">
-            <h2 className="pkg-card__title">Remediation at $65/hr</h2>
+            <h2 className="pkg-card__title">Remediation at ${HOURLY_RATE}/hr</h2>
             <p className="pkg-card__desc">
               Fixing the issues found in the audit. Most small business sites need 4-8 hours. Fixed project quotes available.
             </p>
@@ -236,9 +237,9 @@ const WebsiteAccessibilityPage = () => (
           <thead>
             <tr style={{ borderBottom: "2px solid var(--color-border)" }}>
               <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Feature</th>
-              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Audit only — $297</th>
-              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Audit + fixes — $65/hr</th>
-              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Full compliance — $897+</th>
+              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Audit only — ${ACCESSIBILITY_AUDIT_PRICE}</th>
+              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Audit + fixes — ${HOURLY_RATE}/hr</th>
+              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Full compliance — ${ACCESSIBILITY_FULL_PRICE}+</th>
             </tr>
           </thead>
           <tbody>
@@ -363,15 +364,15 @@ export const Head: HeadFC = () => {
       offers: [
         {
           "@type": "Offer",
-          name: "Accessibility Audit — $197",
-          price: "197",
+          name: `Accessibility Audit — $${ACCESSIBILITY_AUDIT_PRICE}`,
+          price: String(ACCESSIBILITY_AUDIT_PRICE),
           priceCurrency: "USD",
           description: "Full WCAG 2.2 AA audit with detailed report listing every issue, severity, location, and recommended fix.",
         },
         {
           "@type": "Offer",
-          name: "Remediation — $65/hour",
-          price: "65",
+          name: `Remediation — $${HOURLY_RATE}/hour`,
+          price: String(HOURLY_RATE),
           priceCurrency: "USD",
           description: "Fixing accessibility issues found in the audit. Most small business sites need 4-8 hours. Fixed project quotes available.",
         },

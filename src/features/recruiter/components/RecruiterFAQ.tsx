@@ -1,4 +1,6 @@
 import * as React from "react";
+import { CURRENT_ROLE, EDUCATION, AWS_INTERNSHIP } from "../../../site/experience";
+import { CERTIFICATIONS } from "../../../site/certifications";
 
 /* --------------------------------------------------------------------------
    Recruiter FAQ — Answers to every common recruiter question.
@@ -11,19 +13,13 @@ type FAQ = {
 
 const FAQS: FAQ[] = [
   {
-    question: "What are your salary expectations?",
-    answer:
-      "Competitive for the role and location. I prioritize growth opportunities, interesting problems, and team culture alongside compensation. Happy to discuss specifics in a conversation.",
-  },
-  {
-    question: "Remote, hybrid, or on-site?",
-    answer:
-      "I thrive in remote and hybrid environments. My AWS internship was remote, and my freelance work is entirely remote. I am also open to hybrid arrangements with occasional on-site collaboration.",
+    question: "What is your current position?",
+    answer: CURRENT_ROLE.title + " at " + CURRENT_ROLE.org + " (" + CURRENT_ROLE.period + ").",
   },
   {
     question: "How much AWS experience do you have?",
     answer:
-      "AWS Solutions Architect Associate certified (July 2025) and AWS Certified AI Practitioner (August 2025). During my AWS internship, I worked with Lambda, DynamoDB, S3, Amplify, and CloudFront. The support rotations were guided training environments with no customer data.",
+      AWS_INTERNSHIP.title + ", " + AWS_INTERNSHIP.period + ". " + CERTIFICATIONS.filter(cert => cert.icon === "AWS").map(cert => cert.name + " (" + cert.date + ")").join("; "),
   },
   {
     question: "Tell me about your military background.",
@@ -33,7 +29,7 @@ const FAQS: FAQ[] = [
   {
     question: "What is your education?",
     answer:
-      "Bachelor of Science in Web Development from Full Sail University, graduated in 2025. The program covered JavaScript, React, Node.js, SQL, and project-based development. I also hold two AWS certifications and two freeCodeCamp certifications.",
+      EDUCATION.title + ", " + EDUCATION.org + ", " + EDUCATION.period + ".",
   },
   {
     question: "What is your primary tech stack?",
@@ -46,9 +42,8 @@ const FAQS: FAQ[] = [
       "My Army experience as a Healthcare Specialist involved responsibility and teamwork in high-stakes situations. At Mason County Kitten Rescue, I trained new volunteers. At CIRIS Ethical AI, I improved onboarding docs and contributed code in a tracked, transparent way.",
   },
   {
-    question: "Are you open to contract or freelance work?",
-    answer:
-      "Absolutely. My CIRIS Ethical AI work was freelance, and I am open to both short-term engagements and long-term contracts alongside full-time opportunities.",
+    question: "What did you contribute to CIRIS?",
+    answer: "I volunteered on open-source projects including the Python backend for CIRISNode.",
   },
 ];
 

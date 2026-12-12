@@ -3,9 +3,11 @@ title: "Support"
 slug: "/support"
 ---
 
+import { PACKAGES, HOURLY_RATE } from "../../../src/site/legal/business-identity";
+
 ## Support & Refund Policy
 
-For help with downloads, payments, or access issues, use the [contact form](/contact/) with your order ID. Most issues are resolved within 24 hours.
+For help with downloads, payments, or access issues, use the [contact form](/contact/?topic=support) with your order ID. Most issues are resolved within 24 hours.
 
 ## Support tiers
 
@@ -20,36 +22,26 @@ For help with downloads, payments, or access issues, use the [contact form](/con
     </tr>
   </thead>
   <tbody>
-    <tr>
-      <td data-label="Plan">Starter</td>
-      <td data-label="Response time">24 hours</td>
-      <td data-label="What's included">Hosting, updates, backups, 30-day warranty, monthly care plan</td>
-      <td data-label="Monthly cost">$37/month</td>
-    </tr>
-    <tr>
-      <td data-label="Plan">Growth</td>
-      <td data-label="Response time">24 hours</td>
-      <td data-label="What's included">Hosting, updates, backups, content edits, priority support</td>
-      <td data-label="Monthly cost">$67/month</td>
-    </tr>
-    <tr>
-      <td data-label="Plan">Premium</td>
-      <td data-label="Response time">24 hours</td>
-      <td data-label="What's included">Hosting, updates, backups, content edits, SEO monitoring, priority support</td>
-      <td data-label="Monthly cost">$97/month</td>
-    </tr>
+    {PACKAGES.map(plan => (
+      <tr key={plan.id}>
+        <td data-label="Plan">{plan.monthlyPlanName}</td>
+        <td data-label="Response time">{plan.careResponse}</td>
+        <td data-label="What's included"><a href="/services/website-care-plans/">Compare maintenance and updates</a></td>
+        <td data-label="Monthly cost">{"$" + plan.monthlyPrice + "/month"}</td>
+      </tr>
+    ))}
     <tr>
       <td data-label="Plan">Hourly</td>
       <td data-label="Response time">Best-effort, scheduled</td>
       <td data-label="What's included">Small fixes, maintenance, and troubleshooting billed per hour</td>
-      <td data-label="Monthly cost">$65/hour (no monthly plan)</td>
+      <td data-label="Monthly cost">{"$" + HOURLY_RATE}/hour (no monthly plan)</td>
     </tr>
   </tbody>
 </table>
 
 ## How do I get help with a download or payment issue?
 
-If you need help with a download, payment, or access issue, use the [contact form](/contact/) with your order ID. Most issues are resolved within 24 hours. Include your order ID, the email used at checkout, and a description of the problem so support can locate your purchase quickly.
+If you need help with a download, payment, or access issue, use the [contact form](/contact/?topic=support) with your order ID. Most issues are resolved within 24 hours. Include your order ID, the email used at checkout, and a description of the problem so support can locate your purchase quickly.
 
 ## What is the refund policy for digital downloads?
 

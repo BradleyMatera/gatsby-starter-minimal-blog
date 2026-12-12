@@ -16,7 +16,7 @@ const slugFor = post => (post.data.slug || path.basename(path.dirname(post.file)
 
 test("cover registration follows Gatsby URLs, including posts without explicit slugs", () => {
   const source = fs.readFileSync(path.join(root, "src/features/blog/article-covers.ts"), "utf8");
-  const registry = JSON.parse(source.match(/articleCovers[^=]*= ([\s\S]*?);\n\nexport/)[1]);
+  const registry = JSON.parse(source.match(/articleCovers[^=]*= ([\s\S]*?);\r?\n\r?\nexport/)[1]);
   assert.equal(Object.keys(registry).length, posts.length);
   for (const post of posts) {
     const route = slugify({ slug: post.data.slug, title: post.data.title }, "/").replace(/\/+$/g, "");

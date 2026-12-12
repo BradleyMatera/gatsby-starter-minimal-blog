@@ -19,21 +19,19 @@ import {
   TrackableSection,
 } from "../features/recruiter/components";
 import "../styles/recruiter.css";
-import { ShopifySpotlight } from "../features/shopify";
 
 const RecruiterPage = () => {
   return (
     <RecruiterLayout>
       <TrackableSection id="hero"><RecruiterHero /></TrackableSection>
-      <TrackableSection id="projects"><ProjectExplorer /></TrackableSection>
-      <TrackableSection id="skills"><SkillsExplorer /></TrackableSection>
-      <TrackableSection id="roles"><RolesExplorer /></TrackableSection>
       <TrackableSection id="experience"><ExperienceTimeline /></TrackableSection>
+      <TrackableSection id="skills"><SkillsExplorer /></TrackableSection>
+      <TrackableSection id="certifications"><CertificationsWall /></TrackableSection>
+      <TrackableSection id="projects"><ProjectExplorer /></TrackableSection>
+      <TrackableSection id="roles"><RolesExplorer /></TrackableSection>
       <TrackableSection id="aws"><AWSSection /></TrackableSection>
       <TrackableSection id="contributions"><ContributionsShowcase /></TrackableSection>
       <TrackableSection id="leadership"><LeadershipSection /></TrackableSection>
-      <ShopifySpotlight context={{ path: "/recruiter/", intent: "interview-audio", title: "Interview audio equipment" }} placement="recruiter-resources" variant="compact" limit={2} />
-      <TrackableSection id="certifications"><CertificationsWall /></TrackableSection>
       <TrackableSection id="writing"><TechnicalWriting /></TrackableSection>
       <TrackableSection id="why"><WhyThisExists /></TrackableSection>
       <TrackableSection id="faq"><RecruiterFAQ /></TrackableSection>
@@ -47,8 +45,8 @@ export default RecruiterPage;
 export const Head: HeadFC = () => {
   return (
     <Seo
-      title="Recruiter Hub | Bradley Matera — Developer"
-      description="A recruiter-focused view of Bradley Matera's background, finished work, experiments, and certifications, with clear context around AI-assisted development."
+      title="Professional Experience | ERP Support Specialist"
+      description="Bradley Matera’s current role at Helm Group, AWS internship, open-source contributions, credentials and selected projects in cloud and application development."
       pathname="/recruiter/"
     />
   );

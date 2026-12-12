@@ -1,25 +1,25 @@
 import * as React from "react";
 import { projectMedia } from "../../projects/projectMedia";
 
+import { CURRENT_ROLE } from "../../../site/experience";
+
 const RecruiterHero: React.FC = () => (
   <section id="recruiter-hero" className="recruiter-hero" aria-labelledby="recruiter-heading">
     <div className="recruiter-hero__content">
-      <span className="recruiter-hero__eyebrow">Bradley Matera / Recruiter Resource Hub</span>
+      <span className="recruiter-hero__eyebrow">Professional profile</span>
       <h1 id="recruiter-heading" className="recruiter-hero__headline">
-        Everything a recruiter needs.<br />
-        <span className="recruiter-title-accent">Without the back and forth.</span>
+        Bradley Matera<br />
+        <span className="recruiter-title-accent">{CURRENT_ROLE.title}</span>
       </h1>
       <p className="recruiter-hero__subheadline">
-        I&apos;ve gathered my projects, certifications,
-        technical explanation, timeline, and portfolio item into one curated
-        experience designed specifically for hiring teams.
+        {CURRENT_ROLE.org} · {CURRENT_ROLE.period}. My background spans SQL and reporting, application development, AWS, AI integrations and business operations.
       </p>
       <div className="recruiter-actions">
         <a href="#contact-cta" className="recruiter-btn recruiter-btn--secondary">Contact me</a>
         <a href="#project-explorer" className="recruiter-text-link">Explore projects →</a>
       </div>
       <ul className="recruiter-hero__credentials" aria-label="Background">
-        {["Developer", "B.S. Web Development", "AWS Certified", "Cloud Support Trained"].map((label) => <li key={label}>{label}</li>)}
+        {["ERP support", "SQL", "AWS Certified", "B.S. Web Development"].map((label) => <li key={label}>{label}</li>)}
       </ul>
     </div>
     <div className="recruiter-hero__visual">

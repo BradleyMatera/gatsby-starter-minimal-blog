@@ -5,6 +5,9 @@ import Layout from "../@lekoarts/gatsby-theme-minimal-blog/components/layout";
 import Seo from "../@lekoarts/gatsby-theme-minimal-blog/components/seo";
 import useSiteMetadata from "../@lekoarts/gatsby-theme-minimal-blog/hooks/use-site-metadata";
 import { Link, Section, FAQAccordion } from "../ui";
+import { PACKAGES, HOURLY_RATE, SITE_REFRESH_PRICE } from "../site/legal/business-identity";
+
+const [starterPkg, growthPkg, leadEnginePkg] = PACKAGES;
 
 const pathname = "/website-design-faq/";
 const pageTitle = "Website Design FAQ — Cost, Timeline, Ownership | Bradley Matera";
@@ -14,11 +17,11 @@ const pageDescription =
 const faqs = [
   {
     q: "How much does a small-business website cost?",
-    a: "A one-page Starter Presence site starts at $447. A five-page Local Growth site starts at $797. A ten-page Lead Engine site starts at $1,497. All prices are flat-rate, agreed before the project starts, with no hidden fees. Monthly hosting and support starts at $37/month. You can see full pricing on the pricing page.",
+    a: `${starterPkg.name} starts at $${starterPkg.buildPrice} (${starterPkg.maxPages.toLowerCase()}). ${growthPkg.name} starts at $${growthPkg.buildPrice} (${growthPkg.maxPages.toLowerCase()}). ${leadEnginePkg.name} starts at $${leadEnginePkg.buildPrice.toLocaleString("en-US")}. All prices are flat-rate, agreed before the project starts, with no hidden fees. Monthly care starts at $${starterPkg.monthlyPrice}/month. You can see full pricing on the pricing page.`,
   },
   {
     q: "How long does a website take?",
-    a: "A one-page site typically takes 1-2 weeks. A five-page site takes 2-3 weeks. A ten-page site takes 3-4 weeks. These timelines assume you provide content and feedback promptly. Rush builds are possible — ask if you have a deadline.",
+    a: `${starterPkg.name}: ${starterPkg.buildTimeShort}. ${growthPkg.name}: ${growthPkg.buildTimeShort}. ${leadEnginePkg.name}: ${leadEnginePkg.buildTimeShort}. These timelines assume you provide content and feedback promptly. Rush builds are possible — ask if you have a deadline.`,
   },
   {
     q: "Will I own my website?",
@@ -26,11 +29,11 @@ const faqs = [
   },
   {
     q: "Do I need monthly maintenance?",
-    a: "Not required, but recommended. Websites need security updates, backups, and uptime monitoring. Essential Care is $37/month and covers updates, backups, and security checks. Growth Care at $67/month adds content changes and monthly reporting. Search Care at $97/month adds content optimization and local visibility work. You can cancel anytime.",
+    a: `Not required, but recommended. Websites need security updates, backups, and uptime monitoring. ${starterPkg.monthlyPlanName} is $${starterPkg.monthlyPrice}/month and covers updates, backups, and security checks. ${growthPkg.monthlyPlanName} at $${growthPkg.monthlyPrice}/month adds content changes and monthly reporting. ${leadEnginePkg.monthlyPlanName} at $${leadEnginePkg.monthlyPrice}/month adds content optimization and local visibility work. You can cancel anytime.`,
   },
   {
     q: "Can you fix my existing site?",
-    a: "Yes. I charge $65/hour for individual fixes with a one-hour minimum. Most small repairs are done within 24-48 hours. For sites with multiple issues, a $597 full refresh may be more cost-effective. I will tell you honestly which makes more sense for your situation.",
+    a: `Yes. I charge $${HOURLY_RATE}/hour for individual fixes with a one-hour minimum. Most small repairs are done within 24-48 hours. For sites with multiple issues, a $${SITE_REFRESH_PRICE} full refresh may be more cost-effective. I will tell you honestly which makes more sense for your situation.`,
   },
   {
     q: "Do you work with WordPress?",
@@ -38,7 +41,7 @@ const faqs = [
   },
   {
     q: "Can you help with Google Business Profile?",
-    a: "Yes. Google Business Profile setup and optimization is included in the Local Growth and Lead Engine packages. I help you claim or create your profile, complete every section, add photos, set service areas, and align it with your website. This is one of the highest-impact local SEO steps for a small business.",
+    a: `Yes. Google Business Profile setup and optimization is included in the ${growthPkg.name} and ${leadEnginePkg.name} packages. I help you claim or create your profile, complete every section, add photos, set service areas, and align it with your website. This is one of the highest-impact local SEO steps for a small business.`,
   },
   {
     q: "Can you guarantee first place on Google?",
@@ -46,11 +49,11 @@ const faqs = [
   },
   {
     q: "Do you write the content?",
-    a: "I help you write and organize content. For the Starter package, you provide the text and I structure it. For Local Growth and Lead Engine, I collaborate with you on original copy that targets your local market. I do not publish unedited AI-generated content. Good content comes from knowing your business, and you know it better than anyone.",
+    a: `I help you write and organize content. For ${starterPkg.name}, you provide the text and I structure it. For ${growthPkg.name} and ${leadEnginePkg.name}, I collaborate with you on original copy that targets your local market. I do not publish unedited AI-generated content. Good content comes from knowing your business, and you know it better than anyone.`,
   },
   {
     q: "What happens after launch?",
-    a: "I submit your sitemap to Google Search Console and Bing Webmaster Tools, verify indexation, and run a post-launch check. The Lead Engine package includes a 30-day post-launch measurement review where we look at traffic, form submissions, and search performance. For all packages, I am available for questions and fixes after launch.",
+    a: `I submit your sitemap to Google Search Console and Bing Webmaster Tools, verify indexation, and run a post-launch check. The ${leadEnginePkg.name} package includes a 30-day post-launch measurement review where we look at traffic, form submissions, and search performance. For all packages, I am available for questions and fixes after launch.`,
   },
   {
     q: "What areas do you serve?",
@@ -86,7 +89,7 @@ const FAQPage = () => (
       description={
         <>
           <p className="direct-answer">
-            <strong>How much does a small business website cost in Northwest Illinois?</strong> A one-page site starts at $447, a five-page site at $797, and a ten-page site at $1,497. You own the finished site, work directly with Bradley Matera, and there is no long-term contract. Below are answers to the most common questions from local business owners.
+            <strong>How much does a small business website cost in Northwest Illinois?</strong> {starterPkg.name} starts at ${starterPkg.buildPrice}, {growthPkg.name} at ${growthPkg.buildPrice}, and {leadEnginePkg.name} at ${leadEnginePkg.buildPrice.toLocaleString("en-US")}. You own the finished site, work directly with Bradley Matera, and there is no long-term contract. Below are answers to the most common questions from local business owners.
           </p>
         </>
       }
@@ -103,9 +106,9 @@ const FAQPage = () => (
     >
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/city-evidence-pricing.svg" alt="Packages from $447 illustration" className="pkg-card__bg" loading="lazy" />
+          <img src="/package-images/city-evidence-pricing.svg" alt={`Packages from $${starterPkg.buildPrice} illustration`} className="pkg-card__bg" loading="lazy" />
           <div className="pkg-card__body">
-            <h2 className="pkg-card__title">Packages from $447</h2>
+            <h2 className="pkg-card__title">Packages from ${starterPkg.buildPrice}</h2>
             <p className="pkg-card__desc">Flat-rate pricing, no hidden fees, no agency overhead.</p>
           </div>
         </div>
@@ -143,11 +146,17 @@ const FAQPage = () => (
             </tr>
           </thead>
           <tbody>
-            <tr><td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>Starter Presence</td><td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>$447</td><td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>$37/mo</td><td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>1-2 weeks</td><td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>New businesses, solo operators</td></tr>
-            <tr><td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>Local Growth</td><td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>$797</td><td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>$67/mo</td><td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>2-3 weeks</td><td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>Established service businesses</td></tr>
-            <tr><td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>Lead Engine</td><td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>$1,497</td><td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>$97/mo</td><td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>3-4 weeks</td><td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>Full local market presence</td></tr>
-            <tr><td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>Site Refresh</td><td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>$597</td><td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>—</td><td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>1-2 weeks</td><td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>Updating existing sites</td></tr>
-            <tr><td style={{ padding: "0.75rem" }}>Hourly</td><td style={{ padding: "0.75rem" }}>$65/hr</td><td style={{ padding: "0.75rem" }}>—</td><td style={{ padding: "0.75rem" }}>24-48hr</td><td style={{ padding: "0.75rem" }}>Small fixes, maintenance</td></tr>
+            {PACKAGES.map((plan, index) => (
+              <tr key={plan.id}>
+                <td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>{plan.name}</td>
+                <td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>${plan.buildPrice.toLocaleString("en-US")}</td>
+                <td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>${plan.monthlyPrice}/mo</td>
+                <td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>{plan.buildTimeShort}</td>
+                <td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>{["New businesses, solo operators", "Established service businesses", "Full local market presence"][index]}</td>
+              </tr>
+            ))}
+            <tr><td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>Site Refresh</td><td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>${SITE_REFRESH_PRICE}</td><td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>—</td><td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>1-2 weeks</td><td style={{ padding: "0.75rem", borderBottom: "1px solid var(--color-border)" }}>Updating existing sites</td></tr>
+            <tr><td style={{ padding: "0.75rem" }}>Hourly</td><td style={{ padding: "0.75rem" }}>${HOURLY_RATE}/hr</td><td style={{ padding: "0.75rem" }}>—</td><td style={{ padding: "0.75rem" }}>24-48hr</td><td style={{ padding: "0.75rem" }}>Small fixes, maintenance</td></tr>
           </tbody>
         </table>
 </TableScroll>

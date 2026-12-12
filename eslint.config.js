@@ -69,5 +69,11 @@ export default tseslint.config(
         },
       ],
     },
+  },
+  {
+    files: ["src/features/demos/TableScroll.tsx"],
+    rules: {
+      "jsx-a11y/no-noninteractive-tabindex": ["error", { roles: ["region"] }],
+    },
   }
 );

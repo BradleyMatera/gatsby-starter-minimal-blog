@@ -30,10 +30,12 @@ Research conducted July 2026 for web developers in Rockford, Freeport, and North
 
 ## Bradley's Pricing Model
 
+The published terms are maintained in src/site/legal/business-identity.ts. Cost allocations below are planning estimates, not additional customer promises. Monthly care is optional.
+
 All prices are designed to undercut N5 Studio (the cheapest competitor) by approximately 10–15%
 while remaining fair to Bradley's skill level and time investment.
 
-### Tier 1: Starter — $447 build + $37/month support
+### Tier 1: Starter Presence — $447 build + $37/month support
 
 **Rationale:**
 - Undercuts N5 Studio's $497 by $50 (10% discount)
@@ -43,17 +45,7 @@ while remaining fair to Bradley's skill level and time investment.
 - Monthly support covers hosting monitoring, small content updates, and security patches
 - Estimated monthly time: 1–2 hours
 
-**Includes:**
-- Up to 5 pages (home, about, services, contact, +1)
-- Mobile-responsive, SEO-ready
-- Contact form with spam protection
-- Hosting setup (Netlify or equivalent)
-- Google Search Console + sitemap submission
-- Schema markup (LocalBusiness, Service)
-- 2 rounds of revisions during build
-- 14-day build time
-- 30-day post-launch warranty
-- 24-hour response time guarantee
+**Scope:** See the corresponding package definition for features, exclusions, delivery and revision rounds.
 
 **Tax breakdown of $447 build fee:**
 - Labor (10 hrs × $35/hr): $350
@@ -71,7 +63,7 @@ while remaining fair to Bradley's skill level and time investment.
 
 ---
 
-### Tier 2: Growth — $797 build + $67/month support
+### Tier 2: Local Growth — $797 build + $67/month support
 
 **Rationale:**
 - Undercuts N5 Studio's $897 by $100 (11% discount)
@@ -108,7 +100,7 @@ while remaining fair to Bradley's skill level and time investment.
 
 ---
 
-### Tier 3: Premium — $1,497 build + $97/month support
+### Tier 3: Lead Engine — from $1,497 build + $97/month support
 
 **Rationale:**
 - Undercuts N5 Studio's $1,997 by $500 (25% discount)
@@ -119,7 +111,7 @@ while remaining fair to Bradley's skill level and time investment.
 - Estimated monthly time: 3–4 hours
 
 **Includes everything in Growth, plus:**
-- Unlimited pages
+- Final page count and timeline defined in the written scope
 - Custom integrations and API connections
 - AI chat assistant setup
 - Priority support (same-day response during business hours)
@@ -183,17 +175,11 @@ while remaining fair to Bradley's skill level and time investment.
 
 ## Payment Terms
 
-- **Deposit:** 50% upfront to reserve slot and cover initial work
-- **Balance:** 50% due at launch
-- **Monthly support:** Billed monthly, starts when site goes live
-- **Monthly support is month-to-month** — no long-term contract
-- **Cancellation:** Client owns all code, content, and domain. Help with migration at no extra charge.
+The signed scope, agreement and 50% deposit precede work. The balance is due after approval and before launch or transfer. Optional monthly plans are billed in advance and may be cancelled before the next billing period.
 
-## Response Time Guarantee
+## Response targets
 
-- **Starter and Growth tiers:** 24-hour response time guarantee
-- **Premium tier:** Same-day response during business hours (9am–5pm CT)
-- **If response time is missed:** Client receives $25 credit toward next month's support
+Essential Care: 48 hours. Growth Care: 24 hours. Search Care: same day.
 
 ## What's NOT Included (À la carte)
 

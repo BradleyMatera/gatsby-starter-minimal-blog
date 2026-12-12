@@ -1,0 +1,74 @@
+.folio {
+  --rule: 1px solid var(--color-border);
+  --folio-mono: "Cascadia Mono", Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.folio > section {
+  border-bottom: var(--rule);
+  padding: clamp(2rem, 5vw, 5rem) 0;
+}
+.folio-intro, .folio-report {
+  display: grid;
+  gap: clamp(2rem, 6vw, 7rem);
+  align-items: center;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+}
+.folio-report { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.folio .folio-intro h1 {
+  font: 500 clamp(3.4rem, 7.3vw, 7.3rem)/1.02 Georgia, "Times New Roman", serif;
+  letter-spacing: -.065em;
+  margin: .3em 0;
+}
+.folio .folio-role { font-size: clamp(1.3rem, 2vw, 2rem); font-weight: 700; line-height: 1.2; }
+.folio .folio-label, .folio figcaption, .folio caption {
+  font: bold .82rem/1.55 var(--folio-mono);
+  letter-spacing: .06em;
+  text-align: left;
+  text-transform: uppercase;
+  color: inherit;
+}
+.folio .folio-label::before { content: ""; display: inline-block; width: 1.8rem; border-top: 3px solid var(--color-accent); vertical-align: middle; margin-right: .75rem; }
+.folio figure { margin: 0; }
+.folio-intro img { width: 100%; max-width: 340px; height: auto; display: block; border-bottom: .5rem solid var(--color-accent); }
+.folio-intro figure { justify-self: center; }
+.folio-intro figcaption { margin-top: .8rem; }
+.folio nav { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin-top: 1.5rem; }
+.folio nav a, .folio summary, .folio label { display: inline-block; padding: .65rem 0; cursor: pointer; font-weight: 700; text-underline-offset: .25em; }
+.folio summary { display: list-item; }
+.folio input { width: 1.2em; height: 1.2em; vertical-align: middle; }
+.folio table { width: 100%; border-collapse: collapse; font-size: clamp(.84rem, 2vw, 1rem); }
+.folio table :is(th,td) { border: 0; border-bottom: var(--rule); padding: .65rem .12rem; text-align: right; color: inherit; }
+.folio table th:first-child { text-align: left; }
+.folio pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9rem; }
+.folio .folio-flow { padding: 1.5rem; margin: 0; background: #102635; color: #f4f8ef; }
+.folio-visuals { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 1px; background: var(--color-border); border: var(--rule); margin: 2rem 0; }
+.folio-visuals > figure { background: var(--color-surface-alt, #fff); }
+.folio .folio-topo { padding: 1.5rem; margin: 0; display: flex; flex-direction: column; gap: 1rem; }
+.folio-3d { flex: 1; min-height: 16rem; }
+.folio-3d canvas { display: block; width: 100%; height: 100%; }
+.folio-flow svg { width: 100%; max-width: 780px; display: block; margin: 1rem auto 0; }
+.folio-entry { transition: transform .3s ease, background-color .3s ease; }
+@media (hover: hover) {
+  .folio-entry:hover { transform: perspective(900px) rotateX(1.5deg) rotateY(-1deg); background: var(--color-surface-alt, rgba(0,0,0,.03)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .folio-entry { transition: none; }
+}
+.folio .folio-entry {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) 1.7fr auto;
+  gap: 1rem;
+  border-bottom: var(--rule);
+  padding: 1.45rem 0;
+  color: inherit;
+  text-decoration: none;
+}
+.folio-entry strong { color: inherit; text-decoration: underline; text-underline-offset: .25em; }
+@media (max-width: 780px) {
+  .folio-intro, .folio-report, .folio .folio-entry, .folio-visuals { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .folio-visuals { gap: 1px; }
+  .folio-intro figure { display: flex; align-items: center; gap: 1rem; justify-self: start; }
+  .folio-intro img { width: 5rem; }
+  .folio .folio-flow { padding: 1rem .4rem; }
+  .folio-entry [aria-hidden] { display: none; }
+}

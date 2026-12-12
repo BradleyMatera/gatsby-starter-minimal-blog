@@ -1,5 +1,5 @@
-const STORE_ORIGIN = "https://realmallofamerica.myshopify.com";
-const MERCHANT_NAME = "Matera Digital";
+const STORE_ORIGIN = "https://materadigitalboutique.myshopify.com";
+const MERCHANT_NAME = "Matera Digital Boutique";
 const API_VERSION = "2026-07";
 const STOREFRONT_ENDPOINT = `${STORE_ORIGIN}/api/${API_VERSION}/graphql.json`;
 const CATALOG_TTL_MS = 60000;
@@ -31,7 +31,7 @@ const safeStoreUrl = (value, handle) => {
 const safeImageUrl = (value) => {
   try {
     const url = new URL(value);
-    if (url.protocol !== "https:" || url.username || url.password || url.port || !["cdn.shopify.com", "realmallofamerica.myshopify.com"].includes(url.hostname)) return null;
+    if (url.protocol !== "https:" || url.username || url.password || url.port || !["cdn.shopify.com", "materadigitalboutique.myshopify.com"].includes(url.hostname)) return null;
     return url.href;
   } catch { return null; }
 };

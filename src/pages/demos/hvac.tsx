@@ -84,7 +84,7 @@ const testimonials = [
 ];
 
 const StarRating: React.FC = () => (
-  <div className="demo-testimonial__stars" aria-label="5 out of 5 stars">{[0,1,2,3,4].map((i) => <StarIcon key={i} size={18} />)}</div>
+  <div className="demo-testimonial__stars" role="img" aria-label="5 out of 5 stars">{[0,1,2,3,4].map((i) => <StarIcon key={i} size={18} />)}</div>
 );
 
 const FinancingCalculator: React.FC = () => {
@@ -266,7 +266,7 @@ const HvacDemo: React.FC = () => (
               <div className="demo-plan__price">{plan.price}<span className="demo-plan__price-period">{plan.period}</span></div>
               <ul className="demo-plan__features">
                 {plan.features.map((f) => (
-                  <li key={f.text} style={f.included ? {} : { opacity: 0.4 }}>
+                  <li key={f.text} >{!f.included && "Not included: "}
                     {f.included ? <CheckIcon size={16} /> : <XIcon size={16} />}{f.text}
                   </li>
                 ))}

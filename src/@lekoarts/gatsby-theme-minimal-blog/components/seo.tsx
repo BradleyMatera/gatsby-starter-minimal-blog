@@ -1,3 +1,4 @@
+import { personSchema } from "../../../site/seo/local-seo";
 import * as React from "react";
 import { withPrefix } from "gatsby";
 import useSiteMetadata from "../hooks/use-site-metadata";
@@ -67,15 +68,7 @@ const Seo = ({
 
   const personStructuredData: Record<string, unknown> = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": `${siteUrl}/#person`,
-    name: "Bradley Matera",
-    url: `${siteUrl}/about/`,
-    sameAs: [
-      "https://www.linkedin.com/in/bradmatera",
-      "https://github.com/BradleyMatera",
-      "https://www.youtube.com/@bradmatera",
-    ],
+    ...personSchema,
   };
   const brandStructuredData: Record<string, unknown> = {
     "@context": "https://schema.org",

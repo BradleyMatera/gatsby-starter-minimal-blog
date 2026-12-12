@@ -314,8 +314,11 @@ const sendRefundEmail = async ({ to, orderId, refundDate }) => {
   return true;
 };
 
-const buildContactNotificationEmail = ({ name, business, contact, website, goal, range, launch, source, sourceCity, landingPage, packageInterest }) => {
-  const subject = `New website plan request — ${name || business || "Unknown"}`;
+const buildContactNotificationEmail = ({ name, business, contact, website, goal, range, launch, source, sourceCity, landingPage, packageInterest, subject = "Website plan request" }) => {
+  if (subject !== "Website plan request") {
+    const text = `${subject}\nName: ${name}\nReply via: ${contact}\n\n${goal}`;
+    return { subject, text };
+  }
   const rangeLabels = {
     "under-500": "Under $500",
     "500-1000": "$500 - $1,000",
@@ -402,7 +405,7 @@ const sendContactNotification = async (data) => {
     body: JSON.stringify({
       from,
       to,
-      reply_to: data.contact || undefined,
+      reply_to: data.contact?.includes("@") ? data.contact : undefined,
       subject: email.subject,
       text: email.text,
       html: email.html,

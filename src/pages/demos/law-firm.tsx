@@ -95,7 +95,7 @@ const testimonials = [
 ];
 
 const StarRating: React.FC = () => (
-  <div className="demo-testimonial__stars" aria-label="5 out of 5 stars">{[0,1,2,3,4].map((i) => <StarIcon key={i} size={18} />)}</div>
+  <div className="demo-testimonial__stars" role="img" aria-label="5 out of 5 stars">{[0,1,2,3,4].map((i) => <StarIcon key={i} size={18} />)}</div>
 );
 
 const representativeExperience = [
@@ -280,11 +280,11 @@ const LawFirmDemo: React.FC = () => (
               <span className="demo-service-card__tag">{c.area}</span>
               <h3 style={{ fontSize: "1.2rem", margin: "0.35rem 0 0.5rem" }}>{c.matter}</h3>
               <p style={{ fontSize: "0.95rem", color: "var(--demo-text-muted)", lineHeight: 1.6 }}>{c.desc}</p>
-              <p style={{ fontSize: "0.85rem", marginTop: "0.5rem", opacity: 0.7 }}>Attorney: {c.attorney} · {c.note}</p>
+              <p style={{ fontSize: "0.85rem", marginTop: "0.5rem" }}>Attorney: {c.attorney} · {c.note}</p>
             </div>
           ))}
         </div>
-        <p style={{ textAlign: "center", marginTop: "1.5rem", fontSize: "0.85rem", opacity: 0.7, fontStyle: "italic" }}>These summaries are illustrative only and do not represent real cases or guarantee future results.</p>
+        <p style={{ textAlign: "center", marginTop: "1.5rem", fontSize: "0.85rem", fontStyle: "italic" }}>These summaries are illustrative only and do not represent real cases or guarantee future results.</p>
       </div>
     </section>
 

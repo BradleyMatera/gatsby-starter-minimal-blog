@@ -8,11 +8,12 @@ import Seo from "../../@lekoarts/gatsby-theme-minimal-blog/components/seo";
 import useSiteMetadata from "../../@lekoarts/gatsby-theme-minimal-blog/hooks/use-site-metadata";
 import { Card, Link, Section, FAQAccordion, AnchorNav } from "../../ui";
 import { SERVICE_AREA_CITIES, CITY_IMAGES } from "../../shared/city-data";
+import { LOCAL_SEO_MONTHLY_PRICE, LOCAL_SEO_GROWTH_MONTHLY_PRICE } from "../../site/legal/business-identity";
 
 const pathname = "/services/local-seo/";
 const pageTitle = "Local SEO Services for Northwest Illinois Businesses | Bradley Matera";
 const pageDescription =
-  "Local SEO services for Northwest Illinois businesses. Google Business Profile setup, local search optimization, schema markup, and review management. From $67/month.";
+  `Local SEO services for Northwest Illinois businesses. Google Business Profile setup, local search optimization, schema markup, and review management. From $${LOCAL_SEO_MONTHLY_PRICE}/month.`;
 
 const deliverables = [
   "Google Business Profile setup, optimization, and verification",
@@ -31,7 +32,7 @@ const serviceAreaCities = SERVICE_AREA_CITIES;
 const faqs = [
   {
     q: "How much does local SEO cost?",
-    a: "Local SEO services start at $67/month with written agreements included. This includes Google Business Profile management, local schema markup, and monthly ranking reports. Higher tiers include more keywords and competitor tracking.",
+    a: `Local SEO services start at $${LOCAL_SEO_MONTHLY_PRICE}/month with written agreements included. This includes Google Business Profile management, local schema markup, and monthly ranking reports. Higher tiers include more keywords and competitor tracking.`,
   },
   {
     q: "How long does it take to see local SEO results?",
@@ -82,7 +83,7 @@ const LocalSeoPage = () => (
         <>
           <p style={{ fontSize: "0.85rem", color: "var(--color-text-subtle)", marginBottom: "1rem" }}>Last updated: July 2026 · By Bradley Matera</p>
           <p className="direct-answer">
-            <strong>What are local SEO services?</strong> Optimization of your <a href="https://www.google.com/business/">Google Business Profile</a>, local search rankings, and website schema markup so customers in your area find you when they search. Starting at $67/month, written agreements included, monthly reporting included.
+            <strong>What are local SEO services?</strong> Optimization of your <a href="https://www.google.com/business/">Google Business Profile</a>, local search rankings, and website schema markup so customers in your area find you when they search. Starting at ${LOCAL_SEO_MONTHLY_PRICE}/month, written agreements included, monthly reporting included.
           </p>
         </>
       }
@@ -98,9 +99,9 @@ const LocalSeoPage = () => (
       <ServiceVisual kind="local-seo" />
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/seo-price.svg" alt="Starting at $67/month illustration" className="pkg-card__bg" loading="lazy" />
+          <img src="/package-images/seo-price.svg" alt={`Starting at $${LOCAL_SEO_MONTHLY_PRICE}/month illustration`} className="pkg-card__bg" loading="lazy" />
           <div className="pkg-card__body">
-            <h2 className="pkg-card__title">Starting at $67/month</h2>
+            <h2 className="pkg-card__title">Starting at ${LOCAL_SEO_MONTHLY_PRICE}/month</h2>
             <p className="pkg-card__desc">
               Month-to-month, written agreements included. Cancel anytime. Higher tiers include more keywords and competitor tracking.
             </p>
@@ -228,8 +229,8 @@ const LocalSeoPage = () => (
           <thead>
             <tr style={{ borderBottom: "2px solid var(--color-border)" }}>
               <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Feature</th>
-              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Basic — $67/mo</th>
-              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Growth — $97/mo</th>
+              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Basic — ${LOCAL_SEO_MONTHLY_PRICE}/mo</th>
+              <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Growth — ${LOCAL_SEO_GROWTH_MONTHLY_PRICE}/mo</th>
               <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Premium — custom</th>
             </tr>
           </thead>
@@ -350,15 +351,15 @@ export const Head: HeadFC = () => {
       offers: [
         {
           "@type": "Offer",
-          name: "Local SEO — $67/month",
-          price: "67",
+          name: `Local SEO — $${LOCAL_SEO_MONTHLY_PRICE}/month`,
+          price: String(LOCAL_SEO_MONTHLY_PRICE),
           priceCurrency: "USD",
           description: "Google Business Profile management, local schema markup, monthly ranking reports, citation building, review management setup.",
         },
         {
           "@type": "Offer",
-          name: "Local SEO Growth — $97/month",
-          price: "97",
+          name: `Local SEO Growth — $${LOCAL_SEO_GROWTH_MONTHLY_PRICE}/month`,
+          price: String(LOCAL_SEO_GROWTH_MONTHLY_PRICE),
           priceCurrency: "USD",
           description: "Everything in Essential plus competitor tracking, additional keywords, and monthly strategy call.",
         },
