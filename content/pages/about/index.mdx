@@ -6,7 +6,8 @@ slug: "/about"
 import { PROFILE } from "../../../src/site/profile";
 import { CURRENT_ROLE, EDUCATION, AWS_INTERNSHIP } from "../../../src/site/experience";
 import { CERTIFICATIONS } from "../../../src/site/certifications";
-import BrandArtwork from "../../../src/site/components/BrandArtwork";
+import WorkshopBand from "../../../src/features/workshop/WorkshopBand";
+import WorkshopPlate from "../../../src/features/workshop/WorkshopPlate";
 
 import { Section, Link } from "../../../src/ui";
 import { SkillCategory } from "../../../src/features/about/components";
@@ -15,8 +16,8 @@ import { MonitorIcon, ServerIcon, CloudIcon, BrainIcon } from "../../../src/site
 <div className="about-hero editorial-about-intro">
   <div>
     <h2>Hi, I'm Brad Matera</h2>
-    <p>{PROFILE.headline} · {CURRENT_ROLE.period}</p>
-    <p>My work connects enterprise applications and business operations. My technical background includes SQL, reporting, cloud support, software development and AI integrations.</p>
+    <p>{PROFILE.headline}</p>
+    <p>My work connects enterprise applications and business operations. My technical background includes SQL, reporting, cloud support, software development and AI integrations. I currently work as {CURRENT_ROLE.title} at {CURRENT_ROLE.org}.</p>
     <Link to="/contact/" data-variant="primary">Let's talk</Link>
   </div>
   <img src="/brand/bradley-matera-portrait.webp" alt="Bradley Matera" width="320" height="320" decoding="async" />
@@ -40,7 +41,7 @@ import { MonitorIcon, ServerIcon, CloudIcon, BrainIcon } from "../../../src/site
               </div>
             </div>
           </div>
-          <BrandArtwork variant="about-workshop" />
+          <WorkshopPlate variant="studio" title="Bradley Matera workshop illustration" />
         </div>
       </div>
     </section>
@@ -80,11 +81,7 @@ import { MonitorIcon, ServerIcon, CloudIcon, BrainIcon } from "../../../src/site
           </div>
         </div>
         <figure className="section-graphic section-graphic--skills about-icon-divider about-icon-divider--skills" aria-hidden="true">
-          <picture>
-            <source type="image/avif" srcSet="/skills-icons.avif" />
-            <source type="image/webp" srcSet="/skills-icons.webp" />
-            <img className="about-icon-divider__img about-icon-divider__img--skills" src="/skills-icons.png" alt="Skills icons showing Bradley Matera's technology stack across frontend, backend, cloud, and AI" width="1536" height="1024" loading="lazy" decoding="async" />
-          </picture>
+          <WorkshopBand variant="builds" />
         </figure>
       </div>
     </section>
@@ -169,11 +166,7 @@ import { MonitorIcon, ServerIcon, CloudIcon, BrainIcon } from "../../../src/site
     </Section>
 
     <div className="timeline-banner about-icon-divider about-icon-divider--timeline" aria-hidden="true">
-      <picture>
-        <source type="image/avif" srcSet="/career-timeline.avif" />
-        <source type="image/webp" srcSet="/career-timeline.webp" />
-        <img className="timeline-banner__img about-icon-divider__img about-icon-divider__img--timeline" src="/career-timeline.png" alt="Career timeline showing Bradley Matera's journey from Army combat medic to software engineer" width="1536" height="1024" loading="lazy" decoding="async" />
-      </picture>
+      <WorkshopBand variant="journal" />
     </div>
 
 
