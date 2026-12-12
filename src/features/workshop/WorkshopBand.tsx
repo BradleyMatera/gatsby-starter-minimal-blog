@@ -12,26 +12,27 @@ type BandProps = {
   title?: string;
 };
 
-const INK = "#1d2430";
-const ENAMEL = "#e3d9c4";
-const TEAL = "#1e5f6e";
-const METAL = "#5d7d7d";
-const METAL_DARK = "#4f6a6a";
-const COPPER = "#b06a2a";
-const PAPER = "#ece5d7";
-const PAPER_DARK = "#d9cdb4";
-const EMIT = "#5fe3d0";
-const AMBER = "#ffb46b";
-const SAGE = "#89b084";
-const INK_SOFT = "#6b6249";
-const SCREEN = "#0d1a20";
-const SIGNAL_RED = "#a8342e";
+export const INK = "#1d2430";
+export const ENAMEL = "#e3d9c4";
+export const TEAL = "#1e5f6e";
+export const METAL = "#5d7d7d";
+export const METAL_DARK = "#4f6a6a";
+export const COPPER = "#b06a2a";
+export const PAPER = "#ece5d7";
+export const PAPER_DARK = "#d9cdb4";
+export const EMIT = "#5fe3d0";
+export const AMBER = "#ffb46b";
+export const SAGE = "#89b084";
+export const INK_SOFT = "#6b6249";
+export const SCREEN = "#0d1a20";
+export const SIGNAL_RED = "#a8342e";
 
 const sw = 3;
+export { sw };
 
 /* ---- shared props -------------------------------------------------- */
 
-const Shelf = () => (
+export const Shelf = () => (
   <>
     <rect x="30" y="170" width="1140" height="16" rx="7" fill={COPPER} stroke={INK} strokeWidth={sw} />
     <rect x="30" y="182" width="1140" height="10" rx="5" fill={INK_SOFT} />
@@ -39,20 +40,22 @@ const Shelf = () => (
   </>
 );
 
-const Tag = ({ x, lines }: { x: number; lines: string[] }) => (
-  <g className="wb-tag" transform={`translate(${x} 0)`}>
+export const Tag = ({ x, lines }: { x: number; lines: string[] }) => (
+  <g transform={`translate(${x} 0)`}>
     <path d="M0 0 q4 22 0 44" stroke={INK} strokeWidth="2" fill="none" />
-    <g transform="translate(-34 44)">
-      <rect x="0" y="0" width="68" height="46" rx="5" fill={PAPER} stroke={INK} strokeWidth={sw} />
-      <circle cx="34" cy="9" r="4" fill="none" stroke={INK} strokeWidth="2" />
-      {lines.map((t, i) => (
-        <text key={t} x="34" y={i === 0 ? 26 : 38} textAnchor="middle" fontSize="10" fontFamily="IBM Plex Mono, monospace" fill={INK_SOFT}>{t}</text>
-      ))}
+    <g className="wb-tag">
+      <g transform="translate(-34 44)">
+        <rect x="0" y="0" width="68" height="46" rx="5" fill={PAPER} stroke={INK} strokeWidth={sw} />
+        <circle cx="34" cy="9" r="4" fill="none" stroke={INK} strokeWidth="2" />
+        {lines.map((t, i) => (
+          <text key={t} x="34" y={i === 0 ? 26 : 38} textAnchor="middle" fontSize="10" fontFamily="IBM Plex Mono, monospace" fill={INK_SOFT}>{t}</text>
+        ))}
+      </g>
     </g>
   </g>
 );
 
-const Mug = ({ x, y }: { x: number; y: number }) => (
+export const Mug = ({ x, y }: { x: number; y: number }) => (
   <g transform={`translate(${x} ${y})`}>
     <path d="M0 0 h34 l-4 34 q-13 4 -26 0 z" fill={COPPER} stroke={INK} strokeWidth={sw} />
     <path d="M34 8 q14 2 12 12 q-2 9 -13 8" fill="none" stroke={INK} strokeWidth={sw} />
@@ -60,11 +63,11 @@ const Mug = ({ x, y }: { x: number; y: number }) => (
   </g>
 );
 
-const Cable = ({ d, color = COPPER }: { d: string; color?: string }) => (
+export const Cable = ({ d, color = COPPER }: { d: string; color?: string }) => (
   <path d={d} stroke={color} strokeWidth="4" fill="none" strokeLinecap="round" />
 );
 
-const TerminalProp = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => (
+export const TerminalProp = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
     <rect x="-70" y="-58" width="140" height="92" rx="10" fill={ENAMEL} stroke={INK} strokeWidth={sw} />
     <rect x="-56" y="-46" width="112" height="62" rx="5" fill={SCREEN} stroke={INK} strokeWidth="2.5" />
@@ -80,7 +83,7 @@ const TerminalProp = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => 
   </g>
 );
 
-const RacksProp = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => (
+export const RacksProp = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
     {[0, 1, 2].map(i => (
       <g key={i} transform={`translate(0 ${i * -26})`}>
@@ -94,7 +97,7 @@ const RacksProp = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => (
   </g>
 );
 
-const BookStack = ({ x, y }: { x: number; y: number }) => (
+export const BookStack = ({ x, y }: { x: number; y: number }) => (
   <g transform={`translate(${x} ${y})`}>
     <rect x="-48" y="-14" width="96" height="14" rx="4" fill={TEAL} stroke={INK} strokeWidth={sw} transform="rotate(-2)" />
     <rect x="-44" y="-28" width="88" height="14" rx="4" fill={COPPER} stroke={INK} strokeWidth={sw} transform="rotate(1.5)" />
@@ -103,7 +106,7 @@ const BookStack = ({ x, y }: { x: number; y: number }) => (
   </g>
 );
 
-const OpenJournal = ({ x, y }: { x: number; y: number }) => (
+export const OpenJournal = ({ x, y }: { x: number; y: number }) => (
   <g transform={`translate(${x} ${y})`}>
     <path d="M-52 0 q0 -10 10 -10 h84 q10 0 10 10 v12 h-104 z" fill={TEAL} stroke={INK} strokeWidth={sw} />
     <path d="M-46 -8 q46 -12 46 2 q0 -14 46 -2 v10 h-92 z" fill={PAPER} stroke={INK} strokeWidth="2.5" />
@@ -112,7 +115,7 @@ const OpenJournal = ({ x, y }: { x: number; y: number }) => (
   </g>
 );
 
-const PencilCup = ({ x, y }: { x: number; y: number }) => (
+export const PencilCup = ({ x, y }: { x: number; y: number }) => (
   <g transform={`translate(${x} ${y})`}>
     <path d="M-8 -34 l-4 -30 M4 -32 l2 -32" stroke={AMBER} strokeWidth="5" strokeLinecap="round" />
     <path d="M-8 -64 l-2 -6 6 1 z M6 -64 l1 -6 5 3 z" fill={INK} />
@@ -120,7 +123,7 @@ const PencilCup = ({ x, y }: { x: number; y: number }) => (
   </g>
 );
 
-const SmallLamp = ({ x, y }: { x: number; y: number }) => (
+export const SmallLamp = ({ x, y }: { x: number; y: number }) => (
   <g transform={`translate(${x} ${y})`}>
     <path d="M-30 4 q8 -52 34 -56" stroke={INK} strokeWidth="4" fill="none" strokeLinecap="round" />
     <path d="M4 -58 q14 -8 26 0 l-6 16 q-11 4 -22 0 z" fill={COPPER} stroke={INK} strokeWidth={sw} />
@@ -130,7 +133,7 @@ const SmallLamp = ({ x, y }: { x: number; y: number }) => (
   </g>
 );
 
-const FrameProp = ({ x, y, tint }: { x: number; y: number; tint: string }) => (
+export const FrameProp = ({ x, y, tint }: { x: number; y: number; tint: string }) => (
   <g transform={`translate(${x} ${y})`}>
     <rect x="-38" y="-52" width="76" height="56" rx="4" fill={ENAMEL} stroke={INK} strokeWidth={sw} />
     <rect x="-30" y="-44" width="60" height="40" rx="2" fill={tint} stroke={INK} strokeWidth="2" />
@@ -139,7 +142,7 @@ const FrameProp = ({ x, y, tint }: { x: number; y: number; tint: string }) => (
   </g>
 );
 
-const Awning = ({ x, y }: { x: number; y: number }) => (
+export const Awning = ({ x, y }: { x: number; y: number }) => (
   <g transform={`translate(${x} ${y})`}>
     <path d="M-70 -18 h140 v-16 q0 -10 -10 -10 h-120 q-10 0 -10 10 z" fill={TEAL} stroke={INK} strokeWidth={sw} />
     {[-60, -30, 0, 30, 60].map((ox, i) => (
@@ -148,7 +151,7 @@ const Awning = ({ x, y }: { x: number; y: number }) => (
   </g>
 );
 
-const ParcelStack = ({ x, y }: { x: number; y: number }) => (
+export const ParcelStack = ({ x, y }: { x: number; y: number }) => (
   <g transform={`translate(${x} ${y})`}>
     <rect x="-30" y="-30" width="60" height="30" rx="3" fill={PAPER_DARK} stroke={INK} strokeWidth={sw} />
     <path d="M-30 -15 h60 M0 -30 v30" stroke={COPPER} strokeWidth="3" />
@@ -157,22 +160,24 @@ const ParcelStack = ({ x, y }: { x: number; y: number }) => (
   </g>
 );
 
-const SignBoard = ({ x, y, text }: { x: number; y: number; text: string }) => (
-  <g className="wb-tag" transform={`translate(${x} ${y})`}>
+export const SignBoard = ({ x, y, text }: { x: number; y: number; text: string }) => (
+  <g transform={`translate(${x} ${y})`}>
     <path d="M-40 0 v-30 M40 0 v-30" stroke={INK} strokeWidth="2.5" />
-    <rect x="-58" y="0" width="116" height="36" rx="5" fill={PAPER} stroke={INK} strokeWidth={sw} />
-    <text x="0" y="23" textAnchor="middle" fontSize="13" fontFamily="IBM Plex Mono, monospace" fontWeight="700" fill={INK_SOFT}>{text}</text>
+    <g className="wb-tag">
+      <rect x="-58" y="0" width="116" height="36" rx="5" fill={PAPER} stroke={INK} strokeWidth={sw} />
+      <text x="0" y="23" textAnchor="middle" fontSize="13" fontFamily="IBM Plex Mono, monospace" fontWeight="700" fill={INK_SOFT}>{text}</text>
+    </g>
   </g>
 );
 
-const Plant = ({ x, y }: { x: number; y: number }) => (
+export const Plant = ({ x, y }: { x: number; y: number }) => (
   <g transform={`translate(${x} ${y})`}>
     <path d="M-16 0 h32 l-5 22 q-11 4 -22 0 z" fill={COPPER} stroke={INK} strokeWidth={sw} />
     <path d="M0 -4 q-22 -26 -34 -20 q8 18 24 24 z M0 -4 q4 -34 -8 -40 q-8 20 -2 40 z M0 -4 q20 -24 32 -18 q-6 18 -24 22 z" fill={SAGE} stroke={INK} strokeWidth="2.5" />
   </g>
 );
 
-const Antenna = ({ x, y }: { x: number; y: number }) => (
+export const Antenna = ({ x, y }: { x: number; y: number }) => (
   <g transform={`translate(${x} ${y})`}>
     <rect x="-30" y="-26" width="60" height="30" rx="6" fill={METAL} stroke={INK} strokeWidth={sw} />
     <circle cx="-12" cy="-11" r="7" fill={SCREEN} stroke={INK} strokeWidth="2" />
@@ -184,7 +189,7 @@ const Antenna = ({ x, y }: { x: number; y: number }) => (
   </g>
 );
 
-const Envelope = ({ x, y }: { x: number; y: number }) => (
+export const Envelope = ({ x, y }: { x: number; y: number }) => (
   <g transform={`translate(${x} ${y}) rotate(-6)`}>
     <rect x="-40" y="-26" width="80" height="50" rx="4" fill={PAPER} stroke={INK} strokeWidth={sw} />
     <path d="M-40 -24 l40 28 40 -28" fill="none" stroke={INK} strokeWidth="2.5" />
@@ -193,7 +198,7 @@ const Envelope = ({ x, y }: { x: number; y: number }) => (
   </g>
 );
 
-const Portrait = ({ x, y }: { x: number; y: number }) => (
+export const Portrait = ({ x, y }: { x: number; y: number }) => (
   <g transform={`translate(${x} ${y})`}>
     <rect x="-34" y="-58" width="68" height="62" rx="6" fill={ENAMEL} stroke={INK} strokeWidth={sw} />
     <rect x="-27" y="-51" width="54" height="48" rx="3" fill={SAGE} opacity=".5" stroke={INK} strokeWidth="2" />

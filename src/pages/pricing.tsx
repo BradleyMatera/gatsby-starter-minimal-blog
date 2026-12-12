@@ -5,7 +5,7 @@ import Layout from "../@lekoarts/gatsby-theme-minimal-blog/components/layout";
 import Seo from "../@lekoarts/gatsby-theme-minimal-blog/components/seo";
 import useSiteMetadata from "../@lekoarts/gatsby-theme-minimal-blog/hooks/use-site-metadata";
 import { Card, Link, Section, FAQAccordion, AnchorNav } from "../ui";
-import BrandArtwork from "../site/components/BrandArtwork";
+import WorkshopPlate from "../features/workshop/WorkshopPlate";
 import { ShopifySpotlight } from "../features/shopify";
 import {
   SELLER_LEGAL_NAME,
@@ -107,7 +107,7 @@ const PricingPage = () => (
       id="section-pricing"
       eyebrow="Pricing"
       titleAs="h1"
-      visual={<BrandArtwork variant="pricing-toolkit" eager />}
+      visual={<WorkshopPlate variant="toolkit" className="workshop-plate--visual" />}
       title={
         <>
           <strong>Straightforward pricing.</strong> No surprise invoices.
@@ -136,7 +136,7 @@ const PricingPage = () => (
     <AnchorNav className="business-section-nav" items={[{"id": "section-already-have-a-site", "label": "Already have a site?"}, {"id": "section-ongoing-care", "label": "Ongoing care"}, {"id": "section-what-s-not-included", "label": "What's not included"}, {"id": "section-how-pricing-works", "label": "How pricing works"}, {"id": "section-deposit-guarantee", "label": "Deposit guarantee"}, {"id": "section-faq", "label": "FAQ"}, {"id": "section-still-deciding", "label": "Still deciding?"}, {"id": "section-explore-more", "label": "Explore more"}]} />
       <div className="grid-three pricing-packages">
         <div className="pkg-card">
-          <BrandArtwork variant="digital-architecture" className="pricing-package-art" />
+          <WorkshopPlate variant="blueprint" className="pricing-package-art" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title"><span className="pricing-package-name">{starterPkg.name}</span><span className="pricing-package-price">${starterPkg.buildPrice}</span><span className="pricing-package-recurring">build + ${starterPkg.monthlyPrice}/month</span></h2>
             <p className="pkg-card__desc">For: New businesses or solo operators who need a clean website</p>
@@ -151,7 +151,7 @@ const PricingPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <BrandArtwork variant="growth-systems" className="pricing-package-art" />
+          <WorkshopPlate variant="growth" className="pricing-package-art" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title"><span className="pricing-package-name">{growthPkg.name}</span><span className="pricing-package-price">${growthPkg.buildPrice}</span><span className="pricing-package-recurring">build + ${growthPkg.monthlyPrice}/month</span></h2>
             <p className="pkg-card__desc">For: Established service businesses ready to compete online</p>
@@ -167,7 +167,7 @@ const PricingPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <BrandArtwork variant="engineering-craft" className="pricing-package-art" />
+          <WorkshopPlate variant="engine" className="pricing-package-art" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title"><span className="pricing-package-name">{leadEnginePkg.name}</span><span className="pricing-package-price"><small>from </small>${leadEnginePkg.buildPrice.toLocaleString()}</span><span className="pricing-package-recurring">build + ${leadEnginePkg.monthlyPrice}/month</span></h2>
             <p className="pkg-card__desc">For: Businesses ready to dominate their local market</p>
@@ -202,7 +202,7 @@ const PricingPage = () => (
     >
       <div className="grid-two">
         <div className="pkg-card">
-          <img src="/package-images/addon-refresh.svg" alt="Site Refresh package illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="refresh" title="Site Refresh package illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Site Refresh — ${SITE_REFRESH_PRICE}</h2>
             <p className="pkg-card__desc">
@@ -216,7 +216,7 @@ const PricingPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/addon-hourly.svg" alt="Hourly Work package illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="hourly" title="Hourly Work package illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Hourly Work — ${HOURLY_RATE}/hour</h2>
             <p className="pkg-card__desc">
@@ -244,7 +244,7 @@ const PricingPage = () => (
     >
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/essential-care.svg" alt="Essential Care plan illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="shield" title="Essential Care plan illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">{starterPkg.monthlyPlanName} — ${starterPkg.monthlyPrice}/month</h2>
             <ul className="feature-list">
@@ -260,7 +260,7 @@ const PricingPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/growth-care.svg" alt="Growth Care plan illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="growthcare" title="Growth Care plan illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">{growthPkg.monthlyPlanName} — ${growthPkg.monthlyPrice}/month</h2>
             <p className="pkg-card__desc"><strong>{starterPkg.monthlyPlanName} plus:</strong></p>
@@ -277,7 +277,7 @@ const PricingPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/search-care.svg" alt="Search Care plan illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="signal" title="Search Care plan illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">{leadEnginePkg.monthlyPlanName} — ${leadEnginePkg.monthlyPrice}/month</h2>
             <p className="pkg-card__desc"><strong>{growthPkg.monthlyPlanName} plus:</strong></p>
@@ -328,7 +328,7 @@ const PricingPage = () => (
     >
       <div className="pricing-explainer-grid">
         <div className="pkg-card">
-          <img src="/package-images/why-fixed.svg" alt="Why prices are fixed, not hourly illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="ticket" title="Why prices are fixed, not hourly illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Why prices are fixed, not hourly</h3>
             <p className="pkg-card__desc">
@@ -340,7 +340,7 @@ const PricingPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/whats-included.svg" alt="What's included in every package illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="checklist" title="What's included in every package illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">What's included in every package</h3>
             <p className="pkg-card__desc">
@@ -359,7 +359,7 @@ const PricingPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/monthly-fee.svg" alt="What the monthly fee covers illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="gauge" title="What the monthly fee covers illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">What the monthly fee covers</h3>
             <p className="pkg-card__desc">
@@ -371,7 +371,7 @@ const PricingPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/written-agreement-card.svg" alt="Written agreement on every project illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="agreement" title="Written agreement on every project illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Written agreement on every project</h3>
             <p className="pkg-card__desc">

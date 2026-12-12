@@ -552,3 +552,9 @@
 /* wordmark plate */
 .workshop-wordmark { display: block; width: min(100%, 340px); height: auto; color: var(--color-text); }
 .workshop-wordmark.workshop-wordmark--footer { width: 260px; max-height: none; margin: 0 0 0.5rem; }
+
+/* ── WorkshopPlate: framed painterly card vignettes ───────────────── */
+.workshop-plate { display: block; width: 100%; height: auto; }
+.business-page .workshop-plate { height: 170px; }
+.pricing-page .workshop-plate.pricing-package-art { height: 150px; border-radius: 0; }
+.section-shell__visual .workshop-plate--visual { height: 100%; min-height: 320px; }
