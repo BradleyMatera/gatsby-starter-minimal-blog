@@ -16,7 +16,7 @@ const RecruiterPainPoints: React.FC = () => {
 
   const solutions = [
     "Everything lives in one place",
-    "Verified experience with source-of-truth documents",
+    "Experience and project examples",
     "Project details with honest scope and outcomes",
     "Certifications listed with dates and verification paths",
     "Clear timeline with real roles and dates",

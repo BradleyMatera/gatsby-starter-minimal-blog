@@ -5,7 +5,6 @@ export type RecruiterSectionId =
   | "why"
   | "roles"
   | "contributions"
-  | "resources"
   | "experience"
   | "projects"
   | "skills"
@@ -14,15 +13,13 @@ export type RecruiterSectionId =
   | "writing"
   | "faq"
   | "leadership"
-  | "contact"
-  | "interview";
+  | "contact";
 
 export const RECRUITER_SECTIONS: { id: RecruiterSectionId; label: string }[] = [
   { id: "hero", label: "Intro" },
   { id: "why", label: "Why" },
   { id: "roles", label: "Roles" },
   { id: "contributions", label: "Open Source" },
-  { id: "resources", label: "Resources" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
@@ -32,7 +29,6 @@ export const RECRUITER_SECTIONS: { id: RecruiterSectionId; label: string }[] = [
   { id: "faq", label: "FAQ" },
   { id: "leadership", label: "Leadership" },
   { id: "contact", label: "Contact" },
-  { id: "interview", label: "Interview" },
 ];
 
 type ProgressContextValue = {

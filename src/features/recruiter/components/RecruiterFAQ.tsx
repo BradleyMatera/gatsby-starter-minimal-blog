@@ -11,11 +11,6 @@ type FAQ = {
 
 const FAQS: FAQ[] = [
   {
-    question: "Can you relocate?",
-    answer:
-      "I am open to relocation for the right role, especially for positions in the Midwest, Pacific Northwest, or remote-first companies. I am based in Davis, Illinois and can work remotely from anywhere with reliable internet.",
-  },
-  {
     question: "What are your salary expectations?",
     answer:
       "Competitive for the role and location. I prioritize growth opportunities, interesting problems, and team culture alongside compensation. Happy to discuss specifics in a conversation.",
@@ -38,12 +33,7 @@ const FAQS: FAQ[] = [
   {
     question: "What is your education?",
     answer:
-      "Bachelor of Science in Web Development from Full Sail University, graduated October 30, 2025. The program covered JavaScript, React, Node.js, SQL, and project-based development. I also hold two AWS certifications and two freeCodeCamp certifications.",
-  },
-  {
-    question: "What is your availability?",
-    answer:
-      "I can start immediately for freelance and contract work. For full-time roles, I am typically available within 2-3 weeks notice depending on current commitments.",
+      "Bachelor of Science in Web Development from Full Sail University, graduated in 2025. The program covered JavaScript, React, Node.js, SQL, and project-based development. I also hold two AWS certifications and two freeCodeCamp certifications.",
   },
   {
     question: "What is your primary tech stack?",

@@ -10,13 +10,12 @@ const RecruiterHero: React.FC = () => (
         <span className="recruiter-title-accent">Without the back and forth.</span>
       </h1>
       <p className="recruiter-hero__subheadline">
-        I&apos;ve gathered every resource, project, document, certification,
+        I&apos;ve gathered my projects, certifications,
         technical explanation, timeline, and portfolio item into one curated
         experience designed specifically for hiring teams.
       </p>
       <div className="recruiter-actions">
-        <a href="/documents/resumes/matera-bradley-Junior-Software-Engineer.pdf" className="recruiter-btn recruiter-btn--primary">Open resume <span className="recruiter-file-type">PDF</span></a>
-        <a href="#contact-cta" className="recruiter-btn recruiter-btn--secondary">Schedule Interview</a>
+        <a href="#contact-cta" className="recruiter-btn recruiter-btn--secondary">Contact me</a>
         <a href="#project-explorer" className="recruiter-text-link">Explore projects →</a>
       </div>
       <ul className="recruiter-hero__credentials" aria-label="Background">

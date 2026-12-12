@@ -119,7 +119,6 @@ const RecruiterLayout: React.FC<{ children: React.ReactNode }> = ({ children }) 
             <button type="button" className="recruiter-nav-search" aria-label="Find a section" onClick={() => setCommandOpen(true)}>Find a section</button>
             <ThemeToggle />
             <VoiceNavButton />
-            <a href="/documents/resumes/matera-bradley-Junior-Software-Engineer.pdf" className="recruiter-btn recruiter-btn--primary">Resume <span className="recruiter-file-type">PDF</span></a>
           </div>
         </div>
         <ProgressRail />

@@ -9,6 +9,12 @@
     # Ref of BradleyMatera/Scout-product-page mirrored into /scout at build time
     SCOUT_PRODUCT_REF = "main"
 
+[[redirects]]
+  from = "/documents/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
 [dev]
   command = "npm run develop"
   targetPort = 8000

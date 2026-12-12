@@ -4,7 +4,6 @@ const SECTIONS = [
   { id: "recruiter-hero", label: "Overview" },
   { id: "project-explorer", label: "Projects" },
   { id: "experience-timeline", label: "Experience" },
-  { id: "resource-library", label: "Documents" },
   { id: "certifications", label: "Credentials" },
   { id: "contact-cta", label: "Contact" },
 ];

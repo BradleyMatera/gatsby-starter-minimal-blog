@@ -12,7 +12,6 @@ const sectionAliases: Record<RecruiterSectionId, string[]> = {
   why: ["why", "about", "purpose"],
   roles: ["roles", "positions", "jobs"],
   contributions: ["contributions", "open source", "github"],
-  resources: ["resources", "library", "downloads"],
   experience: ["experience", "timeline", "work history"],
   projects: ["projects", "case studies", "portfolio"],
   skills: ["skills", "stack", "technologies"],
@@ -22,7 +21,6 @@ const sectionAliases: Record<RecruiterSectionId, string[]> = {
   faq: ["faq", "questions", "answers"],
   leadership: ["leadership", "military", "army"],
   contact: ["contact", "email", "reach"],
-  interview: ["interview", "schedule", "resume"],
 };
 
 const scrollTo = (id: RecruiterSectionId) => {
