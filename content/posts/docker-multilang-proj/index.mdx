@@ -11,6 +11,8 @@ import ArticleVisual from "../../../src/features/blog/components/ArticleVisual";
 import articleVisuals from "../../../src/features/blog/article-visuals/containerizing-multi-language-projects-with-docker-a-practical-guide.json";
 
 
+<p className="direct-answer"><strong>How do you containerize a multi-language project?</strong> This guide walks through Dockerizing an app with mixed runtimes - separate images per language, docker-compose for wiring, and the pitfalls I hit doing it on real projects.</p>
+
 Most Docker tutorials are either too abstract or too production-heavy. This is the small multi-service stack I built to understand how containers actually wire together: a Node API, a Python worker, and a static web front end, all started with one command.
 
 ## Why three languages in one project
@@ -246,3 +248,9 @@ worker:
 ```
 
 That is the normal debugging noise of multi-container setups. This lab gives you a small enough stack that the noise is manageable.
+
+## Sources and references
+
+- [Docker language-specific guides](https://docs.docker.com/language/)
+- [Docker Compose documentation](https://docs.docker.com/compose/)
+- [Bradley Matera on GitHub (referenced repos)](https://github.com/BradleyMatera)

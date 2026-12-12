@@ -252,6 +252,27 @@ const WorkPage = () => {
         <Link data-variant="primary" to="/contact/">Contact me</Link>
         <Link data-variant="ghost" to="/pricing/">See pricing</Link>
       </div>
+    <Section eyebrow="Quick answer" title="Which example should I look at first?">
+      <p className="direct-answer"><strong>Which example first?</strong> The NorthStar HVAC walkthrough - it is the most complete: specifications, the problem, the build, and technical details for a 7-page service-area site. The interactive demos show the same approach across other industries.</p>
+    </Section>
+
+    <Section
+      eyebrow="Sources"
+      title="Sources and verification"
+      description={
+        <p>
+          The examples on this page link to the matching concept demos and project write-ups. Performance guidance is checked against the external references below.
+        </p>
+      }
+    >
+      <ul className="city-source-list">
+          <li><a href="https://pagespeed.web.dev/" rel="noopener noreferrer">PageSpeed Insights - test any page</a></li>
+          <li><a href="https://web.dev/articles/vitals" rel="noopener noreferrer">Core Web Vitals - web.dev</a></li>
+          <li><Link to="/demos/">Demos - concept sites</Link></li>
+          <li><Link to="/projects/">Project write-ups</Link></li>
+          <li><Link to="/services/">Services</Link></li>
+      </ul>
+    </Section>
     </Section>
     </div>
   </Layout>

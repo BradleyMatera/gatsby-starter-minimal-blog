@@ -11,6 +11,8 @@ import ArticleVisual from "../../../src/features/blog/components/ArticleVisual";
 import articleVisuals from "../../../src/features/blog/article-visuals/why-testing-matters.json";
 
 
+<p className="direct-answer"><strong>What is this post about?</strong> The small testing stack I actually run - fast Vitest unit tests for pure logic plus a short manual smoke checklist - and the honest gaps I deliberately leave open.</p>
+
 I have abandoned more test suites than I care to admit. I would start with a vow to write 100% coverage, add a Cypress suite, then spend weeks debugging flaky tests because a div moved two pixels. Eventually I stopped running `npm test` altogether.
 
 The problem was not a lack of desire. It was the strategy. I was building an ice cream cone: a few unit tests at the bottom and a massive layer of slow UI tests on top. That is exhausting.
@@ -170,3 +172,9 @@ Those are real risks, but for personal projects the maintenance cost is not wort
 ## Closing
 
 Testing is not binary. It is a confidence trade-off. I use fast unit tests for logic that must be right and a short smoke protocol for everything else. That gives me most of the confidence with a fraction of the maintenance.
+
+## Sources and references
+
+- [Vitest documentation](https://vitest.dev/)
+- [Testing Library documentation](https://testing-library.com/docs/)
+- [Playwright documentation](https://playwright.dev/)

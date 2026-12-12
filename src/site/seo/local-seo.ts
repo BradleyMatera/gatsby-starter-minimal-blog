@@ -163,6 +163,30 @@ export const buildProfessionalServiceSchema = ({
   ],
 });
 
+export const buildProjectEntitySchema = ({
+  path,
+  name,
+  description,
+  sameAs,
+}: {
+  path: string;
+  name: string;
+  description: string;
+  sameAs: string[];
+}) => ({
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": `${SITE_URL}${path}#software`,
+  name,
+  url: `${SITE_URL}${path}`,
+  applicationCategory: "WebApplication",
+  operatingSystem: "Web",
+  description,
+  author: { "@id": `${SITE_URL}/#person` },
+  mainEntityOfPage: { "@id": `${SITE_URL}${path}#webpage` },
+  sameAs,
+});
+
 export const buildBreadcrumbSchema = (items: Array<{ name: string; path: string }>) => ({
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",

@@ -11,6 +11,8 @@ import ArticleVisual from "../../../src/features/blog/components/ArticleVisual";
 import articleVisuals from "../../../src/features/blog/article-visuals/containerization-and-orchestration.json";
 
 
+<p className="direct-answer"><strong>What are containerization and orchestration?</strong> This article explains Docker containers and Kubernetes orchestration in plain terms - what each layer does, when a solo developer actually needs them, and where the learning curve hides.</p>
+
 Containerization is only confusing when the example is too big. If you keep the stack small, the ideas become obvious: build an image, run it, confirm it responds. Orchestration at this scale is just a repeatable run command written down so you do not have to remember it.
 
 This post is a start-to-finish lab. Every file and command is real and copy-paste ready. If you follow it exactly, you will end with a running container, started through Compose, responding to a health check. No placeholders. No skipped steps. No abstract explanation without a working result.
@@ -276,3 +278,9 @@ Once this lab runs on your machine, you have a real baseline. From here you can 
 - [Docker Multilang: One Compose File, Three Runtimes](/containerizing-multi-language-projects-with-docker-a-practical-guide/)
 - [Testing That I Actually Run: A Small Pyramid](/why-testing-matters/)
 - [GitHub Actions Basics: One CI Check You Can Trust](/github-actions-aws/)
+
+## Sources and references
+
+- [Docker Get Started - official docs](https://docs.docker.com/get-started/)
+- [Docker Compose documentation](https://docs.docker.com/compose/)
+- [Kubernetes documentation](https://kubernetes.io/docs/home/)

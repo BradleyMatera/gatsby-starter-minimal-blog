@@ -275,6 +275,32 @@ const PaymentTermsPage = () => (
         Effective date: {POLICY_LAST_UPDATED}. Last updated: {POLICY_LAST_UPDATED}.
       </p>
     </Section>
+    <Section eyebrow="Quick answer" title="When is payment due on a project?">
+      <Card variant="outline">
+        <p className="feature-card__body">
+          A 50% deposit schedules the project - work begins after the service agreement, scope, and deposit are received. The remaining balance is due after client approval and before public launch or final transfer.
+        </p>
+      </Card>
+    </Section>
+
+    <Section
+      eyebrow="Sources"
+      title="Sources and references"
+      description={
+        <p>
+          This policy is one of the published legal pages below. External references are listed for independent verification of consumer-payment practices.
+        </p>
+      }
+    >
+      <ul className="city-source-list">
+          <li><a href="https://www.zellepay.com/" rel="noopener noreferrer">Zelle - official site</a></li>
+          <li><a href="https://illinoisattorneygeneral.gov/consumers/" rel="noopener noreferrer">Illinois Attorney General - consumer protection</a></li>
+          <li><a href="https://www.ftc.gov/business-guidance" rel="noopener noreferrer">FTC business guidance</a></li>
+          <li><Link to="/terms/">Terms of Service</Link></li>
+          <li><Link to="/refund-policy/">Refund and Cancellation Policy</Link></li>
+          <li><Link to="/service-scope/">Service Scope</Link></li>
+      </ul>
+    </Section>
     </ReadingLayout>
   </Layout>
 );

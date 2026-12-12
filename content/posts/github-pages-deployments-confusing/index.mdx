@@ -11,6 +11,8 @@ import ArticleVisual from "../../../src/features/blog/components/ArticleVisual";
 import articleVisuals from "../../../src/features/blog/article-visuals/github-pages-deployments-confusing.json";
 
 
+<p className="direct-answer"><strong>Why are GitHub Pages deployments confusing?</strong> This post explains the three deployment modes (branch, Actions, gh-pages), what each one publishes, and how to tell which one your repository is actually using.</p>
+
 GitHub Pages feels confusing for one reason: base paths. Once you understand that your site does not live at `/` but at `/your-repo/`, every broken deployment you have ever seen suddenly makes sense. This guide is start to finish. It uses real commands, real files, and real verification steps. No shortcuts. No magic. When you finish, you will have a live URL that works, refreshes correctly, and serves assets without 404s.
 
 This is not a theory post. It is a lab you can run in any static site project.
@@ -326,3 +328,8 @@ If you take one thing from this post, take the verification step. Open DevTools.
 - [Service Worker Held My Site Hostage: How I Removed It](/service-worker-held-site-hostage/)
 - [Gatsby Nav Bar Haunted: Fixing a Stuck Dropdown](/gatsby-nav-bar-haunted/)
 - [How I Learn by Doing: A Repeatable Mini Project Loop](/how-i-learn-by-doing/)
+
+## Sources and references
+
+- [GitHub Pages documentation](https://docs.github.com/en/pages)
+- [Deploying with GitHub Actions](https://docs.github.com/en/actions/deployment/deploying-with-github-actions)

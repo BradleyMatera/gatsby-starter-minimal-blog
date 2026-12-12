@@ -10,6 +10,8 @@ theme: "Graphics"
 import ArticleVisual from "../../../src/features/blog/components/ArticleVisual";
 import articleVisuals from "../../../src/features/blog/article-visuals/rebuilt-webgpu-triangle-demo.json";
 
+<p className="direct-answer"><strong>What is this post about?</strong> Rebuilding a WebGPU triangle demo to match the browser's actual rendering - pipeline setup, WGSL shaders, and the small details that decide whether the triangle appears at all.</p>
+
 Small WebGPU demos break for boring reasons. Most of the time it is not the API that is wrong — it is a missing adapter check, a pipeline misconfiguration, or a render loop that forgets to clear the canvas. This post is a clean fix pass for a broken triangle demo. The goal is to isolate one issue at a time and prove the fix works before moving on.
 
 The original demo I was rebuilding had three concrete problems. First, it called `navigator.gpu.requestAdapter()` without checking the return value, so on any browser without WebGPU enabled it silently produced a null adapter and threw a confusing `TypeError` several lines later when the code tried to call `requestDevice()` on it. Second, the WGSL shader used entry point names (`main` for both vertex and fragment) that did not match the `entryPoint` strings in the pipeline descriptor, so the pipeline compiled but drew nothing. Third, the render loop called `pass.draw(3)` but never set `loadOp: "clear"` on the color attachment, which left the canvas in an undefined state on some drivers and produced a black or flickering surface.
@@ -204,3 +206,8 @@ Fix one issue at a time and verify after every change. That sounds slow, but it 
 - [WebGPU Triangle Demo: Start, Fix, and Keep It Honest](/webgpu-getting-started/)
 - [WebGPU Demo Honesty Audit: Make the Write Up Match the Repo](/making-triangle-webgpu-demo-match-reality/)
 - [Certifications and Continuous Learning: A Simple Track](/certifications-continuous-learning/)
+
+## Sources and references
+
+- [WebGPU specification - W3C](https://www.w3.org/TR/webgpu/)
+- [WGSL specification - W3C](https://www.w3.org/TR/WGSL/)

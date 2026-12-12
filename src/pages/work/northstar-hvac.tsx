@@ -268,6 +268,23 @@ const ExamplePage = () => (
         <Link data-variant="ghost" to="/services/local-seo/">Local SEO services</Link>
         <Link data-variant="ghost" to="/pricing/">See pricing</Link>
       </div>
+    <Section
+      eyebrow="Sources"
+      title="Sources and verification"
+      description={
+        <p>
+          This example describes a concept build, not a real client engagement. Performance guidance referenced in the write-up is checked against the external references below.
+        </p>
+      }
+    >
+      <ul className="city-source-list">
+          <li><a href="https://pagespeed.web.dev/" rel="noopener noreferrer">PageSpeed Insights - test any page</a></li>
+          <li><a href="https://web.dev/articles/vitals" rel="noopener noreferrer">Core Web Vitals - web.dev</a></li>
+          <li><Link to="/demos/hvac/">HVAC concept demo (fictional)</Link></li>
+          <li><Link to="/work/">Work - all examples</Link></li>
+          <li><Link to="/services/">Services</Link></li>
+      </ul>
+    </Section>
     </Section>
     </div>
   </Layout>

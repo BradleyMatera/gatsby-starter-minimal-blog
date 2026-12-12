@@ -328,6 +328,24 @@ const Blog = ({ posts }: MBBlogProps) => {
           </table>
         </div>
       </Section>
+
+      <Section
+        eyebrow="Sources"
+        title="Sources and references"
+        description={
+          <p>
+            Technical guidance in these articles is checked against primary documentation before publishing - a sample of the references used most often.
+          </p>
+        }
+      >
+        <ul className="city-source-list">
+          <li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" rel="noopener noreferrer">Google Search Essentials - SEO starter guide</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web" rel="noopener noreferrer">MDN Web Docs</a></li>
+          <li><a href="https://www.w3.org/WAI/WCAG22/quickref/" rel="noopener noreferrer">WCAG 2.2 quick reference - W3C</a></li>
+          <li><a href="https://github.com/BradleyMatera" rel="noopener noreferrer">Bradley Matera on GitHub - referenced project code</a></li>
+          <li><Link to="/tags/">Browse articles by tag</Link></li>
+        </ul>
+      </Section>
     </Layout>
   );
 };

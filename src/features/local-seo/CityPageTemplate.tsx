@@ -286,6 +286,33 @@ export const createCityPage = (config: CityPageConfig) => {
             ))}
           </div>
           <p className="city-terms-note"><strong>Support wording:</strong> {RESPONSE_TIME_CLARIFICATION} {NO_CONTRACTS_REPLACEMENT}</p>
+          <div className="city-package-table-wrap" style={{ overflowX: "auto" }}>
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.95rem" }}>
+              <caption style={{ textAlign: "left", padding: "0.5rem 0", fontWeight: 600 }}>Package comparison — published scope, price, and timing</caption>
+              <thead>
+                <tr style={{ borderBottom: "2px solid var(--color-border, #e1e4e8)" }}>
+                  <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Package</th>
+                  <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Build price</th>
+                  <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Pages included</th>
+                  <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Revisions</th>
+                  <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Estimated timeline</th>
+                  <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Optional care plan</th>
+                </tr>
+              </thead>
+              <tbody>
+                {PACKAGES.map((pkg) => (
+                  <tr key={pkg.id} style={{ borderBottom: "1px solid var(--color-border, #e1e4e8)" }}>
+                    <td style={{ padding: "0.75rem" }}><Link to={`${contactPath}&package=${pkg.id}`}>{pkg.name}</Link></td>
+                    <td style={{ padding: "0.75rem" }}>{money(pkg.buildPrice)}</td>
+                    <td style={{ padding: "0.75rem" }}>{pkg.maxPages}</td>
+                    <td style={{ padding: "0.75rem" }}>{pkg.revisionRounds} {pkg.revisionRounds === 1 ? "round" : "rounds"}</td>
+                    <td style={{ padding: "0.75rem" }}>{pkg.buildTime}</td>
+                    <td style={{ padding: "0.75rem" }}>{money(pkg.monthlyPrice)}/month {pkg.monthlyPlanName}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </Section>
 
         <Section

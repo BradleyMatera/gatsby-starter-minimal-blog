@@ -10,6 +10,8 @@ theme: "Cloud"
 import ArticleVisual from "../../../src/features/blog/components/ArticleVisual";
 import articleVisuals from "../../../src/features/blog/article-visuals/secure-authentication-cognito-react.json";
 
+<p className="direct-answer"><strong>What is this post about?</strong> Wiring secure authentication in a React app with Amazon Cognito - user pools, hosted UI, and token handling - following the AWS docs and OWASP guidance instead of tutorial shortcuts.</p>
+
 Authentication is not magic. It is configuration, tokens, and clear verification checks. This is the minimal [AWS Cognito](https://docs.aws.amazon.com/cognito/) plus [React](https://react.dev) setup I run when I need to understand the flow.
 
 It avoids pre-built [Amplify UI](https://ui.docs.amplify.aws/) components so I can see exactly what is happening.
@@ -216,3 +218,8 @@ Cognito is not complicated once you separate the pieces: the pool holds users, t
 - [React — official documentation](https://react.dev)
 - [Vite — getting started](https://vitejs.dev/guide/)
 - [JWT introduction](https://jwt.io/introduction)
+
+## Sources and references
+
+- [Amazon Cognito developer guide](https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html)
+- [OWASP authentication cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)

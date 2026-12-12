@@ -25,11 +25,20 @@ type TagPageContext = {
   basePath?: string;
 };
 
+const isoDate = (d: string) => {
+  const parts = d.split(".");
+  return parts.length === 3 && parts[2].length === 4 ? `${parts[2]}-${parts[1]}-${parts[0]}` : d;
+};
+const yearOf = (d: string) => {
+  const parts = d.split(".");
+  return parts.length === 3 && parts[2].length === 4 ? parts[2] : d.slice(0, 4);
+};
+
 const Tag = ({ data, pageContext }: { data: TagData; pageContext: TagPageContext }) => {
   const { slug, name } = pageContext;
   const posts = data.allPost.nodes;
   const tagName = name || slug;
-  const sortedPosts = [...posts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  const sortedPosts = posts;
   const mostRecent = sortedPosts[0];
   const oldest = sortedPosts[sortedPosts.length - 1];
 
@@ -49,16 +58,36 @@ const Tag = ({ data, pageContext }: { data: TagData; pageContext: TagPageContext
           <strong>What is the {tagName} tag?</strong> The {tagName} tag collects {posts.length} {posts.length === 1 ? "article" : "articles"} from Bradley Matera&apos;s portfolio covering {tagName}-related topics in web development, cloud engineering, and AI. Each article includes real project examples, code snippets, and verification steps — not generic tutorials.
         </p>
         <p>
-          {posts.length} {posts.length === 1 ? "article" : "articles"} spanning {mostRecent && oldest ? `${oldest.date.slice(0, 4)}–${mostRecent.date.slice(0, 4)}` : ""}. Written by Bradley Matera, a web developer in Durand, Illinois, serving Northwest Illinois with website design, SEO, and full-stack development. Last updated {mostRecent ? mostRecent.date.slice(0, 10) : "recently"}.
+          {posts.length} {posts.length === 1 ? "article" : "articles"} spanning {mostRecent && oldest ? `${yearOf(oldest.date)}–${yearOf(mostRecent.date)}` : ""}. Written by Bradley Matera, a web developer in Durand, Illinois, serving Northwest Illinois with website design, SEO, and full-stack development. Last updated {mostRecent ? mostRecent.date : "recently"}.
         </p>
         <h2>What you&apos;ll find in these articles</h2>
         <p>
           These {posts.length} {posts.length === 1 ? "article covers" : "articles cover"} {tagName}-related topics from a practical, hands-on perspective. Each piece is based on real projects, experiments, or problems I solved — not theoretical overviews. You&apos;ll find code examples, before-and-after comparisons, and specific tools or techniques that worked in practice.
         </p>
-        <h2>Articles in this tag</h2>
+        <h2>Articles in this tag — compare dates and read times</h2>
         <p>
           The following {posts.length} {posts.length === 1 ? "article is" : "articles are"} tagged &ldquo;{tagName}&rdquo;:
         </p>
+        <div className="tag-article-index" style={{ overflowX: "auto" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.95rem" }}>
+            <thead>
+              <tr style={{ borderBottom: "2px solid var(--color-border, #e1e4e8)" }}>
+                <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Article</th>
+                <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Published</th>
+                <th scope="col" style={{ textAlign: "left", padding: "0.75rem", fontWeight: 600 }}>Read time</th>
+              </tr>
+            </thead>
+            <tbody>
+              {sortedPosts.map((post) => (
+                <tr key={post.slug} style={{ borderBottom: "1px solid var(--color-border, #e1e4e8)" }}>
+                  <td style={{ padding: "0.75rem" }}><Link to={post.slug}>{post.title}</Link></td>
+                  <td style={{ padding: "0.75rem" }}><time dateTime={isoDate(post.date)}>{post.date}</time></td>
+                  <td style={{ padding: "0.75rem" }}>{typeof post.timeToRead === "number" ? `${post.timeToRead} min` : "—"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         <Listing posts={sortedPosts} showTags={false} />
         <h2>Key takeaways from these {posts.length} {posts.length === 1 ? "article" : "articles"}</h2>
         <ul>
@@ -67,6 +96,15 @@ const Tag = ({ data, pageContext }: { data: TagData; pageContext: TagPageContext
           <li>Articles are dated and updated when tools or best practices change — check the article date for context.</li>
           <li>Author: <Link to="/about/">Bradley Matera</Link>, a web developer in Durand, Illinois. Questions or corrections? <Link to="/contact/">Contact me</Link> — I respond to reader questions.</li>
         </ul>
+        <h2>Sources and editorial standard</h2>
+        <p>
+          Technical guidance on this site is checked against primary documentation before publishing, including{" "}
+          <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" rel="noopener noreferrer">Google&apos;s Search Essentials (SEO starter guide)</a>,{" "}
+          <a href="https://developer.mozilla.org/en-US/docs/Web" rel="noopener noreferrer">MDN Web Docs</a>, and{" "}
+          <a href="https://www.w3.org/WAI/WCAG22/quickref/" rel="noopener noreferrer">the W3C WCAG 2.2 quick reference</a> where accessibility is discussed.
+          Project code referenced in articles is on{" "}
+          <a href="https://github.com/BradleyMatera" rel="noopener noreferrer">Bradley Matera&apos;s public GitHub</a> so claims can be verified against the repositories.
+        </p>
         <h2>Explore related tags</h2>
         <p>
           Looking for more topics? Browse all <Link to="/tags/">tags</Link> or visit the <Link to="/blog/">blog index</Link> for the full archive.

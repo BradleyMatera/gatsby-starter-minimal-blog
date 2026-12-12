@@ -153,6 +153,24 @@ const LocalFaqPage = () => (
           Contact page
         </Link>
       </div>
+    <Section
+      eyebrow="Sources"
+      title="Sources and verification"
+      description={
+        <p>
+          Answers on this page follow the published policy pages and are checked against the external references below.
+        </p>
+      }
+    >
+      <ul className="city-source-list">
+          <li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" rel="noopener noreferrer">Google Search Essentials - SEO starter guide</a></li>
+          <li><a href="https://www.w3.org/WAI/WCAG22/quickref/" rel="noopener noreferrer">WCAG 2.2 quick reference - W3C</a></li>
+          <li><a href="https://pagespeed.web.dev/" rel="noopener noreferrer">PageSpeed Insights - test any page</a></li>
+          <li><Link to="/web-developer-durand-davis-illinois/">Web developer - Durand and Davis, Illinois</Link></li>
+          <li><Link to="/pricing/">Pricing - published packages</Link></li>
+          <li><Link to="/contact/">Contact</Link></li>
+      </ul>
+    </Section>
     </Section>
   </Layout>
 );

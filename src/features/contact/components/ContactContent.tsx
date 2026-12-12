@@ -340,6 +340,23 @@ const ContactContent = () => {
           </div>
         </div>
       </div>
+    <Section
+      eyebrow="Sources"
+      title="Sources and verification"
+      description={
+        <p>
+          Response-time and scope statements on this page come from the published policy pages below.
+        </p>
+      }
+    >
+      <ul className="city-source-list">
+          <li><a href="https://pagespeed.web.dev/" rel="noopener noreferrer">PageSpeed Insights - test any page</a></li>
+          <li><a href="https://www.linkedin.com/in/bradmatera" rel="noopener noreferrer">Bradley Matera on LinkedIn</a></li>
+          <li><Link to="/service-scope/">Service Scope</Link></li>
+          <li><Link to="/payment-terms/">Payment Terms</Link></li>
+          <li><Link to="/refund-policy/">Refund and Cancellation Policy</Link></li>
+      </ul>
+    </Section>
     </Section>
   </div>
   );

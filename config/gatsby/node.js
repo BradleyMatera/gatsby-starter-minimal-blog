@@ -113,13 +113,124 @@ exports.createSchemaCustomization = ({ actions }) => {
   `);
 };
 
+// Real content lastmod for the sitemap: git commit date of each page's source
+// file (content pages and posts resolve their MDX via __contentFilePath; tag
+// pages use the newest post date in that tag). Never a build date.
+const { execSync } = require("child_process");
+const { recordLastmod, writeLastmodFile } = require("./sitemap-lastmod");
+
+const repoRoot = path.resolve(__dirname, "..", "..");
+let _gitDates = null;
+function gitDates() {
+  if (_gitDates) return _gitDates;
+  _gitDates = new Map();
+  try {
+    const out = execSync("git log --format=%cI --name-only", {
+      cwd: repoRoot,
+      maxBuffer: 128 * 1024 * 1024,
+    }).toString("utf8");
+    let cur = null;
+    for (const raw of out.split("\n")) {
+      const line = raw.trim();
+      if (!line) continue;
+      if (/^\d{4}-\d{2}-\d{2}T/.test(line)) {
+        cur = line.slice(0, 10);
+        continue;
+      }
+      if (cur && !_gitDates.has(line)) {
+        _gitDates.set(line, cur);
+      }
+    }
+  } catch (e) {
+    // git unavailable (e.g. packaged build) — omit lastmod rather than emit
+    // a synthetic build date.
+  }
+  return _gitDates;
+}
+
+const fileDate = (absPath) => {
+  if (!absPath) return null;
+  const rel = path.relative(repoRoot, absPath).split(path.sep).join("/");
+  return gitDates().get(rel) || null;
+};
+
+let _postDates = null;
+function postDates() {
+  // Returns Map<tagSlug, latestPostDate> and the newest post date overall.
+  if (_postDates) return _postDates;
+  _postDates = { byTag: new Map(), latest: null };
+  const postsDir = path.join(repoRoot, "content", "posts");
+  if (!fs.existsSync(postsDir)) return _postDates;
+  for (const dir of fs.readdirSync(postsDir)) {
+    const mdx = path.join(postsDir, dir, "index.mdx");
+    if (!fs.existsSync(mdx)) continue;
+    const src = fs.readFileSync(mdx, "utf8");
+    const dateM = src.match(/^date:\s*"?([0-9]{4}-[0-9]{2}-[0-9]{2})/m);
+    const tagsM = src.match(/^tags:\s*\[(.*?)\]/m);
+    if (!dateM) continue;
+    const d = dateM[1];
+    if (!_postDates.latest || _postDates.latest < d) _postDates.latest = d;
+    if (tagsM) {
+      for (const t of tagsM[1].match(/"([^"]+)"/g) || []) {
+        const slug = t.slice(1, -1).toLowerCase().replace(/\s+/g, "-");
+        if (!_postDates.byTag.get(slug) || _postDates.byTag.get(slug) < d) {
+          _postDates.byTag.set(slug, d);
+        }
+      }
+    }
+  }
+  return _postDates;
+}
+
 exports.onCreatePage = ({ page, actions }) => {
   const { createPage } = actions;
 
+  let changed = false;
   if (page.path === "/store/") {
     page.matchPath = "/store/*";
+    changed = true;
+  }
+
+  const comp = (page.component || "").split("?")[0];
+  const contentMatch = (page.component || "").match(/__contentFilePath=([^?]+)$/);
+  let lastmod = null;
+  if (contentMatch) {
+    lastmod = fileDate(contentMatch[1]);
+  } else if (page.path === "/") {
+    lastmod =
+      [
+        fileDate(comp),
+        fileDate(
+          path.join(repoRoot, "src", "@lekoarts", "gatsby-theme-minimal-blog", "texts", "hero.mdx"),
+        ),
+        fileDate(
+          path.join(repoRoot, "src", "@lekoarts", "gatsby-theme-minimal-blog", "texts", "bottom.mdx"),
+        ),
+      ]
+        .filter(Boolean)
+        .sort()
+        .pop() || null;
+  } else if (page.path === "/blog/" || page.path === "/blog") {
+    lastmod = postDates().latest;
+  } else if (page.path.startsWith("/tags/")) {
+    const tagSlug = page.context && page.context.slug;
+    lastmod = (tagSlug && postDates().byTag.get(tagSlug)) || fileDate(comp);
+  } else {
+    lastmod = fileDate(comp);
+  }
+  if (lastmod) {
+    recordLastmod(page.path, lastmod);
+    page.context = Object.assign({}, page.context, { sitemapLastmod: lastmod });
+    changed = true;
+  }
+
+  if (changed) {
     createPage(page);
   }
+};
+
+exports.onPostBootstrap = () => {
+  writeLastmodFile();
 };
 
 // Post-build fix: ensure tag pages have correct canonical and meta description.

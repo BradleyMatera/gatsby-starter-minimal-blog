@@ -58,6 +58,7 @@ export default function Portfolio() {
           <span className="folio-label">Technology portfolio / Northern Illinois</span>
           <h1 id="folio-name">{PROFILE.name}</h1>
           <p className="folio-role">{PROFILE.headline}</p>
+          <p className="direct-answer"><strong>Who is Bradley Matera?</strong> A web developer and {CURRENT_ROLE.title} in Durand, Illinois — building websites, tools, and cloud projects, and running {SELLER_TRADE_NAME}, a web studio serving small businesses in Northwest Illinois and Southern Wisconsin.</p>
           <p>I build websites, tools, and cloud projects. My background spans business operations, SQL and reporting, software development, AWS, and AI integrations. I currently work as an {CURRENT_ROLE.title} at {CURRENT_ROLE.org}.</p>
           <nav aria-label="Portfolio shortcuts">
             <Link to="/recruiter/">Experience and credentials</Link>

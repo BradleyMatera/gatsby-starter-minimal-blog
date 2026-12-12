@@ -110,6 +110,14 @@ const Tags = ({ data }: { data: TagsData }) => {
             </ul>
           </section>
         )) : <p>No topics match your search.</p>}
+        <h2>How are these tags organized?</h2>
+        <p className="direct-answer">
+          Tags are grouped into categories - Cloud and DevOps, Frontend, Security, Career, Local SEO, and project builds - then sorted by article count so the deepest topics surface first. Each tag page lists its articles with dates and read times.
+        </p>
+        <h2>Where should I start reading?</h2>
+        <p className="direct-answer">
+          Start with the <Link to="/blog/">blog index</Link> for the newest articles, or pick a tag like <Link to="/tags/aws/">AWS</Link> or <Link to="/tags/webgpu/">WebGPU</Link> to follow one subject through several real projects. Every article links its source code where applicable.
+        </p>
       </section>
     </Layout>
   );

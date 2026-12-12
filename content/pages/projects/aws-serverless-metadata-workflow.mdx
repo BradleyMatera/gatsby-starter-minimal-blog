@@ -13,6 +13,8 @@ import ProjectEvidence from "../../../src/features/projects/components/ProjectEv
   description="An event-driven AWS pipeline that turns S3 uploads into normalized DynamoDB records through a Python Lambda, with deterministic identity, duplicate-safe writes, failure routing, monitoring, infrastructure as code, and automated tests."
 />
 
+<p className="direct-answer"><strong>What is the AWS Serverless Metadata Workflow?</strong> An event-driven AWS pipeline built by Bradley Matera — S3 object-created events invoke a Python 3.12 Lambda that normalizes file metadata into DynamoDB records, with duplicate-safe writes, failure routing, alarms, and infrastructure as code.</p>
+
 <ProjectEvidence pathname="/projects/aws-serverless-metadata-workflow/" />
 
 
@@ -113,3 +115,7 @@ import ProjectEvidence from "../../../src/features/projects/components/ProjectEv
     <span>GitHub Actions</span>
   </div>
 </Section>
+
+## What problem does this workflow solve?
+
+Object uploads alone do not produce usable metadata records. This pipeline validates each S3 event, URL-decodes the object key, reads metadata with HeadObject without downloading the file body, and writes a normalized, duplicate-safe record to DynamoDB with failure routing for bad events.

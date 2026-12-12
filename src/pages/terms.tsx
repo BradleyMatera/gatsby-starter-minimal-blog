@@ -371,6 +371,24 @@ const TermsPage = () => (
         Effective date: {POLICY_LAST_UPDATED}. Last updated: {POLICY_LAST_UPDATED}.
       </p>
     </Section>
+    <Section
+      eyebrow="Sources"
+      title="Sources and references"
+      description={
+        <p>
+          This policy is one of the published legal pages below. External references are listed for independent verification of consumer-protection practices.
+        </p>
+      }
+    >
+      <ul className="city-source-list">
+          <li><a href="https://illinoisattorneygeneral.gov/consumers/" rel="noopener noreferrer">Illinois Attorney General - consumer protection</a></li>
+          <li><a href="https://www.ftc.gov/business-guidance" rel="noopener noreferrer">FTC business guidance</a></li>
+          <li><Link to="/refund-policy/">Refund and Cancellation Policy</Link></li>
+          <li><Link to="/payment-terms/">Payment Terms</Link></li>
+          <li><Link to="/service-scope/">Service Scope</Link></li>
+          <li><Link to="/digital-product-license/">Digital Product License</Link></li>
+      </ul>
+    </Section>
     </ReadingLayout>
   </Layout>
 );

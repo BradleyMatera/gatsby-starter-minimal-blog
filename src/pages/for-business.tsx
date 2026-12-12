@@ -216,6 +216,27 @@ const ForBusinessPage = () => (
         <Link data-variant="primary" to="/contact/">Contact me</Link>
         <Link data-variant="ghost" to="/pricing/">See pricing</Link>
       </div>
+    <Section eyebrow="Quick answer" title="Is a freelancer the right fit for a small business website?">
+      <p className="direct-answer"><strong>Is a freelancer the right fit?</strong> For a focused small-business site with a clear scope, usually yes - direct communication, lower overhead, and one accountable person. Larger multi-channel campaigns or products needing several disciplines at once may suit an agency better.</p>
+    </Section>
+
+    <Section
+      eyebrow="Sources"
+      title="Sources and verification"
+      description={
+        <p>
+          Service and pricing statements on this page come from the published policy pages below. Small-business references are listed for independent verification.
+        </p>
+      }
+    >
+      <ul className="city-source-list">
+          <li><a href="https://www.sba.gov/business-guide" rel="noopener noreferrer">SBA Business Guide</a></li>
+          <li><a href="https://www.score.org/" rel="noopener noreferrer">SCORE small-business mentoring</a></li>
+          <li><Link to="/pricing/">Pricing - published packages</Link></li>
+          <li><Link to="/service-scope/">Service Scope</Link></li>
+          <li><Link to="/work/">Work - example builds</Link></li>
+      </ul>
+    </Section>
     </Section>
   </Layout>
 );

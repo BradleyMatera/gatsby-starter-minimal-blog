@@ -333,6 +333,24 @@ const WebsiteRedesignPage = () => (
         <Link data-variant="ghost" to="/pricing/">See pricing</Link>
       </div>
     </Section>
+    <Section
+      eyebrow="Sources"
+      title="Sources and verification"
+      description={
+        <p>
+          Redesign scope and policy terms on this page come from the published policy pages below. Migration and measurement guidance is checked against these external references.
+        </p>
+      }
+    >
+      <ul className="city-source-list">
+          <li><a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes" rel="noopener noreferrer">Site moves with URL changes - Google Search docs</a></li>
+          <li><a href="https://web.dev/articles/vitals" rel="noopener noreferrer">Core Web Vitals - web.dev</a></li>
+          <li><a href="https://www.w3.org/WAI/WCAG22/quickref/" rel="noopener noreferrer">WCAG 2.2 quick reference - W3C</a></li>
+          <li><Link to="/pricing/">Pricing - published packages</Link></li>
+          <li><Link to="/refund-policy/">Refund and Cancellation Policy</Link></li>
+          <li><Link to="/terms/">Terms of Service</Link></li>
+      </ul>
+    </Section>
     <div className="attribution-block" style={{ maxWidth: "42rem", margin: "2rem auto", padding: "1rem 1.5rem", fontSize: "0.875rem", opacity: 0.7, borderTop: "1px solid var(--color-border)" }}>
       <p>
         <strong>By Bradley Matera</strong> — web developer in Durand, Illinois, serving Northwest Illinois and Southern Wisconsin. <Link to="/about/">About</Link> · <Link to="/contact/">Contact</Link> · <Link to="/pricing/">Pricing</Link>

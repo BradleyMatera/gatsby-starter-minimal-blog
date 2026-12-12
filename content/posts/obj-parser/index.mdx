@@ -10,6 +10,8 @@ theme: "Systems"
 import ArticleVisual from "../../../src/features/blog/components/ArticleVisual";
 import articleVisuals from "../../../src/features/blog/article-visuals/obj-parser.json";
 
+<p className="direct-answer"><strong>What is this post about?</strong> Building a Wavefront OBJ-to-binary parser in Zig as a learning exercise - explicit memory management, MTL material handling, and verifying binary output.</p>
+
 This is a lab you can run locally. It is not a full OBJ loader. It is not a renderer. It is a deliberately small parser that forces you to touch the parts that matter in systems work: file IO, tokenizing text safely, handling weird input, and proving your result with checks you can repeat.
 
 The end goal is simple: read an `.obj` file and produce a count of **position vertices** (`v`) and **faces** (`f`). But we are not going to do it with a “count the first letter of each line” trick. That approach is too fragile for OBJ because `v` is a family of line types (`v`, `vn`, `vt`), and face lines can come in multiple formats. This lab keeps the surface area small, but it stays honest about those details.
@@ -402,3 +404,9 @@ Parsing well is not about being clever. It is about being strict enough that bad
 - [Zig OBJ Parsing: A Small, Fast Parser You Can Verify](/exploring-zig-efficient-parsing/)
 - [Designing Systems That Actually Ship: A Small Template](/designing-systems-that-actually-ship/)
 - [Containerization and Orchestration: A Small Lab You Can Run](/containerization-and-orchestration/)
+
+## Sources and references
+
+- [Zig language documentation](https://ziglang.org/documentation/master/)
+- [Wavefront .obj file format - Wikipedia](https://en.wikipedia.org/wiki/Wavefront_.obj_file)
+- [Bradley Matera on GitHub (obj-parser repo)](https://github.com/BradleyMatera)

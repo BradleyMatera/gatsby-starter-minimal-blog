@@ -11,6 +11,8 @@ import ArticleVisual from "../../../src/features/blog/components/ArticleVisual";
 import articleVisuals from "../../../src/features/blog/article-visuals/exploring-zig-efficient-parsing.json";
 
 
+<p className="direct-answer"><strong>What is this article about?</strong> A practical introduction to parsing in Zig - reading Wavefront OBJ files, handling MTL materials, and writing verified binary output as a way to learn Zig's explicit memory management.</p>
+
 Parsing is reading bytes, splitting tokens, converting types, and verifying output. If the output is predictable, the parser is correct. I built a small OBJ vertex parser in Zig because Zig makes allocation and errors explicit, which forces you to understand what the parser is actually doing.
 
 ## Why Zig is interesting for parsing
@@ -166,3 +168,9 @@ I would not call Zig easy. The compiler is strict, the error messages are dense,
 ## Closing
 
 A parser is correct when input, logic, and output are all visible. This example is small, but the same loop applies to larger formats: read, tokenize, parse, store, verify.
+
+## Sources and references
+
+- [Zig language documentation](https://ziglang.org/documentation/master/)
+- [Wavefront .obj file format - Wikipedia](https://en.wikipedia.org/wiki/Wavefront_.obj_file)
+- [Bradley Matera on GitHub (obj-parser repo)](https://github.com/BradleyMatera)

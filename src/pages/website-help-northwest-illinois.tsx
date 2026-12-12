@@ -34,6 +34,12 @@ const WebsiteHelpPage = () => (
       visual={<WorkshopPlate variant="growth" className="workshop-plate--visual" />}
       description={
         <>
+          <p className="direct-answer">
+            <strong>What website help does Bradley Matera offer in Northwest Illinois?</strong> Scope
+            cleanup, structure fixes, mobile and readability repairs, and rebuilds for small businesses
+            in Durand, Davis, and nearby communities — delivered with documented changes so later edits
+            are not guesswork.
+          </p>
           <p>
             This is the process page behind the local service area. If someone in Durand, Davis, or a
             nearby Illinois community needs website help, the work usually falls into a few repeatable

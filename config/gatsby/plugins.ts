@@ -2,6 +2,8 @@ import type { PluginRef } from "gatsby";
 import { feedOptions } from "./feed-options";
 import { manifestOptions } from "./manifest-options";
 import { externalLinks, navigation } from "./theme-options";
+// @ts-expect-error - plain CJS helper module; returns string | null
+import { getLastmod } from "./sitemap-lastmod";
 
 const shouldAnalyseBundle = process.env.ANALYSE_BUNDLE;
 
@@ -54,8 +56,9 @@ export const plugins: Array<PluginRef> = [
           priority,
         };
 
-        if (page.sitemapLastmod) {
-          sitemapEntry.lastmod = page.sitemapLastmod;
+        const lastmod = getLastmod(pagePath);
+        if (lastmod) {
+          sitemapEntry.lastmod = lastmod;
         }
 
         return sitemapEntry;

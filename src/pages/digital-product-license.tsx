@@ -205,6 +205,31 @@ const DigitalProductLicensePage = () => (
         Effective date: {POLICY_LAST_UPDATED}. Last updated: {POLICY_LAST_UPDATED}.
       </p>
     </Section>
+    <Section eyebrow="Quick answer" title="What can I do with a purchased digital product?">
+      <Card variant="outline">
+        <p className="feature-card__body">
+          You may use it for personal projects and inside your own business, and modify it for your own use where the product allows. Reselling, redistributing, or publicly reposting it is prohibited. The Permitted use and Prohibited use sections above list the exact terms.
+        </p>
+      </Card>
+    </Section>
+
+    <Section
+      eyebrow="Sources"
+      title="Sources and references"
+      description={
+        <p>
+          This license is one of the published legal pages below. External references are listed for independent verification of consumer-protection practices.
+        </p>
+      }
+    >
+      <ul className="city-source-list">
+          <li><a href="https://illinoisattorneygeneral.gov/consumers/" rel="noopener noreferrer">Illinois Attorney General - consumer protection</a></li>
+          <li><a href="https://www.ftc.gov/business-guidance" rel="noopener noreferrer">FTC business guidance</a></li>
+          <li><Link to="/terms/">Terms of Service</Link></li>
+          <li><Link to="/refund-policy/">Refund and Cancellation Policy</Link></li>
+          <li><Link to="/store/">Store</Link></li>
+      </ul>
+    </Section>
     </ReadingLayout>
   </Layout>
 );

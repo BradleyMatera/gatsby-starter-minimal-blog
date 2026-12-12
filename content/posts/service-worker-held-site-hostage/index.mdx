@@ -17,6 +17,8 @@ import articleVisuals from "../../../src/features/blog/article-visuals/service-w
 
 
 
+<p className="direct-answer"><strong>What is this post about?</strong> The time a stale service worker held a site hostage - how the cache intercepted every request, how I unregistered it safely, and the registration pattern I use now.</p>
+
 How a single cached file made my entire GitHub Pages site refuse to update, why it happened, and exactly how to fix it if it ever happens to you. Service workers are a browser API designed for offline-first web apps ([MDN: Service Worker API](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API)), but when left unmanaged they can serve stale content indefinitely.
 
 ## What actually happened
@@ -142,3 +144,9 @@ This bug taught me more about how the browser actually works than almost anythin
 - [GitHub Pages documentation](https://docs.github.com/en/pages) — Official GitHub Pages hosting guide.
 - [GitHub Actions documentation](https://docs.github.com/en/actions) — Official documentation for CI/CD workflows on GitHub.
 - [curl documentation](https://curl.se/docs/manpage.html) — Manual for the curl command-line tool.
+
+## Sources and references
+
+- [Service Worker API - MDN](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API)
+- [Service Worker specification - W3C](https://w3c.github.io/ServiceWorker/)
+- [web.dev - service workers and cache storage](https://web.dev/articles/service-workers-cache-storage)

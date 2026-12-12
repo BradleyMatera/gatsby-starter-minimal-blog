@@ -463,6 +463,24 @@ const PricingPage = () => (
     <p style={{ fontSize: "0.85rem", color: "var(--color-text-secondary)", marginTop: "2rem", textAlign: "center" }}>
       {SELLER_DISCLOSURE_SHORT} Maintained by <Link to="/about/">{SELLER_LEGAL_NAME}</Link>, web developer in Durand, Illinois. Prices current as of 2026. See <Link to="/service-scope/">service scope</Link> and <Link to="/payment-terms/">payment terms</Link> for details.
     </p>
+    <Section
+      eyebrow="Sources"
+      title="Sources and verification"
+      description={
+        <p>
+          Every price and policy term on this page is defined in the published policy pages below - nothing here is an estimate that changes after contact.
+        </p>
+      }
+    >
+      <ul className="city-source-list">
+          <li><a href="https://www.sba.gov/business-guide" rel="noopener noreferrer">SBA Business Guide</a></li>
+          <li><a href="https://illinoisattorneygeneral.gov/consumers/" rel="noopener noreferrer">Illinois Attorney General - consumer protection</a></li>
+          <li><Link to="/payment-terms/">Payment Terms</Link></li>
+          <li><Link to="/refund-policy/">Refund and Cancellation Policy</Link></li>
+          <li><Link to="/service-scope/">Service Scope</Link></li>
+          <li><Link to="/terms/">Terms of Service</Link></li>
+      </ul>
+    </Section>
     <div className="attribution-block" style={{ maxWidth: "42rem", margin: "2rem auto", padding: "1rem 1.5rem", fontSize: "0.875rem", opacity: 0.7, borderTop: "1px solid var(--color-border)" }}>
       <p>
         <strong>By Bradley Matera</strong> — web developer in Durand, Illinois, serving Northwest Illinois and Southern Wisconsin. <Link to="/about/">About</Link> · <Link to="/contact/">Contact</Link> · <Link to="/pricing/">Pricing</Link>

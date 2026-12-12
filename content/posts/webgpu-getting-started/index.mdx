@@ -16,6 +16,8 @@ import articleVisuals from "../../../src/features/blog/article-visuals/webgpu-ge
 
 
 
+<p className="direct-answer"><strong>How do you get started with WebGPU?</strong> This post covers the modern GPU API from zero - adapters, devices, pipelines, and the first rendered triangle - using the W3C spec and MDN as references.</p>
+
 The first WebGPU triangle is the hardest one.
 
 Not because the API is complicated, but because the pipeline has so many small gates. Adapter, device, canvas context, format, shader entry points, render pass, draw call — if any one of them is off, you get a blank canvas and no useful error.
@@ -244,3 +246,9 @@ The verification step after each stage is the most important part. It turns a fr
 If you run into a different error, capture the exact console message and which step you were on. That context makes the fix much faster.
 
 {/**/}
+
+## Sources and references
+
+- [WebGPU specification - W3C](https://www.w3.org/TR/webgpu/)
+- [WebGPU API - MDN](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API)
+- [WGSL specification - W3C](https://www.w3.org/TR/WGSL/)

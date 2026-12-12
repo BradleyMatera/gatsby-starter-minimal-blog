@@ -271,6 +271,22 @@ const DemosIndex: React.FC = () => {
           ))}
         </tbody>
       </table></TableScroll>
+    <Section
+      eyebrow="Sources"
+      title="Sources and verification"
+      description={
+        <p>
+          Every demo on this page is a concept site for a fictional business - stated in the banner and footer of each demo. The build stack is the same one used on this site.
+        </p>
+      }
+    >
+      <ul className="city-source-list">
+          <li><a href="https://github.com/BradleyMatera" rel="noopener noreferrer">Bradley Matera on GitHub - site source</a></li>
+          <li><a href="https://www.gatsbyjs.com/docs" rel="noopener noreferrer">Gatsby documentation</a></li>
+          <li><Link to="/services/">Services</Link></li>
+          <li><Link to="/pricing/">Pricing - published packages</Link></li>
+      </ul>
+    </Section>
     </Section>
     </div>
   </Layout>

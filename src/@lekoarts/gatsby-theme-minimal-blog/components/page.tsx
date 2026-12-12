@@ -7,7 +7,7 @@ import Layout from "./layout"
 import Seo from "./seo"
 import ReadingLayout from "../../../features/blog/components/ReadingLayout"
 import "../../../styles/editorial.css"
-import { buildProfessionalServiceSchema, serviceAreaDescription } from "../../../site/seo/local-seo"
+import { buildProfessionalServiceSchema, buildProjectEntitySchema, serviceAreaDescription } from "../../../site/seo/local-seo"
 
 export type MBPageProps = {
   page: {
@@ -88,6 +88,117 @@ export const Head: HeadFC<MBPageProps> = ({ data: { page } }) => {
         { name: "Projects", path: "/projects/" },
         { name: "AWS Serverless Metadata Workflow", path: "/projects/aws-serverless-metadata-workflow/" },
       ],
+    },
+    "/projects/car-match/": {
+      seoDescription:
+        "Car-Match is a full-stack community MVP built with React, Express, and MongoDB — profiles, forums, events, and messaging with JWT auth, Docker support, and 100+ commits.",
+      breadcrumbs: [
+        { name: "Home", path: "/" },
+        { name: "Projects", path: "/projects/" },
+        { name: "Car-Match", path: "/projects/car-match/" },
+      ],
+      structuredData: buildProjectEntitySchema({
+        path: "/projects/car-match/",
+        name: "Car-Match",
+        description:
+          "Car-Match is a full-stack community web app by Bradley Matera — a React frontend on GitHub Pages with an Express API on Google Cloud Run, user profiles, forums, events, messaging, JWT auth, and optional MongoDB persistence.",
+        sameAs: ["https://github.com/BradleyMatera/car-match", "https://bradleymatera.github.io/car-match/"],
+      }),
+    },
+    "/projects/cheesemath/": {
+      seoDescription:
+        "CheeseMath is a calculator suite rebuilt in Next.js 16 — math tools, string manipulation, regex analysis, and card validation with TypeScript, Bun, and Framer Motion.",
+      breadcrumbs: [
+        { name: "Home", path: "/" },
+        { name: "Projects", path: "/projects/" },
+        { name: "CheeseMath", path: "/projects/cheesemath/" },
+      ],
+    },
+    "/projects/ciris-ai/": {
+      seoDescription:
+        "CIRIS AI contributions — 10 pull requests to the CIRISNode Python backend, 7 merged, covering JWT authentication, API routes, deferral handling, and refactors.",
+      breadcrumbs: [
+        { name: "Home", path: "/" },
+        { name: "Projects", path: "/projects/" },
+        { name: "CIRIS AI Contributions", path: "/projects/ciris-ai/" },
+      ],
+    },
+    "/projects/convo-ai/": {
+      seoDescription:
+        "Convo-AI is a local-first voice assistant built with faster-whisper, Ollama, and Coqui TTS — a FastAPI WebSocket server, React UI, RAG memory, and no cloud keys.",
+      breadcrumbs: [
+        { name: "Home", path: "/" },
+        { name: "Projects", path: "/projects/" },
+        { name: "Convo-AI", path: "/projects/convo-ai/" },
+      ],
+      structuredData: buildProjectEntitySchema({
+        path: "/projects/convo-ai/",
+        name: "Convo-AI",
+        description:
+          "Convo-AI is a local-first voice assistant by Bradley Matera built with faster-whisper, Ollama, and Coqui TTS — a FastAPI WebSocket server, React UI, and RAG memory with no cloud keys.",
+        sameAs: ["https://github.com/BradleyMatera/Convo-Ai", "https://bradleymatera.github.io/Convo-Ai/"],
+      }),
+    },
+    "/projects/interactive-pokedex/": {
+      seoDescription:
+        "Interactive Pokédex — a Next.js 16 static export that prerenders 151 Pokémon detail pages from PokéAPI, with client-side search, Tailwind v4, and NextUI.",
+      breadcrumbs: [
+        { name: "Home", path: "/" },
+        { name: "Projects", path: "/projects/" },
+        { name: "Interactive Pokédex", path: "/projects/interactive-pokedex/" },
+      ],
+    },
+    "/projects/obj-parser/": {
+      seoDescription:
+        "OBJ Parser is a small Zig learning project that converts Wavefront OBJ and MTL material files into an optimized binary format with verification tooling.",
+      breadcrumbs: [
+        { name: "Home", path: "/" },
+        { name: "Projects", path: "/projects/" },
+        { name: "OBJ Parser", path: "/projects/obj-parser/" },
+      ],
+    },
+    "/projects/projecthub/": {
+      seoDescription:
+        "ProjectHub is an embeddable AI chat widget that answers questions about Bradley Matera's work from a synced GitHub knowledge base via free-tier LLMs.",
+      breadcrumbs: [
+        { name: "Home", path: "/" },
+        { name: "Projects", path: "/projects/" },
+        { name: "ProjectHub", path: "/projects/projecthub/" },
+      ],
+    },
+    "/projects/securelearn-lms/": {
+      seoDescription:
+        "SecureLearn LMS is an interactive learning platform for secrets management — modules, terminal labs, quizzes, and verifiable certificates in Next.js 15.",
+      breadcrumbs: [
+        { name: "Home", path: "/" },
+        { name: "Projects", path: "/projects/" },
+        { name: "SecureLearn LMS", path: "/projects/securelearn-lms/" },
+      ],
+    },
+    "/projects/triangle-shader-lab/": {
+      seoDescription:
+        "Triangle Shader Lab is a WebGPU learning lab with 16 interactive lessons, a WGSL editor, a pipeline visualizer, and three canonical demos in Next.js 16.",
+      breadcrumbs: [
+        { name: "Home", path: "/" },
+        { name: "Projects", path: "/projects/" },
+        { name: "Triangle Shader Lab", path: "/projects/triangle-shader-lab/" },
+      ],
+    },
+    "/projects/animal-sounds/": {
+      seoDescription:
+        "AnimalSounds is an offline-first soundboard built with Next.js 14 and Bun — bundled MP3 audio, localStorage favorites, and a static GitHub Pages deploy.",
+      breadcrumbs: [
+        { name: "Home", path: "/" },
+        { name: "Projects", path: "/projects/" },
+        { name: "AnimalSounds", path: "/projects/animal-sounds/" },
+      ],
+      structuredData: buildProjectEntitySchema({
+        path: "/projects/animal-sounds/",
+        name: "AnimalSounds",
+        description:
+          "AnimalSounds is an offline-first soundboard web app by Bradley Matera built with Next.js 14 and Bun — bundled MP3 audio, localStorage favorites, and a static GitHub Pages deploy.",
+        sameAs: ["https://github.com/BradleyMatera/AnimalSounds", "https://bradleymatera.github.io/AnimalSounds/"],
+      }),
     },
     "/contact/": {
       seoTitle: "Contact Bradley Matera | Projects and customer support",
