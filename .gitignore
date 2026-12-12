@@ -1,4 +1,11 @@
 # Logs
+/static/documents/
+/static/private/
+/static/resumes/
+/private-records/
+**/*[Tt]ranscript*.pdf
+**/*[Rr]esume*.pdf
+**/*[Dd][Dd]*214*
 logs
 *.log
 npm-debug.log*

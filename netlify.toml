@@ -1,5 +1,5 @@
 [build]
-  command = "rm -rf .cache public .netlify/build-cache && npm run build && node scripts/sync-scout-product.js && node scripts/ping-indexnow.js"
+  command = "rm -rf .cache public .netlify/build-cache && npm run test:privacy && npm run build && node scripts/sync-scout-product.js && node scripts/privacy.cjs public && node scripts/ping-indexnow.js"
   publish = "public"
   functions = "netlify/functions"
 
