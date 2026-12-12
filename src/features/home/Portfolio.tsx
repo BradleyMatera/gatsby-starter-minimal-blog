@@ -7,6 +7,7 @@ import { SELLER_TRADE_NAME } from "../../site/legal/business-identity";
 import { ShopifySpotlight } from "../shopify";
 import { MarkGauge, MarkTerminal, MarkSwitchboard } from "../workshop/marks";
 import FolioScene from "./FolioScene";
+import FlowScene from "./FlowScene";
 import "./portfolio.css";
 
 const orders = [
@@ -75,18 +76,20 @@ export default function Portfolio() {
         <div className="folio-visuals">
           <figure className="folio-flow">
             <figcaption>Serverless metadata workflow</figcaption>
-            <svg viewBox="0 0 450 94" role="img" aria-label="An S3 upload triggers Lambda. Lambda stores the object's metadata in DynamoDB. Failed events go to SQS.">
-              <g fill="none" stroke="currentColor" strokeWidth="1.6">
-                <path d="M14 12h36l-5 30H19zM16 18h32M204 41l11-23-4-7h8l13 30h-9l-5-13-6 13zM382 15v23c0 9 40 9 40 0V15M382 26c0 9 40 9 40 0" />
-                <ellipse cx="402" cy="15" rx="20" ry="7" />
-                <path d="M65 27h120l-7-6m7 6-7 6M252 27h112l-7-6m7 6-7 6" />
-                <path d="M273 27v54h39l-7-6m7 6-7 6" strokeDasharray="4 3" />
-              </g>
-              <g fill="currentColor" fontSize="14" textAnchor="middle">
-                <text x="32" y="63">S3</text><text x="218" y="63">Lambda</text><text x="402" y="63">DynamoDB</text>
-                <text x="375" y="86">SQS / failures</text>
-              </g>
-            </svg>
+            <FlowScene>
+              <svg viewBox="0 0 450 94" role="img" aria-label="An S3 upload triggers Lambda. Lambda stores the object's metadata in DynamoDB. Failed events go to SQS.">
+                <g fill="none" stroke="currentColor" strokeWidth="1.6">
+                  <path d="M14 12h36l-5 30H19zM16 18h32M204 41l11-23-4-7h8l13 30h-9l-5-13-6 13zM382 15v23c0 9 40 9 40 0V15M382 26c0 9 40 9 40 0" />
+                  <ellipse cx="402" cy="15" rx="20" ry="7" />
+                  <path d="M65 27h120l-7-6m7 6-7 6M252 27h112l-7-6m7 6-7 6" />
+                  <path d="M273 27v54h39l-7-6m7 6-7 6" strokeDasharray="4 3" />
+                </g>
+                <g fill="currentColor" fontSize="14" textAnchor="middle">
+                  <text x="32" y="63">S3</text><text x="218" y="63">Lambda</text><text x="402" y="63">DynamoDB</text>
+                  <text x="375" y="86">SQS / failures</text>
+                </g>
+              </svg>
+            </FlowScene>
           </figure>
           <figure className="folio-topo">
             <FolioScene />

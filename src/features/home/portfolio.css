@@ -54,6 +54,8 @@
 .folio-3d { flex: 1; min-height: 16rem; }
 .folio-3d canvas { display: block; width: 100%; height: 100%; }
 .folio-flow svg { width: 100%; max-width: 780px; display: block; margin: 1rem auto 0; }
+.folio-flow-3d { min-height: 15rem; }
+.folio-flow-3d svg { margin: 0 auto; }
 .folio-entry { transition: transform .3s ease, background-color .3s ease; }
 @media (hover: hover) {
   .folio-entry:hover { transform: perspective(900px) rotateX(1.5deg) rotateY(-1deg); background: var(--color-surface-alt, rgba(0,0,0,.03)); }
