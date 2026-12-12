@@ -24,9 +24,11 @@ test("blocks private records, renamed PDFs and stale links, not legitimate sampl
   put("page-data/index.json", '"/documents/transcripts/example"');
   put("assets/transcript.jpeg", "sample");
   put("misc/unknown.docx", "sample");
-  assert.equal(check(root), 7);
+  put("assets/cover-letter.txt", "sample");
+  put("assets/photo.jpg", Buffer.from("45786966000049492a0008000000010025880400010000001a00000000000000", "hex"));
+  assert.equal(check(root), 9);
   const hashes = new Set(["example@example.invalid", "2025550142"].map(v => createHash("sha256").update(v).digest("hex")));
   put("feed.xml", "Example@example.invalid");
   put("contact.html", "tel:+12025550142");
-  assert.equal(check(root, hashes), 9);
+  assert.equal(check(root, hashes), 11);
 });

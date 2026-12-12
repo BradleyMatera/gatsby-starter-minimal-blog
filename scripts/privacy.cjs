@@ -8,6 +8,22 @@ const office = /\.(pdf|docx?|odt|rtf|xlsx?|pptx?)$/i;
 const text = /\.(html?|js|mjs|css|json|xml|txt|md|svg|map|csv|webmanifest)$/i;
 const hash = value => createHash("sha256").update(value).digest("hex");
 
+function hasLocation(data) {
+  const marker = data.indexOf("Exif\0\0");
+  if (marker < 0) return false;
+  const start = marker + 6;
+  const little = data.toString("ascii", start, start + 2) === "II";
+  const short = offset => little ? data.readUInt16LE(offset) : data.readUInt16BE(offset);
+  const offset = little ? data.readUInt32LE(start + 4) : data.readUInt32BE(start + 4);
+  const directory = start + offset;
+  const entries = short(directory);
+  for (let i = 0; i < entries; i++) {
+    // GPSInfoIFDPointer in the primary TIFF directory.
+    if (short(directory + 2 + 12 * i) === 0x8825) return true;
+  }
+  return false;
+}
+
 function check(root, hashes = new Set()) {
   let count = 0;
   function visit(dir) {
@@ -24,12 +40,16 @@ function check(root, hashes = new Set()) {
       }
       // Customer fulfillment is server-side. Public product samples live separately.
       const sample = name.startsWith("product-samples/");
-      if (!entry.isFile() || (records.test(name) && !text.test(name)) ||
+      if (!entry.isFile() || (records.test(name) && !/\.(js|css|map)$/i.test(name)) ||
           (!sample && office.test(name))) {
         count++;
         continue;
       }
       const data = fs.readFileSync(file);
+      if (/\.(jpe?g|webp|png)$/i.test(name) && hasLocation(data)) {
+        count++;
+        continue;
+      }
       if (!sample && data.subarray(0, 5).toString() === "%PDF-") {
         count++;
         continue;
