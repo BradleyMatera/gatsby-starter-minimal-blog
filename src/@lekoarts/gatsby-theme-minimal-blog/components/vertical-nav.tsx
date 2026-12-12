@@ -49,7 +49,7 @@ const VerticalNav = ({ nav }: VerticalNavProps) => {
   return (
     <header className="site-header">
       <div className="site-header__inner">
-        <Link to="/" className="site-brand" aria-label="Bradley Matera — Home">
+        <Link to="/" className="site-brand">
           <BrandLogo variant="mark" alt="" />
           <span>Bradley Matera<small>Technology portfolio</small></span>
         </Link>

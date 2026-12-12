@@ -17,7 +17,7 @@ export default function FlowScene({ children }: { children?: React.ReactNode }) 
     }, { threshold: 0.05 });
     observer.observe(mount);
 
-    Promise.all([import("three"), import("../workshop/flow3d")]).then(([THREE, { createFlowScene }]) => {
+    const load = () => Promise.all([import("three"), import("../workshop/flow3d")]).then(([THREE, { createFlowScene }]) => {
       if (disposed) return;
 
       const width = mount.clientWidth || 640;
@@ -84,9 +84,20 @@ export default function FlowScene({ children }: { children?: React.ReactNode }) 
       };
     }).catch(() => { /* keep the SVG diagram as the no-WebGL fallback */ });
 
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+    const idleWindow = window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    let idleId = 0;
+    let timeoutId = 0;
+    if (!saveData) {
+      if (typeof idleWindow.requestIdleCallback === "function") idleId = idleWindow.requestIdleCallback(load, { timeout: 5000 });
+      else timeoutId = window.setTimeout(load, 1500);
+    }
+
     return () => {
       disposed = true;
       observer.disconnect();
+      if (idleId) idleWindow.cancelIdleCallback?.(idleId);
+      if (timeoutId) window.clearTimeout(timeoutId);
       teardown?.();
     };
   }, []);

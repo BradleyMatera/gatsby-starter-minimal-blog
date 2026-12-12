@@ -36,6 +36,11 @@ const DemoLayout: React.FC<DemoLayoutProps> = ({
 }) => {
   return (
     <>
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Dancing+Script:wght@500;600;700&family=Lora:wght@400;500;600&family=Montserrat:wght@300;400;500;600&family=Nunito:wght@400;600;700;800&family=Oswald:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700;900&family=Poppins:wght@300;400;500;600&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap"
+      />
       <Global
         styles={{
           body: {

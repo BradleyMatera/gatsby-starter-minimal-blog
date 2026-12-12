@@ -21,7 +21,7 @@ const Footer = () => {
       <div className="footer-inner footer-inner--compact">
         <div className="footer__brand">
           <div>
-            <Link to="/" className="footer__logo-link" aria-label="Matera Digital — Home">
+            <Link to="/" className="footer__logo-link">
               <Wordmark className="footer__logo workshop-wordmark--footer" />
             </Link>
             {siteHeadline ? <p className="footer__description">{siteHeadline}</p> : null}

@@ -5,6 +5,15 @@ import "./shopify.css";
 const cached = new Map<string, { catalog: ShopifyCatalog; expiresAt: number }>();
 const pending = new Map<string, Promise<ShopifyCatalog>>();
 
+const shopifyImage = (url: string, width: number) => {
+  try {
+    const u = new URL(url);
+    if (!u.hostname.endsWith("shopify.com")) return url;
+    u.searchParams.set("width", String(width));
+    return u.toString();
+  } catch { return url; }
+};
+
 const loadCatalog = (key: string) => {
   const existing = cached.get(key);
   if (existing && Date.now() < existing.expiresAt) return Promise.resolve(existing.catalog);
@@ -84,7 +93,7 @@ const ShopifySpotlight = ({ context = {}, variant = "section", limit = 3, offset
           const price = new Intl.NumberFormat("en-US", { style: "currency", currency: variantPrice.currencyCode }).format(Number(variantPrice.amount));
           return (
             <article className="shopify-product" key={product.id}>
-              <div className="shopify-product__image"><img src={product.featuredImage.url} alt={product.featuredImage.altText} width={product.featuredImage.width} height={product.featuredImage.height} loading="lazy" decoding="async" /></div>
+              <div className="shopify-product__image"><img src={shopifyImage(product.featuredImage.url, 480)} srcSet={`${shopifyImage(product.featuredImage.url, 320)} 320w, ${shopifyImage(product.featuredImage.url, 480)} 480w, ${shopifyImage(product.featuredImage.url, 640)} 640w`} sizes="(max-width: 480px) 45vw, 260px" alt={product.featuredImage.altText} width={product.featuredImage.width} height={product.featuredImage.height} loading="lazy" decoding="async" /></div>
               <div className="shopify-product__body">
                 {product.productType && !/^\d+$/.test(product.productType) ? <p className="shopify-product__type">{product.productType}</p> : null}
                 <h3>{product.title}</h3>

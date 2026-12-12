@@ -6,14 +6,14 @@ type BrandLogoProps = Omit<React.ImgHTMLAttributes<HTMLImageElement>, "src" | "w
 
 const BRAND_ASSETS = {
   full: {
-    src: "/brand/matera-digital-logo.png",
-    width: 910,
-    height: 656,
+    src: "/brand/matera-digital-logo-288.webp",
+    width: 288,
+    height: 208,
   },
   mark: {
-    src: "/brand/matera-digital-mark.png",
-    width: 562,
-    height: 407,
+    src: "/brand/matera-digital-mark-128.webp",
+    width: 128,
+    height: 93,
   },
 } as const;
 
