@@ -187,7 +187,7 @@ Rebuilding this demo taught me three concepts that I had only read about before:
 
 ## Browser compatibility notes
 
-WebGPU is not universal yet. As of writing, it ships stable in Chrome 113+ on desktop and is behind a flag in Firefox. Safari has partial support in Technology Preview builds. On Linux, Chrome requires enabling the `--enable-features=Vulkan` flag in some environments. The adapter check in Step 1 is not a formality — it is the real gatekeeper. If `requestAdapter()` returns null, no amount of pipeline debugging will help.
+WebGPU support is broad but not universal. It ships stable in Chrome/Edge 113+ on desktop, Safari 26+, and Firefox 141+ on Windows (still behind a flag on Firefox for macOS and Linux). On Linux, Chrome may require enabling the `--enable-features=Vulkan` flag in some environments. The adapter check in Step 1 is not a formality — it is the real gatekeeper. If `requestAdapter()` returns null, no amount of pipeline debugging will help.
 
 ## Performance differences before and after
 
@@ -195,8 +195,7 @@ The original demo ran the render loop but never cleared the canvas, which on my 
 
 ## Related links
 
-- https://developer.chrome.com/docs/web-platform/webgpu/
-
+- [https://developer.chrome.com/docs/web-platform/webgpu/](https://developer.chrome.com/docs/web-platform/webgpu/)
 ## Closing
 
 Fix one issue at a time and verify after every change. That sounds slow, but it is faster than debugging three broken things at once. A stable triangle is a real foundation. Everything else in WebGPU builds from there.

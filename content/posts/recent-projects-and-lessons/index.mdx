@@ -97,7 +97,7 @@ The table above gives the overview, but here is what each project actually invol
 
 **AnimalSounds** is a soundboard app. You click an animal name, it plays a sound. That is the entire feature set. The stack is vanilla JavaScript with Vite as the build tool and GitHub Actions for CI. The problem it solved was not the app itself — a soundboard is trivial. The problem was deploying a Vite project to GitHub Pages, which has a non-obvious base path requirement that I had not hit before because I had always deployed to Vercel or Netlify. The repo is at [github.com/bradleymatera/AnimalSounds](https://github.com/bradleymatera/AnimalSounds) and the live demo is at [bradleymatera.github.io/AnimalSounds](https://bradleymatera.github.io/AnimalSounds/).
 
-**TriangleDemo** is a WebGPU rendering demo. It draws a single colored triangle on a canvas. The stack is TypeScript, the WebGPU API, and WGSL (WebGPU Shading Language) for the shaders. The problem it solved was learning the WebGPU pipeline model, which is fundamentally different from the 2D canvas API. Where canvas gives you drawing commands, WebGPU gives you a pipeline you have to configure stage by stage. The repo is at [github.com/bradleymatera/TriangleDemo](https://github.com/bradleymatera/TriangleDemo) and the live demo is at [bradleymatera.github.io/TriangleDemo](https://bradleymatera.github.io/TriangleDemo/). Note: WebGPU only works in Chromium-based browsers and Safari Technology Preview as of this writing, so the demo will not render in Firefox.
+**TriangleDemo** is a WebGPU rendering demo. It draws a single colored triangle on a canvas. The stack is TypeScript, the WebGPU API, and WGSL (WebGPU Shading Language) for the shaders. The problem it solved was learning the WebGPU pipeline model, which is fundamentally different from the 2D canvas API. Where canvas gives you drawing commands, WebGPU gives you a pipeline you have to configure stage by stage. The repo is at [github.com/bradleymatera/TriangleDemo](https://github.com/bradleymatera/TriangleDemo) and the live demo is at [bradleymatera.github.io/TriangleDemo](https://bradleymatera.github.io/TriangleDemo/). Note: WebGPU runs in Chromium-based browsers, Safari 26+, and Firefox 141+ on Windows — on other platforms it can still be behind a flag, so the demo may not render everywhere.
 
 ## Specific lessons from each project
 
@@ -115,7 +115,12 @@ Each project now gets one sentence: what it taught me. AnimalSounds is my refere
 
 If you are building a portfolio, you do not need more features. You need more notes about what broke.
 
-## References
+## Which project taught me the most?
+
+TriangleDemo, because it forced me to learn a completely different programming model - GPU pipelines and WGSL instead of the familiar DOM and canvas APIs. AnimalSounds taught more per hour because the scope was tight enough to actually finish and deploy in one sitting.
+
+## Sources and references
+
 
 - [Vite documentation: `base` option](https://vitejs.dev/guide/build.html#public-base-path) — How to set the public base path for asset URLs in Vite builds.
 - [GitHub Pages documentation](https://docs.github.com/en/pages) — Official guide to hosting static sites on GitHub Pages, including project-page URL structure.
@@ -124,11 +129,4 @@ If you are building a portfolio, you do not need more features. You need more no
 - [MDN: WebGPU API](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API) — Mozilla Developer Network reference for the WebGPU API.
 - [WGSL specification (W3C)](https://www.w3.org/TR/WGSL/) — The WebGPU Shading Language specification.
 - [MDN: WebGPU browser compatibility](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API#browser_compatibility) — Current browser support table for WebGPU.
-
-## Which project taught me the most?
-
-Convo-AI, because it forced every layer - speech-to-text, a local LLM, memory, and text-to-speech - to work together without cloud APIs. The smaller builds like the OBJ parser taught more per hour because the scope was tight enough to actually finish.
-
-## Sources and references
-
 - [Bradley Matera's public repositories](https://github.com/BradleyMatera?tab=repositories)

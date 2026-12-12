@@ -66,8 +66,8 @@ WebGPU shipped stable in Chrome 113 (May 2023). Here is where things stand as of
 | Browser | Support | Notes |
 |---------|---------|-------|
 | Chrome / Edge | 113+ | Stable, enabled by default |
-| Safari | 17+ (macOS 14, iOS 17) | Stable as of Safari 17.4 |
-| Firefox | Nightly only | Behind `dom.webgpu.enabled` flag in Nightly. Not in stable release builds yet. |
+| Safari | 26+ | Enabled by default as of Safari 26 (Sept 2025); experimental flag in earlier versions |
+| Firefox | 141+ on Windows | Enabled by default on Windows since Firefox 141 (July 2025); still behind `dom.webgpu.enabled` on macOS and Linux |
 | Mobile Chrome (Android) | 121+ | Stable on supported devices |
 
 If `navigator.gpu` is undefined, your browser either does not support WebGPU or it is behind a flag. On Linux, you may need to launch Chrome with `--enable-features=Vulkan` if hardware acceleration is not detected automatically. On older hardware without a compatible GPU driver, `requestAdapter()` returns `null` and there is no workaround.
@@ -232,11 +232,6 @@ Once the triangle is stable, the smallest useful upgrades are:
 
 Pick one, add it, verify it, then pick the next. WebGPU makes more sense when each layer is solid.
 
-## References
-
-- [WebGPU on Chrome for Developers](https://developer.chrome.com/docs/web-platform/webgpu/)
-- [WebGPU specification — W3C](https://www.w3.org/TR/webgpu/)
-
 ## Personal build reflection
 
 I wrote this post after rebuilding the same triangle several times and realizing most failures happened in the same places: adapter availability, canvas format mismatches, and missing clear operations.
@@ -245,10 +240,10 @@ The verification step after each stage is the most important part. It turns a fr
 
 If you run into a different error, capture the exact console message and which step you were on. That context makes the fix much faster.
 
-{/**/}
-
 ## Sources and references
 
-- [WebGPU specification - W3C](https://www.w3.org/TR/webgpu/)
+
+- [WebGPU on Chrome for Developers](https://developer.chrome.com/docs/web-platform/webgpu/)
+- [WebGPU specification — W3C](https://www.w3.org/TR/webgpu/)
 - [WebGPU API - MDN](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API)
 - [WGSL specification - W3C](https://www.w3.org/TR/WGSL/)
