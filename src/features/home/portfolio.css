@@ -1,7 +1,14 @@
 .folio {
   --rule: 1px solid var(--color-border);
-  --folio-mono: "Cascadia Mono", Consolas, monospace;
+  --folio-mono: var(--font-mono, "IBM Plex Mono"), Consolas, monospace;
   font-variant-numeric: tabular-nums;
+}
+.folio-topo .folio-3d {
+  background: #14181f;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: 6px 14px 10px 16px;
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.05) inset, 0 12px 30px var(--color-paper-shadow, rgba(58,44,26,.16));
 }
 .folio > section {
   border-bottom: var(--rule);
@@ -15,7 +22,7 @@
 }
 .folio-report { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 .folio .folio-intro h1 {
-  font: 500 clamp(3.4rem, 7.3vw, 7.3rem)/1.02 Georgia, "Times New Roman", serif;
+  font: 500 clamp(3.4rem, 7.3vw, 7.3rem)/1.02 var(--font-display, Georgia), "Times New Roman", serif;
   letter-spacing: -.065em;
   margin: .3em 0;
 }
@@ -72,3 +79,4 @@
   .folio .folio-flow { padding: 1rem .4rem; }
   .folio-entry [aria-hidden] { display: none; }
 }
+.folio .folio-mark { vertical-align: -7px; margin-right: 0.6rem; }

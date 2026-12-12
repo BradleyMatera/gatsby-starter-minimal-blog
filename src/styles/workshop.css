@@ -1,0 +1,460 @@
+/* Workshop Journal — painterly retro-futurist design layer
+   Reference: docs/art-direction/PRODUCTION-BIBLE.md
+   Loaded last so its tokens win the cascade without editing global.css. */
+
+/* ── Fonts (vendored OFL: static/fonts/) ─────────────────────────── */
+@font-face {
+  font-family: "Fraunces Variable";
+  src: url("/fonts/fraunces-var.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-stretch: 62.5% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("/fonts/atkinson-400.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("/fonts/atkinson-700.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/plexmono-400.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/plexmono-500.woff2") format("woff2");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/plexmono-700.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+
+/* ── Workshop palette + type tokens ──────────────────────────────── */
+:root {
+  /* type */
+  --font-display: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
+  --font-heading: var(--font-display);
+  --font-primary: "Atkinson Hyperlegible", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* parchment light */
+  --color-page-bg: #f2ede3;
+  --color-surface: #faf7f0;
+  --color-surface-alt: #e8e0d1;
+  --color-surface-muted: #ece5d7;
+  --color-surface-elevated: #faf7f0;
+  --color-text: #1d2430;
+  --color-text-subtle: #4a4f43;
+  --color-border: #c9bfa9;
+  --color-border-strong: #6b6249;
+  --color-accent: #1e5f6e;
+  --color-accent-secondary: #3982ba;
+  --color-accent-hover: #174a55;
+  --color-accent-soft: #dde4dd;
+  --color-accent-warm: #b06a2a;
+  --color-signal: #a8342e;
+  --color-link: #1e5f6e;
+  --color-focus: #b06a2a;
+  --color-emissive: #77e3d7;
+  --color-ink: #1d2430;
+  --color-ink-soft: rgba(29, 36, 48, 0.68);
+  --color-paper-shadow: rgba(58, 44, 26, 0.16);
+  --color-tape: rgba(210, 196, 158, 0.72);
+  --color-toc-bg: #ece5d7;
+  --color-code-bg: #232b36;
+  --color-code-text: #e8e0d1;
+  --color-nav-bg: rgba(242, 237, 227, 0.94);
+  --color-badge-bg: rgba(176, 106, 42, 0.14);
+  --color-badge-text: #5b4426;
+  --color-highlight-line-bg: rgba(176, 106, 42, 0.1);
+  --color-muted: #d9d0bd;
+  --color-card-shadow: #3a2c1a14;
+  --shadow-card-hover: 0 10px 30px rgba(58, 44, 26, 0.18);
+  --color-glow: rgba(30, 95, 110, 0.12);
+  --gradient-hero: linear-gradient(150deg, rgba(250, 247, 240, 0.96), rgba(232, 224, 209, 0.9));
+  --gradient-section: linear-gradient(150deg, rgba(247, 242, 235, 0.92), rgba(232, 224, 209, 0.8));
+  --chip-bg-1: #efe7d6;
+  --chip-bg-2: #e5dcc8;
+  --chip-bg-3: #d9cdb4;
+  --chip-bg-4: #cbbd9f;
+  --chip-bg-5: #b9ab8a;
+  --chip-text: #42392a;
+
+  /* irregular hand-cut corners */
+  --radius-lg: 14px;
+  --radius-xl: 22px;
+  --wj-cut: 6px 14px 10px 16px;
+}
+
+:root[data-theme="dark"] {
+  --color-page-bg: #14181f;
+  --color-surface: #1c232e;
+  --color-surface-alt: #232c3a;
+  --color-surface-muted: #1a212c;
+  --color-surface-elevated: #222b38;
+  --color-text: #f0e9db;
+  --color-text-subtle: #b8b2a2;
+  --color-text-inverse: #14181f;
+  --color-border: #3a4556;
+  --color-border-strong: #7d8ba0;
+  --color-accent: #7fd4c9;
+  --color-accent-secondary: #5cafd3;
+  --color-accent-hover: #9fe5db;
+  --color-accent-soft: #23303c;
+  --color-accent-warm: #d99a55;
+  --color-signal: #e0645c;
+  --color-link: #7fd4c9;
+  --color-focus: #d99a55;
+  --color-ink: #f0e9db;
+  --color-ink-soft: rgba(240, 233, 219, 0.66);
+  --color-paper-shadow: rgba(0, 0, 0, 0.5);
+  --color-tape: rgba(90, 100, 112, 0.5);
+  --color-toc-bg: #161c25;
+  --color-code-bg: #0e131b;
+  --color-code-text: #d6e8e4;
+  --color-nav-bg: rgba(20, 24, 31, 0.94);
+  --color-badge-bg: rgba(217, 154, 85, 0.16);
+  --color-badge-text: #e8c9a0;
+  --color-highlight-line-bg: rgba(127, 212, 201, 0.1);
+  --color-muted: #232c3a;
+  --color-card-shadow: #00000040;
+  --color-glow: rgba(127, 212, 201, 0.14);
+  --gradient-hero: linear-gradient(150deg, rgba(28, 35, 46, 0.96), rgba(20, 24, 31, 0.9));
+  --gradient-section: linear-gradient(150deg, rgba(35, 44, 58, 0.7), rgba(20, 24, 31, 0.7));
+  --chip-bg-1: #232c3a;
+  --chip-bg-2: #28313f;
+  --chip-bg-3: #2e3948;
+  --chip-bg-4: #35414f;
+  --chip-bg-5: #3d4a58;
+  --chip-text: #d6d0c2;
+}
+
+/* ── Ink + paper utilities ───────────────────────────────────────── */
+
+/* hand-rule divider with punched label tag */
+.wj-rule {
+  display: flex; align-items: center; gap: 14px;
+  margin: 0 0 1.5rem;
+}
+.wj-rule::before, .wj-rule::after {
+  content: ""; flex: 1; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-border-strong) 12%, var(--color-border-strong) 88%, transparent);
+  border-radius: 1px;
+}
+.wj-rule > span {
+  font: 700 0.78rem/1 var(--font-mono);
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--color-text-subtle);
+  padding: 0.35em 0.9em;
+  border: 1px solid var(--color-border);
+  border-radius: var(--wj-cut);
+  background: var(--color-surface-alt);
+}
+
+/* journal/panel frame: ink border + paper + tape corners */
+.wj-frame {
+  position: relative;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--wj-cut);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.35) inset, 0 10px 26px var(--color-paper-shadow);
+}
+.wj-frame--taped::before, .wj-frame--taped::after {
+  content: ""; position: absolute; width: 76px; height: 24px;
+  background: var(--color-tape);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+.wj-frame--taped::before { top: -12px; left: 28px; transform: rotate(-3deg); }
+.wj-frame--taped::after { top: -12px; right: 34px; transform: rotate(2.5deg); }
+
+/* shelf-label chip — nav/tag language */
+.wj-tag {
+  font: 700 0.74rem/1 var(--font-mono);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--color-badge-text);
+  background: var(--color-badge-bg);
+  border: 1px solid var(--color-border);
+  padding: 0.4em 0.85em;
+  border-radius: 8px 12px 10px 14px;
+}
+
+/* emissive accent — literal light only (screen glow, LED dots) */
+.wj-led {
+  display: inline-block; width: 0.55em; height: 0.55em; border-radius: 50%;
+  background: var(--color-emissive);
+  box-shadow: 0 0 6px 1px var(--color-emissive), 0 0 14px 2px rgba(119, 227, 215, 0.45);
+  vertical-align: 0.02em;
+}
+
+/* paper grain overlay (cheap, GPU-friendly) */
+.wj-grain { position: relative; }
+.wj-grain::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+:root[data-theme="dark"] .wj-grain::after { mix-blend-mode: screen; opacity: 0.5; }
+
+/* ── Motion: mechanical tag/drawer behavior ─────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .wj-tag, .wj-frame { transition: transform 160ms cubic-bezier(0.34, 1.4, 0.44, 1); }
+  a.wj-tag:hover, button.wj-tag:hover { transform: translateY(-1px) rotate(-0.5deg); }
+}
+
+/* ── Application shell: header, nav, menu, footer ────────────────── */
+
+/* header: frosted parchment bar with hand-ruled base */
+.site-header {
+  background: var(--color-nav-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--color-border-strong);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 10px 30px -18px var(--color-paper-shadow);
+}
+
+/* brand mark: mounted specimen card */
+.site-brand .brand-logo {
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: 10px 14px 12px 16px;
+  padding: 3px;
+  box-shadow: 0 3px 10px var(--color-paper-shadow);
+}
+.site-brand {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.site-brand small {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--color-accent);
+}
+
+/* nav: mono shelf-labels with wavy copper ink underline */
+.site-nav a {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+.site-nav a:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--color-accent-warm);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 7px;
+}
+.site-nav a.is-current {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+}
+
+/* contact + toggles: stamped ticket buttons */
+.site-header__contact {
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: 10px 14px 12px 16px;
+  box-shadow: 2.5px 2.5px 0 var(--color-paper-shadow);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.site-header__contact:hover { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--color-paper-shadow); }
+.theme-toggle, .site-menu-toggle, .site-menu__top button {
+  border-radius: 10px 14px 12px 16px !important;
+  border-width: 1.5px !important;
+}
+.site-header :focus-visible { outline-color: var(--color-focus); }
+
+/* mobile menu: ledger page */
+.site-menu {
+  background: var(--color-page-bg);
+  border-left: 2px solid var(--color-border-strong);
+  box-shadow: -18px 0 40px var(--color-paper-shadow);
+}
+.site-menu::backdrop { background: rgba(23, 20, 14, 0.55); }
+.site-menu__top h2 {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+.site-menu__primary a { letter-spacing: -0.01em; }
+.site-menu__primary a.is-current { text-decoration-style: wavy; text-decoration-color: var(--color-accent-warm); }
+.site-menu__secondary a, .site-menu__contact a { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.04em; }
+
+/* footer: spec-sheet plate */
+.footer {
+  border-top: 2px solid var(--color-border-strong);
+  box-shadow: 0 -5px 0 var(--color-page-bg), 0 -6px 0 var(--color-border);
+  background: var(--color-surface-alt);
+}
+.footer-nav__title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+.footer-cta a {
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
+}
+.footer-appearance > span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+
+/* ── Global component reskin: cards, actions, eyebrows ───────────── */
+
+/* cards → mounted paper panels (hand-cut corners, ink edge) */
+.matera-site :is(.feature-card, .service-card, .card, .project-card) {
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--wj-cut);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 8px 22px var(--color-paper-shadow);
+}
+:root[data-theme="dark"] .matera-site :is(.feature-card, .service-card, .card, .project-card) {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 10px 26px var(--color-paper-shadow);
+}
+
+/* punched-label eyebrows */
+.matera-site .eyebrow,
+.matera-site .section-shell__header .eyebrow {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+}
+
+/* actions → stamped tickets, not pills */
+.matera-site :is(.hero-actions, .card-actions) a {
+  border-radius: 10px 14px 12px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.matera-site :is(.hero-actions, .card-actions) a[data-variant="primary"] {
+  border: 1.5px solid var(--color-border-strong);
+  box-shadow: 2.5px 2.5px 0 var(--color-paper-shadow);
+}
+.matera-site :is(.hero-actions, .card-actions) a[data-variant="primary"]:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--color-paper-shadow);
+}
+.matera-site :is(.hero-actions, .card-actions) a[data-variant="ghost"] {
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: 10px 14px 12px 16px;
+  color: var(--color-text);
+}
+.matera-site :is(.hero-actions, .card-actions) a[data-variant="ghost"]:hover {
+  background: var(--color-surface-alt);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* display type: Fraunces with editorial italics on emphasis */
+.matera-site .section-title,
+.matera-site .hero-ba__title {
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+.matera-site .section-title em,
+.matera-site h1 em, .matera-site h2 em {
+  font-style: italic;
+  font-weight: 480;
+  color: var(--color-accent);
+}
+
+/* prose details */
+.matera-site ::selection { background: var(--color-accent-warm); color: #fff; }
+.matera-site hr, .matera-site .section-divider {
+  border: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-border-strong) 10%, var(--color-border-strong) 90%, transparent);
+  opacity: 0.55;
+}
+
+/* shop promo strip → workshop charcoal plate */
+.matera-site .premium-store-link {
+  background: var(--color-text);
+  color: var(--color-page-bg);
+  border-bottom: 2px solid var(--color-accent-warm);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+.matera-site .premium-store-link span { color: var(--color-surface-alt); }
+:root .matera-site .premium-store-link a { color: var(--color-emissive); text-decoration-style: wavy; }
+
+/* recruiter: map --r-* layer onto workshop graphite/parchment.
+   Literal hex only — .recruiter-page also sets --color-* from --r-*,
+   so var(--color-*) references here would be circular. Doubled class
+   beats recruiter.css which bundles after this file. */
+.recruiter-page.recruiter-page {
+  --r-bg: #14181f;
+  --r-surface: #1c232e;
+  --r-surface-raised: #222b38;
+  --r-text: #f0e9db;
+  --r-text-secondary: #b8b2a2;
+  --r-text-muted: #b8b2a2;
+  --r-border: #3a4556;
+  --r-border-strong: #7d8ba0;
+  --r-accent: #7fd4c9;
+  --r-accent-light: #23303c;
+  --r-button-bg: #1e5f6e;
+  --r-button-text: #f0e9db;
+  --r-success: #8fd6a8;
+  --r-error: #e0645c;
+  --r-aws-orange: #d99a55;
+  --r-aws-orange-bg: #33260f;
+  --r-info: #5cafd3;
+  --r-badge-text: #14181f;
+  --r-shadow: #00000066;
+  --r-shadow-hover: #00000080;
+}
+:root[data-theme="light"] .recruiter-page.recruiter-page {
+  --r-bg: #f2ede3;
+  --r-surface: #faf7f0;
+  --r-surface-raised: #faf7f0;
+  --r-text: #1d2430;
+  --r-text-secondary: #4a4f43;
+  --r-text-muted: #4a4f43;
+  --r-border: #c9bfa9;
+  --r-border-strong: #6b6249;
+  --r-accent: #1e5f6e;
+  --r-accent-light: #dde4dd;
+  --r-button-bg: #1e5f6e;
+  --r-button-text: #faf7f0;
+  --r-success: #155831;
+  --r-error: #a8342e;
+  --r-aws-orange: #8a4f14;
+  --r-aws-orange-bg: #efe0c8;
+  --r-info: #2a6a94;
+  --r-badge-text: #faf7f0;
+  --r-shadow: #3a2c1a22;
+  --r-shadow-hover: #3a2c1a33;
+}

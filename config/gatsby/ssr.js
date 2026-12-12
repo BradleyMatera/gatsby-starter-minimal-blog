@@ -15,6 +15,7 @@ import "../../src/styles/themes/brutalism.css";
 import "../../src/styles/demos.css";
 import "../../src/styles/brand-system.css";
 import "../../src/styles/premium-visuals.css";
+import "../../src/styles/workshop.css";
 
 export const wrapRootElement = ({ element }) => {
   return <StyleLabProvider>{element}</StyleLabProvider>;
@@ -62,7 +63,10 @@ export const onRenderBody = ({ setHtmlAttributes, setHeadComponents, setPreBodyC
       sizes="180x180"
       href={withPrefix(`/apple-touch-icon.png`)}
     />,
-    <meta key="theme-color" name="theme-color" content="#2349b8" />,
+    <link key="font-fraunces" rel="preload" href={withPrefix(`/fonts/fraunces-var.woff2`)} as="font" type="font/woff2" crossOrigin="anonymous" />,
+    <link key="font-atkinson" rel="preload" href={withPrefix(`/fonts/atkinson-400.woff2`)} as="font" type="font/woff2" crossOrigin="anonymous" />,
+    <link key="font-plexmono" rel="preload" href={withPrefix(`/fonts/plexmono-400.woff2`)} as="font" type="font/woff2" crossOrigin="anonymous" />,
+    <meta key="theme-color" name="theme-color" content="#1e5f6e" />,
     <meta key="application-name" name="application-name" content="Matera Digital" />,
     <meta key="apple-mobile-web-app-title" name="apple-mobile-web-app-title" content="Matera Digital" />,
     <meta key="msapplication-tilecolor" name="msapplication-TileColor" content="#2349b8" />,

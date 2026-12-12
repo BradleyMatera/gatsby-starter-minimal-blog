@@ -5,6 +5,7 @@ import { CURRENT_ROLE } from "../../site/experience";
 import { PROJECTS, PROJECT_PAGES } from "../../site/projects";
 import { SELLER_TRADE_NAME } from "../../site/legal/business-identity";
 import { ShopifySpotlight } from "../shopify";
+import { MarkGauge, MarkTerminal, MarkSwitchboard } from "../workshop/marks";
 import FolioScene from "./FolioScene";
 import "./portfolio.css";
 
@@ -24,7 +25,7 @@ function Report() {
   return (
     <section id="report" className="folio-report" aria-labelledby="report-title">
       <div>
-        <span className="folio-label">Reporting / Synthetic data</span>
+        <span className="folio-label"><MarkGauge size={26} className="folio-mark" />Reporting / Synthetic data</span>
         <h2 id="report-title">Which orders still need attention?</h2>
         <p>Compare the quantity ordered with the quantity shipped. A partially filled order and an untouched one both need follow-up, but for different reasons.</p>
         <label><input type="checkbox" checked={onlyOpen} onChange={event => setOnlyOpen(event.target.checked)} /> Show unfilled orders only</label>
@@ -56,7 +57,7 @@ export default function Portfolio() {
           <span className="folio-label">Technology portfolio / Northern Illinois</span>
           <h1 id="folio-name">{PROFILE.name}</h1>
           <p className="folio-role">{PROFILE.headline}</p>
-          <p>I work in enterprise application support. My background spans business operations, SQL and reporting, software development, AWS, and AI integrations.</p>
+          <p>I build websites, tools, and cloud projects. My background spans business operations, SQL and reporting, software development, AWS, and AI integrations. I currently work as an {CURRENT_ROLE.title} at {CURRENT_ROLE.org}.</p>
           <nav aria-label="Portfolio shortcuts">
             <Link to="/recruiter/">Experience and credentials</Link>
             <a href="#report">Try the sample report</a>
@@ -64,12 +65,12 @@ export default function Portfolio() {
         </div>
         <figure>
           <img src="/brand/bradley-matera-portrait.webp" alt="Bradley Matera" width="320" height="320" />
-          <figcaption>{CURRENT_ROLE.org} / {CURRENT_ROLE.period}</figcaption>
+          <figcaption>Durand, Illinois</figcaption>
         </figure>
       </section>
       <Report />
       <section aria-labelledby="folio-work">
-        <span className="folio-label">Selected builds</span>
+        <span className="folio-label"><MarkTerminal size={26} className="folio-mark" />Selected builds</span>
         <h2 id="folio-work">Application and cloud projects</h2>
         <div className="folio-visuals">
           <figure className="folio-flow">
@@ -89,7 +90,7 @@ export default function Portfolio() {
           </figure>
           <figure className="folio-topo">
             <FolioScene />
-            <figcaption>Service topology — decorative 3D render of the same event flow</figcaption>
+            <figcaption>The workbench — live render of the workshop diorama (terminal, server stack, pendant)</figcaption>
           </figure>
         </div>
         {selected.map(project => (
@@ -100,7 +101,7 @@ export default function Portfolio() {
         <nav aria-label="More technical work"><Link to="/projects/">All projects</Link><Link to="/blog/?category=engineering">Technical writing</Link></nav>
       </section>
       <section aria-labelledby="folio-business">
-        <span className="folio-label">{SELLER_TRADE_NAME} / Business services</span>
+        <span className="folio-label"><MarkSwitchboard size={26} className="folio-mark" />{SELLER_TRADE_NAME} / Business services</span>
         <h2 id="folio-business">Need a website for your business?</h2>
         <p>I also build and maintain websites for small businesses in Northwest Illinois and Southern Wisconsin.</p>
         <nav aria-label="Business services"><Link to="/for-business/">Website services and demos</Link><Link to="/pricing/">Pricing</Link><Link to="/store/">Digital store</Link></nav>

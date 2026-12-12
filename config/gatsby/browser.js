@@ -13,6 +13,7 @@ import "../../src/styles/themes/brutalism.css";
 import "../../src/styles/demos.css";
 import "../../src/styles/brand-system.css";
 import "../../src/styles/premium-visuals.css";
+import "../../src/styles/workshop.css";
 
 import * as React from "react";
 import { StyleLabProvider } from "../../src/site/components";
