@@ -79,25 +79,21 @@ const ContactContent = () => {
       description={
         <>
           <p className="direct-answer">
-            <strong>How do I contact Bradley Matera?</strong> Call (608) 313-5373 or send a message through the form below. Typical response time is within 24 hours. Bradley serves Durand, Davis, Rockford, Freeport, and nearby Northwest Illinois communities.
+            <strong>How do I contact Bradley Matera?</strong> Send a message through the form below. Typical response time is within 24 hours. Bradley serves Durand, Davis, Rockford, Freeport, and nearby Northwest Illinois communities.
           </p>
           <p>
             Tell me about your business and what you need. I will reply with honest feedback on whether I am the right fit, and if so, what the next step looks like. No pressure, no sales pitch.
-          </p>
-          <p>
-            <strong>Phone:</strong> <a href="tel:+16083135373">(608) 313-5373</a><br />
-            <strong>Email:</strong> <a href="mailto:bradmatera@gmail.com">bradmatera@gmail.com</a>
           </p>
         </>
       }
     >
       <Card className="contact-card">
-        <div className="contact-form">
+        <div className="contact-form" id="inquiry">
           <h2 className="contact-info__headline">Send a message</h2>
           {status === "success" ? (
             <div ref={statusRef} tabIndex={-1} role="status" className="contact-result contact-result--success">
               <h3 style={{ margin: "0 0 0.5rem", color: "var(--color-accent)" }}>Thanks — your message is on its way.</h3>
-              <p style={{ margin: 0 }}>I will get back to you within 1 business day. Check your email (and spam folder) for a reply from bradmatera@gmail.com.</p>
+              <p style={{ margin: 0 }}>I will get back to you within 1 business day. Check your email (and spam folder) for my reply.</p>
             </div>
           ) : (
           <form
@@ -189,7 +185,7 @@ const ContactContent = () => {
           )}
           {status === "error" && (
             <div ref={statusRef} tabIndex={-1} role="alert" className="contact-result contact-result--error">
-              Something went wrong. Please try again, or email me directly at bradmatera@gmail.com.
+              Something went wrong. Please try again or reach me on <a href="https://www.linkedin.com/in/bradmatera">LinkedIn</a>.
             </div>
           )}
           {status !== "success" && (
@@ -212,14 +208,7 @@ const ContactContent = () => {
             <li><strong>Local search:</strong> Can people in your area find you on Google?</li>
             <li><strong>Next step:</strong> The single most important thing to fix first</li>
           </ul>
-          <a className="contact-info__cta" href="mailto:bradmatera@gmail.com">
-            <span>Email Bradley:</span>
-            <span>bradmatera@gmail.com</span>
-          </a>
-          <a className="contact-info__cta" href="tel:+16083135373" style={{ marginTop: "0.5rem" }}>
-            <span>Call Bradley:</span>
-            <span>(608) 313-5373</span>
-          </a>
+          <a className="contact-info__cta" href="#inquiry">Send a message</a>
           <p className="contact-info__note">
             Typical response time: within 24 hours. No obligation, no long-term contract.
           </p>
@@ -288,8 +277,7 @@ const ContactContent = () => {
           </tr>
         </thead>
         <tbody>
-          <tr><td style={{ padding: "0.5rem", borderBottom: "1px solid rgba(128,128,128,0.2)" }}>Email</td><td style={{ padding: "0.5rem", borderBottom: "1px solid rgba(128,128,128,0.2)" }}>Project inquiries, detailed scope</td><td style={{ padding: "0.5rem", borderBottom: "1px solid rgba(128,128,128,0.2)" }}>Within 24 hours</td></tr>
-          <tr><td style={{ padding: "0.5rem", borderBottom: "1px solid rgba(128,128,128,0.2)" }}>Phone</td><td style={{ padding: "0.5rem", borderBottom: "1px solid rgba(128,128,128,0.2)" }}>Quick questions, urgent issues</td><td style={{ padding: "0.5rem", borderBottom: "1px solid rgba(128,128,128,0.2)" }}>Same day (leave message)</td></tr>
+          <tr><td style={{ padding: "0.5rem", borderBottom: "1px solid rgba(128,128,128,0.2)" }}>Contact form</td><td style={{ padding: "0.5rem", borderBottom: "1px solid rgba(128,128,128,0.2)" }}>Project inquiries, detailed scope</td><td style={{ padding: "0.5rem", borderBottom: "1px solid rgba(128,128,128,0.2)" }}>Within 24 hours</td></tr>
           <tr><td style={{ padding: "0.5rem" }}>LinkedIn</td><td style={{ padding: "0.5rem" }}>Professional networking, referrals</td><td style={{ padding: "0.5rem" }}>1-2 days</td></tr>
         </tbody>
       </table></TableScroll>

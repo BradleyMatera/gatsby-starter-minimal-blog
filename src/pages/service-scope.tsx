@@ -5,8 +5,6 @@ import Seo from "../@lekoarts/gatsby-theme-minimal-blog/components/seo";
 import useSiteMetadata from "../@lekoarts/gatsby-theme-minimal-blog/hooks/use-site-metadata";
 import { Card, Link, Section, AnchorNav } from "../ui";
 import {
-  SELLER_PHONE,
-  SELLER_PHONE_HREF,
   POLICY_LAST_UPDATED,
   PACKAGES,
 } from "../site/legal/business-identity";
@@ -53,9 +51,6 @@ const ServiceScopePage = () => (
           <Link data-variant="primary" to="/pricing/">
             See pricing
           </Link>
-          <a href="tel:+16083135373" data-variant="ghost" className="link">
-            (608) 313-5373
-          </a>
         </>
       }
     >
@@ -461,15 +456,12 @@ const ServiceScopePage = () => (
       title="Get a free consultation"
       description={
         <p>
-          Call {SELLER_PHONE} or send a message through the contact page. I'll tell you honestly which package fits your needs.
+          Send a message through the contact page. I'll tell you honestly which package fits your needs.
         </p>
       }
     >
       <div className="card-actions">
         <Link data-variant="primary" to="/contact/">Contact me</Link>
-        <a href={SELLER_PHONE_HREF} data-variant="ghost" className="link">
-          {SELLER_PHONE}
-        </a>
         <Link data-variant="ghost" to="/pricing/">See pricing</Link>
       </div>
       <p className="feature-card__body" style={{ marginTop: "1.5rem" }}>

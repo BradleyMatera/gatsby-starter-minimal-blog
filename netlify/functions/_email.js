@@ -106,7 +106,7 @@ const sendReceiptEmail = async ({
 }) => {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.ORDER_EMAIL_FROM;
-  const supportEmail = process.env.ORDER_SUPPORT_EMAIL || "bradmatera@gmail.com";
+  const supportEmail = process.env.ORDER_SUPPORT_EMAIL || process.env.SITE_INQUIRY_FALLBACK;
 
   if (!apiKey || !from) {
     console.warn("Email sending skipped: RESEND_API_KEY or ORDER_EMAIL_FROM not set.");
@@ -229,7 +229,7 @@ const buildRefundEmail = ({
 const sendDownloadReadyEmail = async ({ to, orderId, sessionId, purchaseDate }) => {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.ORDER_EMAIL_FROM;
-  const supportEmail = process.env.ORDER_SUPPORT_EMAIL || "bradmatera@gmail.com";
+  const supportEmail = process.env.ORDER_SUPPORT_EMAIL || process.env.SITE_INQUIRY_FALLBACK;
   if (!apiKey || !from) {
     console.warn("Email sending skipped: RESEND_API_KEY or ORDER_EMAIL_FROM not set.");
     return false;
@@ -274,7 +274,7 @@ const sendDownloadReadyEmail = async ({ to, orderId, sessionId, purchaseDate }) 
 const sendRefundEmail = async ({ to, orderId, refundDate }) => {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.ORDER_EMAIL_FROM;
-  const supportEmail = process.env.ORDER_SUPPORT_EMAIL || "bradmatera@gmail.com";
+  const supportEmail = process.env.ORDER_SUPPORT_EMAIL || process.env.SITE_INQUIRY_FALLBACK;
   if (!apiKey || !from) {
     console.warn("Email sending skipped: RESEND_API_KEY or ORDER_EMAIL_FROM not set.");
     return false;
@@ -384,7 +384,7 @@ Reply directly to this email or call them back.`;
 const sendContactNotification = async (data) => {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.ORDER_EMAIL_FROM;
-  const to = process.env.CONTACT_EMAIL_TO || process.env.ORDER_SUPPORT_EMAIL || "bradmatera@gmail.com";
+  const to = process.env.CONTACT_EMAIL_TO || process.env.ORDER_SUPPORT_EMAIL || process.env.SITE_INQUIRY_FALLBACK;
 
   if (!apiKey || !from) {
     console.warn("Contact notification skipped: RESEND_API_KEY or ORDER_EMAIL_FROM not set.");

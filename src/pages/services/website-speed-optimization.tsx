@@ -91,9 +91,6 @@ const WebsiteSpeedPage = () => (
       }
       actions={
         <>
-          <a href="tel:+16083135373" data-variant="ghost" className="link">
-            (608) 313-5373
-          </a>
           <Link data-variant="primary" to="/contact/">
             Free consultation
           </Link>
@@ -327,15 +324,12 @@ const WebsiteSpeedPage = () => (
       title="Get a free speed assessment"
       description={
         <p>
-          Call (608) 313-5373 or send a message through the contact page. Tell me your website URL and I will run a free initial speed check and tell you what I can improve.
+          Send a message through the contact page. Tell me your website URL and I will run a free initial speed check and tell you what I can improve.
         </p>
       }
     >
       <div className="card-actions">
         <Link data-variant="primary" to="/contact/">Contact me</Link>
-        <a href="tel:+16083135373" data-variant="ghost" className="link">
-          (608) 313-5373
-        </a>
         <Link data-variant="ghost" to="/pricing/">See pricing</Link>
       </div>
     </Section>
@@ -375,7 +369,6 @@ export const Head: HeadFC = () => {
         "@type": "Person",
         name: "Bradley Matera",
         url: site.siteUrl,
-        telephone: "+16083135373",
       },
       areaServed: [
         { "@type": "City", name: "Durand, Illinois" },

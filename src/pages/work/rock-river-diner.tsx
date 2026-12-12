@@ -219,7 +219,7 @@ const ExamplePage = () => (
       title="Get a free website plan"
       description={
         <p>
-          Call (608) 313-5373 or send a message through the contact page. If your current site is slow or broken, I will tell you exactly what it takes to fix it.
+          Send a message through the contact page. If your current site is slow or broken, I will tell you exactly what it takes to fix it.
         </p>
       }
     >

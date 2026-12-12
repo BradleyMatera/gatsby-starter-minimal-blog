@@ -11,8 +11,7 @@
 const SELLER = {
   legalName: "Bradley F. Matera",
   entityType: "Illinois sole proprietor",
-  email: "bradmatera@gmail.com",
-  phone: "(608) 313-5373",
+  contactUrl: "https://bradleymatera.dev/contact/",
   disclosure: "Website services and digital products are provided by Bradley F. Matera, an Illinois sole proprietor.",
 };
 
@@ -52,7 +51,7 @@ export type Receipt = {
   transactionReference: string;
   remainingBalanceCents: number;
   seller: typeof SELLER;
-  supportEmail: string;
+  supportUrl: string;
 };
 
 export const generateInvoiceNumber = (sequenceNumber: number, year = new Date().getFullYear()): string => {
@@ -134,7 +133,7 @@ export const buildReceipt = (params: {
     transactionReference: params.transactionReference,
     remainingBalanceCents: params.remainingBalanceCents || 0,
     seller: SELLER,
-    supportEmail: SELLER.email,
+    supportUrl: SELLER.contactUrl,
   };
 };
 

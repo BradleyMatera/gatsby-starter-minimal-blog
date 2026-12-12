@@ -28,9 +28,6 @@ export const SELLER_DISCLOSURE_SHORT =
 /** One-line identity used in footer bottom bar and structured data. */
 export const SELLER_IDENTITY_LINE = `${SELLER_LEGAL_NAME} · ${SELLER_ENTITY_TYPE}`;
 
-export const SELLER_EMAIL = "bradmatera@gmail.com";
-export const SELLER_PHONE = "(608) 313-5373";
-export const SELLER_PHONE_HREF = "tel:+16083135373";
 
 // No residential street address is published.
 // Only city/state is used for local SEO and structured data.

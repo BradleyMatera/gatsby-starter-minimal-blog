@@ -261,7 +261,7 @@ const CaseStudyPage = () => (
       title="Get a free website plan"
       description={
         <p>
-          Call (608) 313-5373 or send a message through the contact page. I will tell you honestly what a website can do for your business.
+          Send a message through the contact page. I will tell you honestly what a website can do for your business.
         </p>
       }
     >

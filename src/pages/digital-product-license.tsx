@@ -9,9 +9,6 @@ import { Card, Link, Section } from "../ui";
 import {
   SELLER_LEGAL_NAME,
   SELLER_DISCLOSURE_SHORT,
-  SELLER_EMAIL,
-  SELLER_PHONE,
-  SELLER_PHONE_HREF,
   POLICY_LAST_UPDATED,
 } from "../site/legal/business-identity";
 
@@ -50,9 +47,7 @@ const DigitalProductLicensePage = () => (
       }
       actions={
         <>
-          <a href={`mailto:${SELLER_EMAIL}`} data-variant="ghost" className="link">
-            {SELLER_EMAIL}
-          </a>
+          <a href="/contact/" data-variant="ghost" className="link">Contact form</a>
           <Link data-variant="primary" to="/store/">
             Browse the store
           </Link>
@@ -177,7 +172,7 @@ const DigitalProductLicensePage = () => (
           If a purchased product is defective, inaccessible, or you were charged twice:
         </p>
         <ul>
-          <li>Contact {SELLER_EMAIL} with your order number and a description of the problem.</li>
+          <li>Contact <a href="/contact/">support</a> with your order number and a description of the problem.</li>
           <li>The issue will be reviewed and a replacement, re-download link, or refund provided as appropriate.</li>
           <li>See the <Link to="/refund-policy/">Refund and Cancellation Policy</Link> for full details.</li>
         </ul>
@@ -202,12 +197,7 @@ const DigitalProductLicensePage = () => (
       }
     >
       <div className="card-actions">
-        <a href={`mailto:${SELLER_EMAIL}`} data-variant="primary" className="link">
-          {SELLER_EMAIL}
-        </a>
-        <a href={SELLER_PHONE_HREF} data-variant="ghost" className="link">
-          {SELLER_PHONE}
-        </a>
+        <a href="/contact/" data-variant="primary" className="link">Contact form</a>
         <Link data-variant="ghost" to="/terms/">Terms of Service</Link>
         <Link data-variant="ghost" to="/refund-policy/">Refund and Cancellation Policy</Link>
       </div>

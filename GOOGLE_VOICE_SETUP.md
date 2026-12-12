@@ -12,8 +12,6 @@ Set up a Google Voice number that acts as a business answering machine:
 
 ### 1. Create a dedicated Google account (if needed)
 If you don't want to use your personal Google account, create one like:
-- bradleymatera.dev@gmail.com
-- matera.web.dev@gmail.com
 
 ### 2. Get a Google Voice number
 1. Go to https://voice.google.com
@@ -28,7 +26,6 @@ If you don't want to use your personal Google account, create one like:
 1. In Google Voice, go to Settings (gear icon)
 2. Under "Voicemail", enable:
    - **Voicemail transcription** — automatically transcribes messages
-   - **Email voicemail notifications** — enter bradmatera@gmail.com
    - **Forward voicemail recordings to email** — sends the audio file
 3. Under "Do Not Disturb", you can set hours when calls go straight to voicemail
 
@@ -39,7 +36,6 @@ If you don't want to use your personal Google account, create one like:
 
 ### 5. Set up a professional voicemail greeting
 Record something like:
-> "You've reached Bradley Matera, web developer serving Durand, Davis, Rockford, and Northwest Illinois. I'm not available right now, but please leave your name, phone number, and a brief message about your project. I respond within 24 hours. If you prefer email, reach me at bradmatera@gmail.com. Thanks for calling."
 
 ### 6. Get the phone number for the website
 Once set up, you'll have a number like (815) 555-1234.

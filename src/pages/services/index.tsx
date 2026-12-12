@@ -92,9 +92,6 @@ const ServicesPage = () => (
       }
       actions={
         <>
-          <a href="tel:+16083135373" data-variant="ghost" className="link">
-            (608) 313-5373
-          </a>
           <Link data-variant="primary" to="/contact/">
             Free consultation
           </Link>
@@ -285,15 +282,12 @@ const ServicesPage = () => (
       title="Get a free consultation"
       description={
         <p>
-          Call (608) 313-5373 or send a message through the contact page. I'll tell you honestly whether I'm the right fit.
+          Send a message through the contact page. I'll tell you honestly whether I'm the right fit.
         </p>
       }
     >
       <div className="card-actions">
         <Link data-variant="primary" to="/contact/">Contact me</Link>
-        <a href="tel:+16083135373" data-variant="ghost" className="link">
-          (608) 313-5373
-        </a>
         <Link data-variant="ghost" to="/pricing/">See pricing</Link>
       </div>
     </Section>
@@ -328,7 +322,6 @@ export const Head: HeadFC = () => {
         "@type": "Person",
         name: "Bradley Matera",
         url: site.siteUrl,
-        telephone: "+16083135373",
       },
       areaServed: [
         { "@type": "City", name: "Durand, Illinois" },

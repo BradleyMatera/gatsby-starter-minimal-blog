@@ -9,9 +9,6 @@ import { Card, Link, Section } from "../ui";
 import {
   SELLER_LEGAL_NAME,
   SELLER_DISCLOSURE_SHORT,
-  SELLER_EMAIL,
-  SELLER_PHONE,
-  SELLER_PHONE_HREF,
   POLICY_LAST_UPDATED,
 } from "../site/legal/business-identity";
 
@@ -50,9 +47,7 @@ const PrivacyPage = () => (
       }
       actions={
         <>
-          <a href={`mailto:${SELLER_EMAIL}`} data-variant="ghost" className="link">
-            {SELLER_EMAIL}
-          </a>
+          <a href="/contact/" data-variant="ghost" className="link">Contact form</a>
           <Link data-variant="primary" to="/contact/">
             Contact me
           </Link>
@@ -276,12 +271,7 @@ const PrivacyPage = () => (
       }
     >
       <div className="card-actions">
-        <a href={`mailto:${SELLER_EMAIL}`} data-variant="primary" className="link">
-          {SELLER_EMAIL}
-        </a>
-        <a href={SELLER_PHONE_HREF} data-variant="ghost" className="link">
-          {SELLER_PHONE}
-        </a>
+        <a href="/contact/" data-variant="primary" className="link">Contact form</a>
         <Link data-variant="ghost" to="/terms/">Terms of Service</Link>
       </div>
       <p className="feature-card__body" style={{ marginTop: "1.5rem" }}>

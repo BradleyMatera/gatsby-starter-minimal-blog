@@ -10,8 +10,6 @@ import {
   PACKAGES,
   REFUND_POLICY,
   RESPONSE_TIME_CLARIFICATION,
-  SELLER_PHONE,
-  SELLER_PHONE_HREF,
 } from "../../site/legal/business-identity";
 import { COUNTY_SOURCES, MUNICIPAL_SOURCES } from "./city-references";
 import { getCityArtProfile } from "./city-visuals";
@@ -144,7 +142,6 @@ export const createCityPage = (config: CityPageConfig) => {
           actions={
             <>
               <Link data-variant="primary" to={contactPath} data-analytics-click="city_plan_cta">Get my free website plan</Link>
-              <a data-variant="ghost" className="link" href={SELLER_PHONE_HREF}>Call {SELLER_PHONE}</a>
               <Link data-variant="ghost" to="/pricing/">See packages</Link>
             </>
           }
@@ -345,7 +342,6 @@ export const createCityPage = (config: CityPageConfig) => {
           actions={
             <>
               <Link data-variant="primary" to={contactPath} data-analytics-click="city_plan_cta">Get my free website plan</Link>
-              <a data-variant="ghost" className="link" href={SELLER_PHONE_HREF}>Call {SELLER_PHONE}</a>
             </>
           }
         ><LocalIllustration kind={artwork.industry} className="city-final-cta__art" caption="A design direction, shaped around your business." /><p className="city-final-cta__note">No obligation. No ranking guarantee. Scope, price, timeline, and ownership terms are documented before work begins.</p></Section>

@@ -39,9 +39,6 @@ const readPage = (relPath) => {
   return null;
 };
 
-const PHONE = "(608) 313-5373";
-const PHONE_TEL = "tel:+16083135373";
-const EMAIL = "bradmatera@gmail.com";
 const SITE_URL = "https://bradleymatera.dev";
 
 // ─── Page routes to verify ────────────────────────────────────────────────
@@ -173,20 +170,20 @@ const homeHtml = readPage("index.html");
 if (homeHtml) {
   const titleMarkers = ["Bradley Matera", "Small Business Web Design in Northwest Illinois"];
   assert(titleMarkers.some((m) => homeHtml.includes(m)), "Homepage should have expected title");
-  assert(homeHtml.includes("bradmatera@gmail.com"), "Homepage should have email (hero action)");
+  assert(homeHtml.includes("/contact"), "Homepage should link to the contact form");
   assert(homeHtml.includes("/pricing/"), "Homepage should link to pricing page");
   assert(homeHtml.includes("/recruiter/"), "Homepage should link to recruiter hub");
 }
 console.log("");
 
-// ─── 3. NAP consistency (phone number) ────────────────────────────────────
-console.log("▶ Test 3: NAP consistency — phone number across all locations");
+// ─── 3. Contact route ────────────────────────────────────
+console.log("▶ Test 3: Contact links");
 for (const page of NAP_PAGES) {
   const html = readPage(page);
   if (html) {
     assert(
-      html.includes(PHONE) || html.includes(PHONE_TEL),
-      `${page} should contain phone number ${PHONE}`
+      html.includes("/contact"),
+      `${page} should link to the contact form`
     );
   }
 }
@@ -402,7 +399,7 @@ console.log("");
 // ─── 19. Homepage mailto link has aria-label ──────────────────────────────
 console.log("▶ Test 19: Homepage mailto link has descriptive aria-label (WCAG 2.4.4)");
 if (homeHtml) {
-  const mailtoLinks = homeHtml.match(/<a[^>]*mailto:bradmatera@gmail.com[^>]*>/g) || [];
+  const mailtoLinks = homeHtml.match(/<a[^>]*mailto:[^>]*>/g) || [];
   for (const link of mailtoLinks) {
     assert(
       link.includes('aria-label=') || link.includes("aria-label="),

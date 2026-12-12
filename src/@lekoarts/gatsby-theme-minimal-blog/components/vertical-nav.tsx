@@ -80,8 +80,7 @@ const VerticalNav = ({ nav }: VerticalNavProps) => {
           {secondaryLinks.map((item) => <Link key={item.slug} to={item.slug} onClick={close}>{item.title}</Link>)}
         </nav>
         <div className="site-menu__contact">
-          <a href="mailto:bradmatera@gmail.com">bradmatera@gmail.com</a>
-          <a href="tel:+16083135373">(608) 313-5373</a>
+          <a href="/contact/">Contact form</a>
         </div>
       </dialog>
     </header>

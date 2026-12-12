@@ -7,9 +7,6 @@ import { BrandLogo, StyleLabToggle, ThemeToggle } from "../../../site/components
 import {
   SELLER_IDENTITY_LINE,
   SELLER_DISCLOSURE_SHORT,
-  SELLER_EMAIL,
-  SELLER_PHONE,
-  SELLER_PHONE_HREF,
   POLICY_LINKS,
 } from "../../../site/legal/business-identity";
 
@@ -28,9 +25,7 @@ const Footer = () => {
             </Link>
             {siteHeadline ? <p className="footer__description">{siteHeadline}</p> : null}
             <p className="footer__description">
-              <a href={SELLER_PHONE_HREF} style={{ color: "inherit" }}>{SELLER_PHONE}</a>
-              <span aria-hidden="true"> · </span>
-              <a href={`mailto:${SELLER_EMAIL}`} style={{ color: "inherit" }}>{SELLER_EMAIL}</a>
+              <a href="/contact/" style={{ color: "inherit" }}>Contact form</a>
             </p>
           </div>
           <div className="footer-cta footer-cta--compact">

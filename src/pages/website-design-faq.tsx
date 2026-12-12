@@ -171,15 +171,12 @@ const FAQPage = () => (
       title="Get a free website plan"
       description={
         <p>
-          Call (608) 313-5373 or send a message through the contact page. I will answer your questions honestly and tell you whether I am the right fit for your project.
+          Send a message through the contact page. I will answer your questions honestly and tell you whether I am the right fit for your project.
         </p>
       }
     >
       <div className="card-actions">
         <Link data-variant="primary" to="/contact/">Contact me</Link>
-        <a href="tel:+16083135373" data-variant="ghost" className="link">
-          (608) 313-5373
-        </a>
         <Link data-variant="ghost" to="/pricing/">See pricing</Link>
         <Link data-variant="ghost" to="/services/">View services</Link>
       </div>

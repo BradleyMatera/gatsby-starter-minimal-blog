@@ -8,9 +8,6 @@ import useSiteMetadata from "../@lekoarts/gatsby-theme-minimal-blog/hooks/use-si
 import { Card, Link, Section } from "../ui";
 import {
   SELLER_DISCLOSURE_SHORT,
-  SELLER_EMAIL,
-  SELLER_PHONE,
-  SELLER_PHONE_HREF,
   POLICY_LAST_UPDATED,
   REFUND_POLICY,
 } from "../site/legal/business-identity";
@@ -50,9 +47,7 @@ const RefundPolicyPage = () => (
       }
       actions={
         <>
-          <a href={`mailto:${SELLER_EMAIL}`} data-variant="ghost" className="link">
-            {SELLER_EMAIL}
-          </a>
+          <a href="/contact/" data-variant="ghost" className="link">Contact form</a>
           <Link data-variant="primary" to="/contact/">
             Contact me
           </Link>
@@ -192,7 +187,7 @@ const RefundPolicyPage = () => (
     <Section eyebrow="Duplicates" title="Duplicate payments">
       <Card variant="outline">
         <p className="feature-card__body">
-          If you are charged twice for the same product or service due to a processing error, contact {SELLER_EMAIL} with the transaction details. The duplicate charge will be refunded through the original payment method once verified.
+          If you are charged twice for the same product or service due to a processing error, contact <a href="/contact/">support</a> with the transaction details. The duplicate charge will be refunded through the original payment method once verified.
         </p>
       </Card>
     </Section>
@@ -202,7 +197,7 @@ const RefundPolicyPage = () => (
         <ul>
           <li>If a payment fails, you will be notified and given the opportunity to retry.</li>
           <li>If a payment is reversed (chargeback) without contacting Bradley first, access to purchased products and ongoing services may be suspended pending resolution.</li>
-          <li>If you believe a charge is incorrect, contact {SELLER_EMAIL} before initiating a chargeback. Most issues can be resolved directly and faster.</li>
+          <li>If you believe a charge is incorrect, contact <a href="/contact/">support</a> before initiating a chargeback. Most issues can be resolved directly and faster.</li>
         </ul>
       </Card>
     </Section>
@@ -227,7 +222,7 @@ const RefundPolicyPage = () => (
           If a digital product purchased through the store is defective, inaccessible, or duplicated:
         </p>
         <ul>
-          <li>Contact {SELLER_EMAIL} with your order number and a description of the problem.</li>
+          <li>Contact <a href="/contact/">support</a> with your order number and a description of the problem.</li>
           <li>If the product cannot be delivered or is materially defective, a replacement or refund will be provided.</li>
           <li>If you already downloaded and used the product successfully, a refund is not available unless the product is materially defective.</li>
           <li>See the <Link to="/digital-product-license/">Digital Product License</Link> for product-specific terms.</li>
@@ -253,12 +248,7 @@ const RefundPolicyPage = () => (
       }
     >
       <div className="card-actions">
-        <a href={`mailto:${SELLER_EMAIL}`} data-variant="primary" className="link">
-          {SELLER_EMAIL}
-        </a>
-        <a href={SELLER_PHONE_HREF} data-variant="ghost" className="link">
-          {SELLER_PHONE}
-        </a>
+        <a href="/contact/" data-variant="primary" className="link">Contact form</a>
         <Link data-variant="ghost" to="/terms/">Terms of Service</Link>
         <Link data-variant="ghost" to="/payment-terms/">Payment Terms</Link>
       </div>

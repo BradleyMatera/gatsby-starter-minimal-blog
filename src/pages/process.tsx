@@ -61,9 +61,6 @@ const ProcessPage = () => (
       }
       actions={
         <>
-          <a href="tel:+16083135373" data-variant="ghost" className="link">
-            (608) 313-5373
-          </a>
           <Link data-variant="primary" to="/contact/">
             Free consultation
           </Link>
@@ -179,15 +176,12 @@ const ProcessPage = () => (
       title="Get a free consultation"
       description={
         <p>
-          Call (608) 313-5373 or send a message through the contact page. We'll talk through your goals and figure out the right package for your business.
+          Send a message through the contact page. We'll talk through your goals and figure out the right package for your business.
         </p>
       }
     >
       <div className="card-actions">
         <Link data-variant="primary" to="/contact/">Contact me</Link>
-        <a href="tel:+16083135373" data-variant="ghost" className="link">
-          (608) 313-5373
-        </a>
         <Link data-variant="ghost" to="/pricing/">See pricing</Link>
       </div>
     </Section>

@@ -9,8 +9,7 @@ Guide for AI agents (Devin, Claude, Copilot, etc.) working on this codebase.
 **bradleymatera.dev** is a Gatsby 5 + React 18 + TypeScript portfolio, blog, digital store, recruiter hub, and local SEO web development service for Bradley Matera, based in Durand, Illinois.
 
 - **Live site:** https://bradleymatera.dev
-- **Phone:** (608) 313-5373 (Google Voice — records calls, emails transcripts)
-- **Email:** bradmatera@gmail.com
+- **Contact:** /contact/ (server-side delivery only)
 - **Hosting:** Netlify (auto-deploys on push to `master`)
 - **Netlify site ID:** `c9b7aa36-b206-40ff-bde8-7c2bf2937d0c` (site name: `bradleysgatsbyblog`). The `.netlify/state.json` must point to this ID for CLI deploys to go to the correct site.
 
@@ -46,17 +45,9 @@ Tag pages had persistent canonical URL and meta description issues because Gatsb
 ### 2. Sitemap Redirect
 `/sitemap.xml` is a directory in Gatsby's build output, not a file. A Netlify redirect in `netlify.toml` serves `/sitemap.xml/sitemap-index.xml` when `/sitemap.xml` is requested. `robots.txt` points to `/sitemap.xml`. **Do not change this redirect.**
 
-### 3. NAP Consistency (Local SEO)
-The phone number (608) 313-5373 must be consistent across:
-- Header navigation (`src/@lekoarts/gatsby-theme-minimal-blog/components/vertical-nav.tsx`)
-- Footer (`src/@lekoarts/gatsby-theme-minimal-blog/components/footer.tsx`)
-- All 33 city landing pages (`src/pages/web-developer-*.tsx`)
-- Pricing page (`src/pages/pricing.tsx`)
-- Contact page (`src/features/contact/components/ContactContent.tsx`)
-- Schema markup (`src/site/seo/local-seo.ts`)
-- Google Business Profile (manual, not in repo)
+### 3. Contact privacy
 
-If you change the phone number, update ALL of these locations.
+Use /contact/ for inquiries. Never publish private contact details or records.
 
 ### 4. Theme System
 The site has a Web Designer Style Lab with multiple visual themes (brutalism, retrofuturism, neumorphism) stored in `src/styles/themes/`. When adding new UI components, test that text is visible on ALL themes — the themes override backgrounds and colors with `!important`. Use `color: inherit` on children of themed containers to avoid invisible text bugs.

@@ -9,9 +9,6 @@ import { Card, Link, Section } from "../ui";
 import {
   SELLER_LEGAL_NAME,
   SELLER_DISCLOSURE_SHORT,
-  SELLER_EMAIL,
-  SELLER_PHONE,
-  SELLER_PHONE_HREF,
   POLICY_LAST_UPDATED,
   PAYMENT_TERMS,
   REFUND_POLICY,
@@ -54,9 +51,6 @@ const TermsPage = () => (
       }
       actions={
         <>
-          <a href={SELLER_PHONE_HREF} data-variant="ghost" className="link">
-            {SELLER_PHONE}
-          </a>
           <Link data-variant="primary" to="/contact/">
             Contact me
           </Link>
@@ -133,7 +127,7 @@ const TermsPage = () => (
           {SELLER_DISCLOSURE_SHORT} &ldquo;Matera Digital&rdquo; is an informal trade name only, not a registered LLC or corporation. Bradley F. Matera operates as an Illinois sole proprietor. These Terms and any signed project agreement are between you and Bradley F. Matera individually.
         </p>
         <p className="feature-card__body">
-          Contact: {SELLER_EMAIL} · {SELLER_PHONE}
+          Contact: <a href="/contact/">support</a>
         </p>
       </Card>
     </Section>
@@ -368,12 +362,7 @@ const TermsPage = () => (
       }
     >
       <div className="card-actions">
-        <a href={`mailto:${SELLER_EMAIL}`} data-variant="primary" className="link">
-          {SELLER_EMAIL}
-        </a>
-        <a href={SELLER_PHONE_HREF} data-variant="ghost" className="link">
-          {SELLER_PHONE}
-        </a>
+        <a href="/contact/" data-variant="primary" className="link">Contact form</a>
         <Link data-variant="ghost" to="/privacy/">Privacy Policy</Link>
         <Link data-variant="ghost" to="/refund-policy/">Refund and Cancellation Policy</Link>
         <Link data-variant="ghost" to="/payment-terms/">Payment Terms</Link>

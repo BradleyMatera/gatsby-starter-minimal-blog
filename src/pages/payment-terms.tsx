@@ -9,9 +9,6 @@ import { Card, Link, Section } from "../ui";
 import {
   SELLER_LEGAL_NAME,
   SELLER_DISCLOSURE_SHORT,
-  SELLER_EMAIL,
-  SELLER_PHONE,
-  SELLER_PHONE_HREF,
   POLICY_LAST_UPDATED,
   PAYMENT_TERMS,
   ZELLE_LANGUAGE,
@@ -52,9 +49,7 @@ const PaymentTermsPage = () => (
       }
       actions={
         <>
-          <a href={`mailto:${SELLER_EMAIL}`} data-variant="ghost" className="link">
-            {SELLER_EMAIL}
-          </a>
+          <a href="/contact/" data-variant="ghost" className="link">Contact form</a>
           <Link data-variant="primary" to="/contact/">
             Contact me
           </Link>
@@ -206,7 +201,7 @@ const PaymentTermsPage = () => (
           <li>Transaction reference</li>
           <li>Remaining balance (if any)</li>
           <li>Seller identity: {SELLER_LEGAL_NAME}, Illinois sole proprietor</li>
-          <li>Support contact: {SELLER_EMAIL}</li>
+          <li>Support contact: <a href="/contact/">support</a></li>
         </ul>
         <p className="feature-card__body">
           Receipts are sent by email and are also available through the <Link to="/purchases/">customer portal</Link>.
@@ -225,7 +220,7 @@ const PaymentTermsPage = () => (
     <Section eyebrow="Chargebacks" title="Chargebacks and dispute contact">
       <Card variant="outline">
         <p className="feature-card__body">
-          If you believe a charge is incorrect, contact {SELLER_EMAIL} before initiating a chargeback. Most issues can be resolved directly and faster than a chargeback. If a chargeback is initiated without prior contact, access to purchased products and ongoing services may be suspended pending resolution.
+          If you believe a charge is incorrect, contact <a href="/contact/">support</a> before initiating a chargeback. Most issues can be resolved directly and faster than a chargeback. If a chargeback is initiated without prior contact, access to purchased products and ongoing services may be suspended pending resolution.
         </p>
       </Card>
     </Section>
@@ -272,12 +267,7 @@ const PaymentTermsPage = () => (
       }
     >
       <div className="card-actions">
-        <a href={`mailto:${SELLER_EMAIL}`} data-variant="primary" className="link">
-          {SELLER_EMAIL}
-        </a>
-        <a href={SELLER_PHONE_HREF} data-variant="ghost" className="link">
-          {SELLER_PHONE}
-        </a>
+        <a href="/contact/" data-variant="primary" className="link">Contact form</a>
         <Link data-variant="ghost" to="/terms/">Terms of Service</Link>
         <Link data-variant="ghost" to="/refund-policy/">Refund and Cancellation Policy</Link>
       </div>

@@ -10,8 +10,6 @@ import TableScroll from "../features/demos/TableScroll";
 import {
   SELLER_LEGAL_NAME,
   SELLER_DISCLOSURE_SHORT,
-  SELLER_PHONE,
-  SELLER_PHONE_HREF,
   PACKAGES,
   HOURLY_RATE,
   SITE_REFRESH_PRICE,
@@ -131,9 +129,6 @@ const PricingPage = () => (
       }
       actions={
         <>
-          <a href={SELLER_PHONE_HREF} data-variant="ghost" className="link">
-            {SELLER_PHONE}
-          </a>
           <Link data-variant="primary" to="/contact/">
             Free consultation
           </Link>
@@ -525,7 +520,6 @@ export const Head: HeadFC = () => {
         "@type": "Person",
         name: SELLER_LEGAL_NAME,
         url: site.siteUrl,
-        telephone: "+16083135373",
       },
       areaServed: [
         { "@type": "City", name: "Durand, Illinois" },

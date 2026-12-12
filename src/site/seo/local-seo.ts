@@ -62,8 +62,6 @@ export const personSchema = {
   "@id": `${SITE_URL}/#person`,
   name: "Bradley Matera",
   url: `${SITE_URL}/about/`,
-  email: "bradmatera@gmail.com",
-  telephone: "+16083135373",
   jobTitle: "Web Developer",
   address: {
     "@type": "PostalAddress",
@@ -162,8 +160,6 @@ export const buildProfessionalServiceSchema = ({
         "Website accessibility",
       ],
       description,
-      telephone: "+16083135373",
-      email: "bradmatera@gmail.com",
     },
   ],
 });
