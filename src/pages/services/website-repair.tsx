@@ -1,6 +1,5 @@
 import TableScroll from "../../features/demos/TableScroll";
 import * as React from "react";
-import BrandArtwork from "../../site/components/BrandArtwork";
 import ServiceVisual from "../../features/services/ServiceVisual";
 import type { HeadFC } from "gatsby";
 import Layout from "../../@lekoarts/gatsby-theme-minimal-blog/components/layout";
@@ -9,6 +8,7 @@ import useSiteMetadata from "../../@lekoarts/gatsby-theme-minimal-blog/hooks/use
 import { Card, Link, Section, FAQAccordion, AnchorNav } from "../../ui";
 import { HOURLY_RATE, SITE_REFRESH_PRICE, PACKAGES } from "../../site/legal/business-identity";
 
+import WorkshopPlate from "../../features/workshop/WorkshopPlate";
 const pathname = "/services/website-repair/";
 const pageTitle = "Website Repair and Troubleshooting | Bradley Matera";
 const pageDescription =
@@ -66,7 +66,7 @@ const WebsiteRepairPage = () => (
       id="section-repair"
       eyebrow="Repair"
       titleAs="h1"
-      visual={<BrandArtwork variant="website-repair" eager />}
+      visual={<WorkshopPlate variant="refresh" className="workshop-plate--visual" />}
       title={
         <>
           <strong>Website Repair</strong> and Troubleshooting
@@ -92,7 +92,7 @@ const WebsiteRepairPage = () => (
       <ServiceVisual kind="website-repair" />
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/repair-hourly.svg" alt={`$${HOURLY_RATE}/hour illustration`} className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="hourly" title={`$${HOURLY_RATE}/hour illustration`} />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">${HOURLY_RATE}/hour</h2>
             <p className="pkg-card__desc">
@@ -104,7 +104,7 @@ const WebsiteRepairPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/repair-refresh.svg" alt={`$${SITE_REFRESH_PRICE} full refresh illustration`} className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="refresh" title={`$${SITE_REFRESH_PRICE} full refresh illustration`} />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">${SITE_REFRESH_PRICE} full refresh</h2>
             <p className="pkg-card__desc">
@@ -116,7 +116,7 @@ const WebsiteRepairPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/repair-turnaround.svg" alt="24-48 hour turnaround illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="hourly" title="24-48 hour turnaround illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">24-48 hour turnaround</h2>
             <p className="pkg-card__desc">
@@ -156,7 +156,7 @@ const WebsiteRepairPage = () => (
     >
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/step-1-diagnose.svg" alt="1. Diagnose illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="gauge" title="1. Diagnose illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">1. Diagnose</h3>
             <p className="pkg-card__desc">
@@ -165,7 +165,7 @@ const WebsiteRepairPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/step-2-build.svg" alt="2. Fix illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="engine" title="2. Fix illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">2. Fix</h3>
             <p className="pkg-card__desc">
@@ -174,7 +174,7 @@ const WebsiteRepairPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/step-3-launch.svg" alt="3. Document illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="launch" title="3. Document illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">3. Document</h3>
             <p className="pkg-card__desc">
@@ -197,7 +197,7 @@ const WebsiteRepairPage = () => (
     >
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/repair-hourly-compare.svg" alt={`Hourly repair — $${HOURLY_RATE}/hr illustration`} className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="compare" title={`Hourly repair — $${HOURLY_RATE}/hr illustration`} />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Hourly repair — ${HOURLY_RATE}/hr</h3>
             <p className="pkg-card__desc">
@@ -206,7 +206,7 @@ const WebsiteRepairPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/repair-refresh-compare.svg" alt={`Full refresh — $${SITE_REFRESH_PRICE} illustration`} className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="compare" title={`Full refresh — $${SITE_REFRESH_PRICE} illustration`} />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Full refresh — ${SITE_REFRESH_PRICE}</h3>
             <p className="pkg-card__desc">
@@ -218,7 +218,7 @@ const WebsiteRepairPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/repair-newbuild-compare.svg" alt={`New build — from $${PACKAGES[0].buildPrice} illustration`} className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="compare" title={`New build — from $${PACKAGES[0].buildPrice} illustration`} />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">New build — from ${PACKAGES[0].buildPrice}</h3>
             <p className="pkg-card__desc">

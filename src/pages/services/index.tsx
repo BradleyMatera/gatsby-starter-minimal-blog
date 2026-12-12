@@ -1,7 +1,6 @@
 import { PACKAGE_OFFERS, PACKAGES, HOURLY_RATE, SITE_REFRESH_PRICE, LOCAL_SEO_MONTHLY_PRICE } from "../../site/legal/business-identity";
 import PackageComparison from "../../features/services/PackageComparison";
 import * as React from "react";
-import BrandArtwork from "../../site/components/BrandArtwork";
 import { MonitorIcon, CodeIcon, SearchIcon, ToolsIcon, AccessibilityIcon, BoltIcon, GearIcon } from "../../site/icons";
 import type { HeadFC } from "gatsby";
 import Layout from "../../@lekoarts/gatsby-theme-minimal-blog/components/layout";
@@ -9,6 +8,7 @@ import Seo from "../../@lekoarts/gatsby-theme-minimal-blog/components/seo";
 import useSiteMetadata from "../../@lekoarts/gatsby-theme-minimal-blog/hooks/use-site-metadata";
 import { Card, Link, Section, AnchorNav } from "../../ui";
 
+import WorkshopPlate from "../../features/workshop/WorkshopPlate";
 const packageTiming = PACKAGES.map(plan => plan.name + ": " + plan.buildTime + ".").join(" ");
 const pathname = "/services/";
 const pageTitle = "Website Services for Small Businesses in Northwest Illinois | Bradley Matera";
@@ -79,7 +79,7 @@ const ServicesPage = () => (
       id="section-services"
       eyebrow="Services"
       titleAs="h1"
-      visual={<BrandArtwork variant="digital-architecture" eager />}
+      visual={<WorkshopPlate variant="blueprint" className="workshop-plate--visual" />}
       title={
         <>
           <strong>Website services</strong> for small businesses in Northwest Illinois.

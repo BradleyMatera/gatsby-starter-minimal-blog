@@ -1,6 +1,5 @@
 import TableScroll from "../../features/demos/TableScroll";
 import * as React from "react";
-import BrandArtwork from "../../site/components/BrandArtwork";
 import ServiceVisual from "../../features/services/ServiceVisual";
 import type { HeadFC } from "gatsby";
 import Layout from "../../@lekoarts/gatsby-theme-minimal-blog/components/layout";
@@ -9,6 +8,7 @@ import useSiteMetadata from "../../@lekoarts/gatsby-theme-minimal-blog/hooks/use
 import { Card, Link, Section, FAQAccordion, AnchorNav } from "../../ui";
 import { ACCESSIBILITY_AUDIT_PRICE, ACCESSIBILITY_FULL_PRICE, HOURLY_RATE } from "../../site/legal/business-identity";
 
+import WorkshopPlate from "../../features/workshop/WorkshopPlate";
 const pathname = "/services/website-accessibility/";
 const pageTitle = "Website Accessibility Services — WCAG 2.2 AA Compliance | Bradley Matera";
 const pageDescription =
@@ -76,7 +76,7 @@ const WebsiteAccessibilityPage = () => (
       id="section-accessibility"
       eyebrow="Accessibility"
       titleAs="h1"
-      visual={<BrandArtwork variant="accessible-interface" eager />}
+      visual={<WorkshopPlate variant="shield" className="workshop-plate--visual" />}
       title={
         <>
           <strong>Website Accessibility</strong> Services
@@ -102,7 +102,7 @@ const WebsiteAccessibilityPage = () => (
       <ServiceVisual kind="website-accessibility" />
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/a11y-wcag.svg" alt="WCAG 2.2 AA illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="checklist" title="WCAG 2.2 AA illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">WCAG 2.2 AA</h2>
             <p className="pkg-card__desc">
@@ -114,7 +114,7 @@ const WebsiteAccessibilityPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/a11y-audit.svg" alt={`Audits from $${ACCESSIBILITY_AUDIT_PRICE} illustration`} className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="shield" title={`Audits from $${ACCESSIBILITY_AUDIT_PRICE} illustration`} />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Audits from ${ACCESSIBILITY_AUDIT_PRICE}</h2>
             <p className="pkg-card__desc">
@@ -126,7 +126,7 @@ const WebsiteAccessibilityPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/a11y-remediation.svg" alt={`Remediation at $${HOURLY_RATE}/hr illustration`} className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="refresh" title={`Remediation at $${HOURLY_RATE}/hr illustration`} />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Remediation at ${HOURLY_RATE}/hr</h2>
             <p className="pkg-card__desc">
@@ -166,7 +166,7 @@ const WebsiteAccessibilityPage = () => (
     >
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/step-1-diagnose.svg" alt="1. Audit illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="gauge" title="1. Audit illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">1. Audit</h3>
             <p className="pkg-card__desc">
@@ -175,7 +175,7 @@ const WebsiteAccessibilityPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/step-2-build.svg" alt="2. Report illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="engine" title="2. Report illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">2. Report</h3>
             <p className="pkg-card__desc">
@@ -184,7 +184,7 @@ const WebsiteAccessibilityPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/step-3-launch.svg" alt="3. Remediate illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="launch" title="3. Remediate illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">3. Remediate</h3>
             <p className="pkg-card__desc">

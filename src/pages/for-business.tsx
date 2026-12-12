@@ -9,6 +9,7 @@ import { Card, Link, Section } from "../ui";
 import WorkshopBand from "../features/workshop/WorkshopBand";
 import { SERVICE_AREA_CITIES, CITY_IMAGES } from "../shared/city-data";
 
+import WorkshopPlate from "../features/workshop/WorkshopPlate";
 const pathname = "/for-business/";
 const pageTitle = "Matera Digital | Website Design & Development";
 const pageDescription =
@@ -43,7 +44,7 @@ const ForBusinessPage = () => (
       <WorkshopBand variant="shop" />
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/starting-price.svg" alt="Starter Presence starting price illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="ticket" title="Starter Presence starting price illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">${PACKAGES[0].buildPrice} starting price</h2>
             <p className="pkg-card__desc">No hidden fees. {PAYMENT_TERMS.depositDescription} {PAYMENT_TERMS.finalBalanceDescription} Month-to-month support starting at {`$${PACKAGES[0].monthlyPrice}/month`}.</p>
@@ -53,7 +54,7 @@ const ForBusinessPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/fast-builds.svg" alt="Starter Presence timeline illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="engine" title="Starter Presence timeline illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Starter timeline</h2>
             <p className="pkg-card__desc">{PACKAGES[0].name}: {PACKAGES[0].buildTime}. {PACKAGES[1].name}: {PACKAGES[1].buildTime}.</p>
@@ -63,7 +64,7 @@ const ForBusinessPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/written-agreements.svg" alt="Written agreements illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="agreement" title="Written agreements illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Written agreements</h2>
             <p className="pkg-card__desc">You own your site, code, content, and domain. Cancel support anytime. I help you migrate if you leave.</p>

@@ -1,7 +1,6 @@
 import { PACKAGE_OFFERS, PACKAGES } from "../../site/legal/business-identity";
 import PackageComparison from "../../features/services/PackageComparison";
 import * as React from "react";
-import BrandArtwork from "../../site/components/BrandArtwork";
 import ServiceVisual from "../../features/services/ServiceVisual";
 import type { HeadFC } from "gatsby";
 import Layout from "../../@lekoarts/gatsby-theme-minimal-blog/components/layout";
@@ -10,6 +9,7 @@ import useSiteMetadata from "../../@lekoarts/gatsby-theme-minimal-blog/hooks/use
 import { Card, Link, Section, FAQAccordion, AnchorNav } from "../../ui";
 import { SERVICE_AREA_CITIES, CITY_IMAGES } from "../../shared/city-data";
 
+import WorkshopPlate from "../../features/workshop/WorkshopPlate";
 const packageTiming = PACKAGES.map(plan => plan.name + ": " + plan.buildTime + ".").join(" ");
 const starterPkg = PACKAGES[0];
 const pathname = "/services/small-business-web-design/";
@@ -70,7 +70,7 @@ const SmallBusinessWebDesignPage = () => (
       id="section-web-design"
       eyebrow="Web Design"
       titleAs="h1"
-      visual={<BrandArtwork variant="web-design-studio" eager />}
+      visual={<WorkshopPlate variant="studio" className="workshop-plate--visual" />}
       title={
         <>
           <strong>Small Business Web Design</strong> in Northwest Illinois
@@ -96,7 +96,7 @@ const SmallBusinessWebDesignPage = () => (
       <ServiceVisual kind="small-business-web-design" />
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/web-design-price.svg" alt="Starter Presence starting price illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="ticket" title="Starter Presence starting price illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Starting at {`$${starterPkg.buildPrice}`}</h2>
             <p className="pkg-card__desc">
@@ -108,7 +108,7 @@ const SmallBusinessWebDesignPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/web-design-14day.svg" alt="Starter Presence timeline illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="hourly" title="Starter Presence timeline illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Starter timeline</h2>
             <p className="pkg-card__desc">
@@ -120,7 +120,7 @@ const SmallBusinessWebDesignPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/web-design-own.svg" alt="You own everything illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="agreement" title="You own everything illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">You own everything</h2>
             <p className="pkg-card__desc">
@@ -160,7 +160,7 @@ const SmallBusinessWebDesignPage = () => (
     >
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/step-1-diagnose.svg" alt="1. Free consultation illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="gauge" title="1. Free consultation illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">1. Free consultation</h3>
             <p className="pkg-card__desc">
@@ -169,7 +169,7 @@ const SmallBusinessWebDesignPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/step-2-build.svg" alt="2. Design and build illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="engine" title="2. Design and build illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">2. Design and build</h3>
             <p className="pkg-card__desc">
@@ -178,7 +178,7 @@ const SmallBusinessWebDesignPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/step-3-launch.svg" alt="3. Launch and support illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="launch" title="3. Launch and support illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">3. Launch and support</h3>
             <p className="pkg-card__desc">

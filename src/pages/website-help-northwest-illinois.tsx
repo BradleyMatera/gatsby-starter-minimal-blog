@@ -1,11 +1,11 @@
 import * as React from "react";
-import BrandArtwork from "../site/components/BrandArtwork";
 import type { HeadFC } from "gatsby";
 import Layout from "../@lekoarts/gatsby-theme-minimal-blog/components/layout";
 import Seo from "../@lekoarts/gatsby-theme-minimal-blog/components/seo";
 import useSiteMetadata from "../@lekoarts/gatsby-theme-minimal-blog/hooks/use-site-metadata";
 import { Card, Link, Section } from "../ui";
 
+import WorkshopPlate from "../features/workshop/WorkshopPlate";
 const pathname = "/website-help-northwest-illinois/";
 const pageTitle = "Website Help in Northwest Illinois";
 const pageDescription =
@@ -31,7 +31,7 @@ const WebsiteHelpPage = () => (
       eyebrow="Website help"
       title="How I approach website help in Northwest Illinois"
       titleAs="h1"
-      visual={<BrandArtwork variant="growth-systems" eager />}
+      visual={<WorkshopPlate variant="growth" className="workshop-plate--visual" />}
       description={
         <>
           <p>
@@ -48,7 +48,7 @@ const WebsiteHelpPage = () => (
     >
       <div className="grid-two">
         <div className="pkg-card">
-          <img src="/package-images/help-diagnose.svg" alt="Typical starting problems illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="gauge" title="Typical starting problems illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Typical starting problems</h2>
             <ul className="feature-list">
@@ -61,7 +61,7 @@ const WebsiteHelpPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/help-fix.svg" alt="What I usually do first illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="refresh" title="What I usually do first illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">What I usually do first</h2>
             <ul className="feature-list">
@@ -103,7 +103,7 @@ const WebsiteHelpPage = () => (
     >
       <div className="grid-two">
         <div className="pkg-card">
-          <img src="/package-images/help-launch.svg" alt="Project case studies illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="launch" title="Project case studies illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Project case studies</h3>
             <p className="pkg-card__desc">
@@ -112,7 +112,7 @@ const WebsiteHelpPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/help-diagnose.svg" alt="Web development FAQ illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="gauge" title="Web development FAQ illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Web development FAQ</h3>
             <p className="pkg-card__desc">
@@ -121,7 +121,7 @@ const WebsiteHelpPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/help-fix.svg" alt="Pricing breakdown illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="refresh" title="Pricing breakdown illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Pricing breakdown</h3>
             <p className="pkg-card__desc">
@@ -130,7 +130,7 @@ const WebsiteHelpPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/help-launch.svg" alt="About Bradley Matera illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="launch" title="About Bradley Matera illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">About Bradley Matera</h3>
             <p className="pkg-card__desc">

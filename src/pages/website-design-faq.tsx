@@ -7,6 +7,7 @@ import useSiteMetadata from "../@lekoarts/gatsby-theme-minimal-blog/hooks/use-si
 import { Link, Section, FAQAccordion } from "../ui";
 import { PACKAGES, HOURLY_RATE, SITE_REFRESH_PRICE } from "../site/legal/business-identity";
 
+import WorkshopPlate from "../features/workshop/WorkshopPlate";
 const [starterPkg, growthPkg, leadEnginePkg] = PACKAGES;
 
 const pathname = "/website-design-faq/";
@@ -106,21 +107,21 @@ const FAQPage = () => (
     >
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/city-evidence-pricing.svg" alt={`Packages from $${starterPkg.buildPrice} illustration`} className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="ticket" title={`Packages from $${starterPkg.buildPrice} illustration`} />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Packages from ${starterPkg.buildPrice}</h2>
             <p className="pkg-card__desc">Flat-rate pricing, no hidden fees, no agency overhead.</p>
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/city-faq-ownership.svg" alt="You own everything illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="agreement" title="You own everything illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">You own everything</h2>
             <p className="pkg-card__desc">Code, content, domain, and hosting are all yours.</p>
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/why-fixed.svg" alt="No long-term contract illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="ticket" title="No long-term contract illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">No long-term contract</h2>
             <p className="pkg-card__desc">Care plans are month-to-month. Cancel anytime.</p>

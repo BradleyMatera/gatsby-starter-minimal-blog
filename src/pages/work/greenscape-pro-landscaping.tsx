@@ -7,6 +7,7 @@ import Seo from "../../@lekoarts/gatsby-theme-minimal-blog/components/seo";
 import useSiteMetadata from "../../@lekoarts/gatsby-theme-minimal-blog/hooks/use-site-metadata";
 import { Card, Link, Section } from "../../ui";
 
+import WorkshopPlate from "../../features/workshop/WorkshopPlate";
 const pathname = "/work/greenscape-pro-landscaping/";
 const pageTitle = "Example: Landscaping Website for Small Businesses | Bradley Matera";
 const pageDescription =
@@ -50,21 +51,21 @@ const CaseStudyPage = () => (
       <figure className="work-case-preview"><img src="/images/demos/previews/landscaping.webp" alt="Illustrative landscaping website concept" width={1440} height={1000} loading="eager" /><figcaption>Concept website · fictional business · <Link to="/demos/landscaping/">Explore the interactive demo</Link></figcaption></figure>
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/work-industry.svg" alt="Industry illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="engine" title="Industry illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Industry</h2>
             <p className="pkg-card__desc">Landscaping and lawn care services</p>
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/city-location-pin.svg" alt="Location illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="pin" title="Location illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Location</h2>
             <p className="pkg-card__desc">Rockford, Illinois (Winnebago County)</p>
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/work-landscaping.svg" alt="Example type illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="growthcare" title="Example type illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Example type</h2>
             <p className="pkg-card__desc">Landscaping website</p>
@@ -132,21 +133,21 @@ const CaseStudyPage = () => (
     <Section eyebrow="Baseline" title="Common starting point">
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/starter-presence.svg" alt="Web presence illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="blueprint" title="Web presence illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Web presence</h3>
             <p className="pkg-card__desc">Facebook page only. No website. Not indexed by Google for any service keyword.</p>
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/lead-engine.svg" alt="Lead sources illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="growth" title="Lead sources illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Lead sources</h3>
             <p className="pkg-card__desc">Phone calls and word of mouth. No online quote requests. No way to capture leads outside business hours.</p>
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/seo-gbp.svg" alt="Google Business Profile illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="pin" title="Google Business Profile illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Google Business Profile</h3>
             <p className="pkg-card__desc">Claimed but incomplete. No photos, no service list, no website link.</p>
@@ -186,7 +187,7 @@ const CaseStudyPage = () => (
     <Section id="project-details" eyebrow="Technical work" title="Accessibility, performance, and SEO">
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/speed-lcp.svg" alt="Performance illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="gauge" title="Performance illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Performance</h3>
             <p className="pkg-card__desc">
@@ -195,7 +196,7 @@ const CaseStudyPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/a11y-audit.svg" alt="Accessibility illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="shield" title="Accessibility illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Accessibility</h3>
             <p className="pkg-card__desc">
@@ -204,7 +205,7 @@ const CaseStudyPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/city-seo-services.svg" alt="Local SEO illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="pin" title="Local SEO illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Local SEO</h3>
             <p className="pkg-card__desc">
@@ -218,7 +219,7 @@ const CaseStudyPage = () => (
     <Section eyebrow="Questions about this example" title="Common questions about a landscaping website build">
       <div className="grid-two">
         <div className="pkg-card">
-          <img src="/package-images/why-fixed.svg" alt="How much would a website like this cost? illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="ticket" title="How much would a website like this cost? illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">How much would a website like this cost?</h3>
             <p className="pkg-card__desc">
@@ -227,7 +228,7 @@ const CaseStudyPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/why-fixed.svg" alt="How long does the build take? illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="hourly" title="How long does the build take? illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">How long does the build take?</h3>
             <p className="pkg-card__desc">
@@ -236,7 +237,7 @@ const CaseStudyPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/why-fixed.svg" alt="How are quote requests handled? illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="form" title="How are quote requests handled? illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">How are quote requests handled?</h3>
             <p className="pkg-card__desc">
@@ -245,7 +246,7 @@ const CaseStudyPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/why-fixed.svg" alt="Can I see a live demo? illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="compare" title="Can I see a live demo? illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Can I see a live demo?</h3>
             <p className="pkg-card__desc">

@@ -7,6 +7,7 @@ import Seo from "../../@lekoarts/gatsby-theme-minimal-blog/components/seo";
 import useSiteMetadata from "../../@lekoarts/gatsby-theme-minimal-blog/hooks/use-site-metadata";
 import { Card, Link, Section } from "../../ui";
 
+import WorkshopPlate from "../../features/workshop/WorkshopPlate";
 const pathname = "/work/rock-river-diner/";
 const pageTitle = "Example: Restaurant Website Rebuild | Bradley Matera";
 const pageDescription =
@@ -50,21 +51,21 @@ const ExamplePage = () => (
       <figure className="work-case-preview"><img src="/images/demos/previews/restaurant.webp" alt="Illustrative restaurant website concept" width={1440} height={1000} loading="eager" /><figcaption>Concept website · fictional business · <Link to="/demos/restaurant/">Explore the interactive demo</Link></figcaption></figure>
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/work-industry.svg" alt="Industry illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="engine" title="Industry illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Industry</h2>
             <p className="pkg-card__desc">Restaurant and diner</p>
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/city-location-pin.svg" alt="Location illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="pin" title="Location illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Location</h2>
             <p className="pkg-card__desc">Small city, Midwest US (illustrative)</p>
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/work-restaurant.svg" alt="Example type: Restaurant website illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="diner" title="Example type: Restaurant website illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Example type: Restaurant website</h2>
             <p className="pkg-card__desc">WordPress-to-Gatsby rebuild</p>
@@ -132,21 +133,21 @@ const ExamplePage = () => (
     <Section eyebrow="Common starting point" title="What a typical restaurant site looks like before a rebuild">
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/work-page-load.svg" alt="Page load time illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="gauge" title="Page load time illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Page load time</h3>
             <p className="pkg-card__desc">Typically 6-10 seconds on mobile (throttled 4G). LCP often above 5 seconds. CLS and INP frequently in the poor range due to unoptimized images and plugin overhead.</p>
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/work-reservations.svg" alt="Reservations illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="hourly" title="Reservations illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Reservations</h3>
             <p className="pkg-card__desc">Reservation forms are often broken or unreliable. Owners may not realize the form is failing until a customer mentions it.</p>
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/work-mobile-menu.svg" alt="Mobile menu illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="mobile" title="Mobile menu illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Mobile menu</h3>
             <p className="pkg-card__desc">PDF menus are common and require pinching and zooming on phones. The majority of restaurant visitors are on mobile, and a poor mobile menu experience drives high bounce rates.</p>
@@ -185,7 +186,7 @@ const ExamplePage = () => (
     <Section id="project-details" eyebrow="Technical work" title="Accessibility, performance, and SEO">
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/speed-lcp.svg" alt="Performance illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="gauge" title="Performance illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Performance</h3>
             <p className="pkg-card__desc">
@@ -194,7 +195,7 @@ const ExamplePage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/a11y-audit.svg" alt="Accessibility illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="shield" title="Accessibility illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Accessibility</h3>
             <p className="pkg-card__desc">
@@ -203,7 +204,7 @@ const ExamplePage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/city-seo-services.svg" alt="SEO illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="pin" title="SEO illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">SEO</h3>
             <p className="pkg-card__desc">

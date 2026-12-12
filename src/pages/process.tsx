@@ -1,5 +1,4 @@
 import * as React from "react";
-import BrandArtwork from "../site/components/BrandArtwork";
 import type { HeadFC } from "gatsby";
 import Layout from "../@lekoarts/gatsby-theme-minimal-blog/components/layout";
 import Seo from "../@lekoarts/gatsby-theme-minimal-blog/components/seo";
@@ -7,6 +6,7 @@ import useSiteMetadata from "../@lekoarts/gatsby-theme-minimal-blog/hooks/use-si
 import { Link, Section, AnchorNav } from "../ui";
 import { PACKAGES } from "../site/legal/business-identity";
 
+import WorkshopPlate from "../features/workshop/WorkshopPlate";
 const pathname = "/process/";
 const pageTitle = "How I Build Websites — From First Call to Launch | Bradley Matera";
 const pageDescription =
@@ -46,7 +46,7 @@ const ProcessPage = () => (
       id="section-process"
       eyebrow="Process"
       titleAs="h1"
-      visual={<BrandArtwork variant="process-blueprint" eager />}
+      visual={<WorkshopPlate variant="blueprint" className="workshop-plate--visual" />}
       title={
         <>
           <strong>How I build websites</strong> — from first call to launch.
@@ -71,7 +71,7 @@ const ProcessPage = () => (
     <AnchorNav className="business-section-nav" items={[{"id": "section-timeline", "label": "Timeline"}, {"id": "section-every-build", "label": "Every build"}, {"id": "section-ready-to-start", "label": "Ready to start?"}]} />
       <div className="process-timeline">
         <div className="pkg-card">
-          <img src="/package-images/process-call.svg" alt="Step 1 — Free consultation illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="signal" title="Step 1 — Free consultation illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Step 1 — Free consultation</h2>
             <p className="pkg-card__desc">
@@ -80,7 +80,7 @@ const ProcessPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/process-build.svg" alt="Step 2 — Scope and proposal illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="engine" title="Step 2 — Scope and proposal illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Step 2 — Scope and proposal</h2>
             <p className="pkg-card__desc">
@@ -89,7 +89,7 @@ const ProcessPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/process-launch.svg" alt="Step 3 — Design and build illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="launch" title="Step 3 — Design and build illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Step 3 — Design and build</h2>
             <p className="pkg-card__desc">
@@ -98,7 +98,7 @@ const ProcessPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/process-call.svg" alt="Step 4 — Review and revisions illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="signal" title="Step 4 — Review and revisions illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Step 4 — Review and revisions</h2>
             <p className="pkg-card__desc">
@@ -107,7 +107,7 @@ const ProcessPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/process-launch.svg" alt="Step 5 — Launch and support illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="launch" title="Step 5 — Launch and support illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Step 5 — Launch and support</h2>
             <p className="pkg-card__desc">

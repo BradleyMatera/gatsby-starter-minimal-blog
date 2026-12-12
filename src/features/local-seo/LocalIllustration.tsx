@@ -1,5 +1,13 @@
 import * as React from "react";
+import WorkshopPlate from "../workshop/WorkshopPlate";
+import type { WorkshopPlateVariant } from "../workshop/WorkshopPlate";
 import type { LocalIllustrationKind } from "./city-visuals";
+
+const PLATE_BY_KIND: Record<LocalIllustrationKind, WorkshopPlateVariant> = {
+  visit: "diner", supplier: "archive", service: "engine", catalog: "checklist",
+  appointment: "hourly", home: "studio", refresh: "refresh",
+  search: "pin", collaboration: "compare", launch: "launch",
+};
 
 type LocalIllustrationProps = {
   kind: LocalIllustrationKind;
@@ -27,7 +35,7 @@ const LocalIllustration = ({ kind, caption, className = "" }: LocalIllustrationP
   return (
     <figure ref={figure} className={`local-illustration local-illustration--${kind} ${className}`} data-entered={entered}>
       <div className="local-illustration__frame">
-        <img src={`/package-images/local-${kind}-studio.svg`} alt="" loading="lazy" width={1200} height={800} />
+        <WorkshopPlate variant={PLATE_BY_KIND[kind]} title={`${kind} illustration`} />
         <span className="local-illustration__rule" aria-hidden="true" />
       </div>
       {caption && <figcaption>{caption}</figcaption>}

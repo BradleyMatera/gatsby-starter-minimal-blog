@@ -8,6 +8,7 @@ import Seo from "../../@lekoarts/gatsby-theme-minimal-blog/components/seo";
 import useSiteMetadata from "../../@lekoarts/gatsby-theme-minimal-blog/hooks/use-site-metadata";
 import { Section } from "../../ui";
 import WorkshopBand from "../../features/workshop/WorkshopBand";
+import WorkshopPlate from "../../features/workshop/WorkshopPlate";
 import {
   UtensilsIcon,
   LeafIcon,
@@ -210,7 +211,7 @@ const DemosIndex: React.FC = () => {
     >
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/demo-click.svg" alt="Can I click through the demos? illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="compare" title="Can I click through the demos? illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Can I click through the demos?</h3>
             <p className="pkg-card__desc">
@@ -220,7 +221,7 @@ const DemosIndex: React.FC = () => {
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/demo-back.svg" alt="How do I get back to this page? illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="archive" title="How do I get back to this page? illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">How do I get back to this page?</h3>
             <p className="pkg-card__desc">
@@ -230,7 +231,7 @@ const DemosIndex: React.FC = () => {
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/demo-customize.svg" alt="Can these demos be customized for my business? illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="refresh" title="Can these demos be customized for my business? illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Can these demos be customized for my business?</h3>
             <p className="pkg-card__desc">

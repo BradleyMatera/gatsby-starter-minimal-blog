@@ -1,7 +1,6 @@
 import { PACKAGES, PAYMENT_TERMS, HOURLY_RATE } from "../../site/legal/business-identity";
 import TableScroll from "../../features/demos/TableScroll";
 import * as React from "react";
-import BrandArtwork from "../../site/components/BrandArtwork";
 import ServiceVisual from "../../features/services/ServiceVisual";
 import type { HeadFC } from "gatsby";
 import Layout from "../../@lekoarts/gatsby-theme-minimal-blog/components/layout";
@@ -9,6 +8,7 @@ import Seo from "../../@lekoarts/gatsby-theme-minimal-blog/components/seo";
 import useSiteMetadata from "../../@lekoarts/gatsby-theme-minimal-blog/hooks/use-site-metadata";
 import { Card, Link, Section, FAQAccordion, AnchorNav } from "../../ui";
 
+import WorkshopPlate from "../../features/workshop/WorkshopPlate";
 const pathname = "/services/website-care-plans/";
 const pageTitle = "Website Care Plans and Maintenance | Bradley Matera";
 const pageDescription =
@@ -20,7 +20,7 @@ const careTiers = [
     price: "$" + PACKAGES[0].monthlyPrice,
     period: "/month",
     desc: "Keep your site secure, backed up, and online.",
-    image: "/package-images/essential-care.svg",
+    plate: "shield" as const,
     features: [
       "Monthly security updates",
       "Weekly off-site backups",
@@ -34,7 +34,7 @@ const careTiers = [
     price: "$" + PACKAGES[1].monthlyPrice,
     period: "/month",
     desc: "Updates, content changes, and faster support.",
-    image: "/package-images/growth-care.svg",
+    plate: "growthcare" as const,
     features: [
       `Everything in ${PACKAGES[0].monthlyPlanName}`,
       "Bi-weekly security and plugin updates",
@@ -49,7 +49,7 @@ const careTiers = [
     price: "$" + PACKAGES[2].monthlyPrice,
     period: "/month",
     desc: "Maintenance plus local SEO and strategy.",
-    image: "/package-images/search-care.svg",
+    plate: "signal" as const,
     features: [
       `Everything in ${PACKAGES[1].monthlyPlanName}`,
       "Weekly security updates",
@@ -112,7 +112,7 @@ const WebsiteCarePlansPage = () => (
       id="section-care-plans"
       eyebrow="Care Plans"
       titleAs="h1"
-      visual={<BrandArtwork variant="care-monitoring" eager />}
+      visual={<WorkshopPlate variant="growthcare" className="workshop-plate--visual" />}
       title={
         <>
           <strong>Website Care Plans</strong> and Maintenance
@@ -139,7 +139,7 @@ const WebsiteCarePlansPage = () => (
       <div className="grid-three">
         {careTiers.map((tier) => (
           <div key={tier.name} className="pkg-card">
-            <img src={tier.image} alt={`${tier.name} care plan illustration`} className="pkg-card__bg" loading="lazy" />
+            <WorkshopPlate variant={tier.plate} title={`${tier.name} care plan illustration`} />
             <div className="pkg-card__body">
               <h2 className="pkg-card__title">{tier.name}</h2>
               <p className="pkg-card__desc">
@@ -198,7 +198,7 @@ const WebsiteCarePlansPage = () => (
     >
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/care-security.svg" alt="Security updates illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="shield" title="Security updates illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Security updates</h3>
             <p className="pkg-card__desc">
@@ -207,7 +207,7 @@ const WebsiteCarePlansPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/care-backups.svg" alt="Backups illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="archive" title="Backups illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Backups</h3>
             <p className="pkg-card__desc">
@@ -216,7 +216,7 @@ const WebsiteCarePlansPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/care-uptime.svg" alt="Uptime monitoring illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="gauge" title="Uptime monitoring illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Uptime monitoring</h3>
             <p className="pkg-card__desc">
@@ -225,7 +225,7 @@ const WebsiteCarePlansPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/care-content.svg" alt="Content updates illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="journal" title="Content updates illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Content updates</h3>
             <p className="pkg-card__desc">
@@ -234,7 +234,7 @@ const WebsiteCarePlansPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/care-localseo.svg" alt="Local SEO illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="pin" title="Local SEO illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Local SEO</h3>
             <p className="pkg-card__desc">
@@ -243,7 +243,7 @@ const WebsiteCarePlansPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/care-support.svg" alt="Support illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="signal" title="Support illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Support</h3>
             <p className="pkg-card__desc">

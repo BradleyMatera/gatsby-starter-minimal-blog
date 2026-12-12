@@ -1,6 +1,5 @@
 import TableScroll from "../../features/demos/TableScroll";
 import * as React from "react";
-import BrandArtwork from "../../site/components/BrandArtwork";
 import ServiceVisual from "../../features/services/ServiceVisual";
 import type { HeadFC } from "gatsby";
 import Layout from "../../@lekoarts/gatsby-theme-minimal-blog/components/layout";
@@ -9,6 +8,7 @@ import useSiteMetadata from "../../@lekoarts/gatsby-theme-minimal-blog/hooks/use
 import { Card, Link, Section, FAQAccordion, AnchorNav } from "../../ui";
 import { HOURLY_RATE, SPEED_AUDIT_PRICE, SPEED_FULL_PRICE } from "../../site/legal/business-identity";
 
+import WorkshopPlate from "../../features/workshop/WorkshopPlate";
 const pathname = "/services/website-speed-optimization/";
 const pageTitle = "Website Speed Optimization and Core Web Vitals | Bradley Matera";
 const pageDescription =
@@ -76,7 +76,7 @@ const WebsiteSpeedPage = () => (
       id="section-performance"
       eyebrow="Performance"
       titleAs="h1"
-      visual={<BrandArtwork variant="performance-engine" eager />}
+      visual={<WorkshopPlate variant="gauge" className="workshop-plate--visual" />}
       title={
         <>
           <strong>Website Speed</strong> Optimization
@@ -102,7 +102,7 @@ const WebsiteSpeedPage = () => (
       <ServiceVisual kind="website-speed-optimization" />
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/speed-lcp.svg" alt="LCP under 2.5s illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="gauge" title="LCP under 2.5s illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">LCP under 2.5s</h2>
             <p className="pkg-card__desc">
@@ -111,7 +111,7 @@ const WebsiteSpeedPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/speed-inp.svg" alt="INP under 200ms illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="gauge" title="INP under 200ms illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">INP under 200ms</h2>
             <p className="pkg-card__desc">
@@ -120,7 +120,7 @@ const WebsiteSpeedPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/speed-cls.svg" alt="CLS under 0.1 illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="gauge" title="CLS under 0.1 illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">CLS under 0.1</h2>
             <p className="pkg-card__desc">
@@ -157,7 +157,7 @@ const WebsiteSpeedPage = () => (
     >
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/step-1-diagnose.svg" alt="1. Audit illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="gauge" title="1. Audit illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">1. Audit</h3>
             <p className="pkg-card__desc">
@@ -166,7 +166,7 @@ const WebsiteSpeedPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/step-2-build.svg" alt="2. Optimize illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="engine" title="2. Optimize illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">2. Optimize</h3>
             <p className="pkg-card__desc">
@@ -175,7 +175,7 @@ const WebsiteSpeedPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/step-3-launch.svg" alt="3. Verify illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="launch" title="3. Verify illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">3. Verify</h3>
             <p className="pkg-card__desc">

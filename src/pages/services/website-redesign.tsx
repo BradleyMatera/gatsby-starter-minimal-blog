@@ -1,6 +1,5 @@
 import TableScroll from "../../features/demos/TableScroll";
 import * as React from "react";
-import BrandArtwork from "../../site/components/BrandArtwork";
 import ServiceVisual from "../../features/services/ServiceVisual";
 import type { HeadFC } from "gatsby";
 import Layout from "../../@lekoarts/gatsby-theme-minimal-blog/components/layout";
@@ -10,6 +9,7 @@ import { Card, Link, Section, FAQAccordion, AnchorNav } from "../../ui";
 import { SERVICE_AREA_CITIES, CITY_IMAGES } from "../../shared/city-data";
 import { SITE_REFRESH_PRICE, PACKAGES } from "../../site/legal/business-identity";
 
+import WorkshopPlate from "../../features/workshop/WorkshopPlate";
 const pathname = "/services/website-redesign/";
 const pageTitle = "Website Redesign for Small Businesses | Bradley Matera";
 const pageDescription =
@@ -68,7 +68,7 @@ const WebsiteRedesignPage = () => (
       id="section-redesign"
       eyebrow="Redesign"
       titleAs="h1"
-      visual={<BrandArtwork variant="site-renovation" eager />}
+      visual={<WorkshopPlate variant="refresh" className="workshop-plate--visual" />}
       title={
         <>
           <strong>Website Redesign</strong> for Small Businesses
@@ -94,7 +94,7 @@ const WebsiteRedesignPage = () => (
       <ServiceVisual kind="website-redesign" />
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/redesign-price.svg" alt={`Starting at $${SITE_REFRESH_PRICE} illustration`} className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="ticket" title={`Starting at $${SITE_REFRESH_PRICE} illustration`} />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Starting at ${SITE_REFRESH_PRICE}</h2>
             <p className="pkg-card__desc">
@@ -106,7 +106,7 @@ const WebsiteRedesignPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/redesign-timeline.svg" alt="3-4 week builds illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="hourly" title="3-4 week builds illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">3-4 week builds</h2>
             <p className="pkg-card__desc">
@@ -118,7 +118,7 @@ const WebsiteRedesignPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/redesign-rankings.svg" alt="Keep your rankings illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="growth" title="Keep your rankings illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Keep your rankings</h2>
             <p className="pkg-card__desc">
@@ -158,7 +158,7 @@ const WebsiteRedesignPage = () => (
     >
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/step-1-diagnose.svg" alt="1. Audit and plan illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="gauge" title="1. Audit and plan illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">1. Audit and plan</h3>
             <p className="pkg-card__desc">
@@ -167,7 +167,7 @@ const WebsiteRedesignPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/step-2-build.svg" alt="2. Redesign and migrate illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="engine" title="2. Redesign and migrate illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">2. Redesign and migrate</h3>
             <p className="pkg-card__desc">
@@ -176,7 +176,7 @@ const WebsiteRedesignPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/step-3-launch.svg" alt="3. Launch with redirects illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="launch" title="3. Launch with redirects illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">3. Launch with redirects</h3>
             <p className="pkg-card__desc">

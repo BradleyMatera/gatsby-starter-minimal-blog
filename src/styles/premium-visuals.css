@@ -24,9 +24,9 @@
 .matera-site .pricing-page .pricing-packages .pkg-card__body { padding: 24px; }
 .matera-site .pricing-page .pricing-package-price { font-size: clamp(2.25rem, 4vw, 3.25rem); }
 .pricing-explainer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
-.matera-site .pricing-page #section-what-s-not-included .section-content { background: url('/images/brand/engineering-craft-720.webp') right center / 46% auto no-repeat; border-radius: 16px; }
-.matera-site .pricing-page #section-what-s-not-included .surface-card { width: 54%; }
-.matera-site .pricing-page #section-deposit-guarantee { padding-right: 35%; background: var(--color-surface) url('/images/brand/digital-architecture-720.webp') right center / 30% 100% no-repeat; }
+.matera-site .pricing-page #section-what-s-not-included .section-content { border-radius: 16px; }
+.matera-site .pricing-page #section-what-s-not-included .surface-card { width: 100%; }
+.matera-site .pricing-page #section-deposit-guarantee { background: var(--color-surface); }
 .matera-site .pricing-page #section-explore-more .grid-two { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .matera-site .pricing-page #section-explore-more .feature-card__title { font-size: 1.15rem; margin-bottom: 12px; }
 .matera-site .pricing-page #section-explore-more .surface-card { padding: 20px; }
@@ -54,7 +54,7 @@
 .matera-site .footer-inner { gap: 32px; padding-bottom: 32px; }
 .matera-site .site-main.editorial-page { padding-top: 32px; }
 .matera-site .editorial-page .editorial-header { margin-bottom: 28px; }
-.matera-site .editorial-about .editorial-about-intro { position: relative; overflow: hidden; padding: 28px; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px; border-radius: 20px; background: #101a2b url('/images/brand/digital-architecture.webp') right center / cover; }
+.matera-site .editorial-about .editorial-about-intro { position: relative; overflow: hidden; padding: 28px; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px; border-radius: 20px; background: var(--color-surface-alt); border: 1px solid var(--color-border); }
 .matera-site .editorial-about .editorial-about-intro > div { position: relative; background: var(--color-surface); padding: 28px; border-radius: 14px; color: var(--color-text); }
 .matera-site .editorial-about .editorial-about-intro > div p { color: var(--color-text); }
 .matera-site .editorial-about .editorial-about-intro img { width: 260px; height: 300px; border: 5px solid #f6f5f1; border-radius: 14px; }

@@ -8,6 +8,7 @@ import useSiteMetadata from "../@lekoarts/gatsby-theme-minimal-blog/hooks/use-si
 import { Link, Section } from "../ui";
 import WorkshopBand from "../features/workshop/WorkshopBand";
 
+import WorkshopPlate from "../features/workshop/WorkshopPlate";
 const pathname = "/work/";
 const pageTitle = "Website Work and Examples | Bradley Matera";
 const pageDescription =
@@ -69,7 +70,7 @@ const WorkPage = () => {
       <WorkshopBand variant="gallery" />
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/work-demos.svg" alt="Live demo websites illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="compare" title="Live demo websites illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Live demo websites</h2>
             <p className="pkg-card__desc">
@@ -81,7 +82,7 @@ const WorkPage = () => {
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/work-case-studies.svg" alt="Project case studies illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="journal" title="Project case studies illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Project case studies</h2>
             <p className="pkg-card__desc">
@@ -93,7 +94,7 @@ const WorkPage = () => {
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/work-opensource.svg" alt="Open-source contributions illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="engine" title="Open-source contributions illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Open-source contributions</h2>
             <p className="pkg-card__desc">
@@ -184,7 +185,7 @@ const WorkPage = () => {
       </TableScroll>
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/work-landscaping.svg" alt="Landscaping website example illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="growthcare" title="Landscaping website example illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Landscaping website example</h3>
             <p className="pkg-card__desc">
@@ -196,7 +197,7 @@ const WorkPage = () => {
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/work-restaurant.svg" alt="Restaurant website example illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="diner" title="Restaurant website example illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Restaurant website example</h3>
             <p className="pkg-card__desc">
@@ -208,7 +209,7 @@ const WorkPage = () => {
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/work-hvac.svg" alt="HVAC website example illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="gauge" title="HVAC website example illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">HVAC website example</h3>
             <p className="pkg-card__desc">

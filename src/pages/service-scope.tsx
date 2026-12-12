@@ -4,6 +4,7 @@ import Layout from "../@lekoarts/gatsby-theme-minimal-blog/components/layout";
 import Seo from "../@lekoarts/gatsby-theme-minimal-blog/components/seo";
 import useSiteMetadata from "../@lekoarts/gatsby-theme-minimal-blog/hooks/use-site-metadata";
 import { Card, Link, Section, AnchorNav } from "../ui";
+import WorkshopPlate from "../features/workshop/WorkshopPlate";
 import {
   POLICY_LAST_UPDATED,
   PACKAGES,
@@ -58,7 +59,7 @@ const ServiceScopePage = () => (
     <AnchorNav className="business-section-nav" items={[{"id": "section-every-build", "label": "Every build"}, {"id": "section-what-s-included", "label": "What's included"}, {"id": "section-not-included", "label": "Not included"}, {"id": "section-packages", "label": "Packages"}, {"id": "section-comparison", "label": "Comparison"}, {"id": "section-care-plans", "label": "Care plans"}, {"id": "section-hourly-work", "label": "Hourly work"}, {"id": "section-travel", "label": "Travel"}, {"id": "section-response-times", "label": "Response times"}, {"id": "section-ready-to-start", "label": "Ready to start?"}]} />
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/scope-included.svg" alt="Mobile responsive illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="mobile" title="Mobile responsive illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Mobile responsive</h2>
             <p className="pkg-card__desc">
@@ -67,7 +68,7 @@ const ServiceScopePage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/scope-included.svg" alt="30-day warranty illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="shield" title="30-day warranty illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">30-day warranty</h2>
             <p className="pkg-card__desc">
@@ -76,7 +77,7 @@ const ServiceScopePage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/scope-included.svg" alt="No hidden scope illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="agreement" title="No hidden scope illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">No hidden scope</h2>
             <p className="pkg-card__desc">
@@ -93,7 +94,7 @@ const ServiceScopePage = () => (
       title="What's included in every build"
     >
       <div className="pkg-card">
-        <img src="/package-images/scope-included.svg" alt="What's included in every build illustration" className="pkg-card__bg" loading="lazy" />
+        <WorkshopPlate variant="checklist" title="What's included in every build illustration" />
         <div className="pkg-card__body">
           <p className="pkg-card__desc">
             Regardless of which package you choose, every website build includes:
@@ -142,7 +143,7 @@ const ServiceScopePage = () => (
       title="What's NOT included"
     >
       <div className="pkg-card">
-        <img src="/package-images/scope-excluded.svg" alt="What's not included illustration" className="pkg-card__bg" loading="lazy" />
+        <WorkshopPlate variant="checklist" title="What's not included illustration" />
         <div className="pkg-card__body">
           <p className="pkg-card__desc">
             The following are not included in standard builds and can be quoted separately if needed:
@@ -173,7 +174,7 @@ const ServiceScopePage = () => (
     >
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/scope-included.svg" alt="Starter Presence package illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="blueprint" title="Starter Presence package illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">{starterPkg.name}</h3>
             <p className="pkg-card__desc">
@@ -182,7 +183,7 @@ const ServiceScopePage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/scope-included.svg" alt="Local Growth package illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="growth" title="Local Growth package illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">{growthPkg.name}</h3>
             <p className="pkg-card__desc">
@@ -191,7 +192,7 @@ const ServiceScopePage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/scope-included.svg" alt="Lead Engine package illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="engine" title="Lead Engine package illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">{leadEnginePkg.name}</h3>
             <p className="pkg-card__desc">
@@ -353,7 +354,7 @@ const ServiceScopePage = () => (
     >
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/scope-process.svg" alt="Essential care plan illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="shield" title="Essential care plan illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">{starterPkg.monthlyPlanName} — ${starterPkg.monthlyPrice}/month</h3>
             <p className="pkg-card__desc">
@@ -362,7 +363,7 @@ const ServiceScopePage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/scope-process.svg" alt="Growth care plan illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="growthcare" title="Growth care plan illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">{growthPkg.monthlyPlanName} — ${growthPkg.monthlyPrice}/month</h3>
             <p className="pkg-card__desc">
@@ -371,7 +372,7 @@ const ServiceScopePage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/scope-process.svg" alt="Search care plan illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="signal" title="Search care plan illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">{leadEnginePkg.monthlyPlanName} — ${leadEnginePkg.monthlyPrice}/month</h3>
             <p className="pkg-card__desc">
@@ -403,7 +404,7 @@ const ServiceScopePage = () => (
       title="Travel policy"
     >
       <div className="pkg-card">
-        <img src="/package-images/scope-process.svg" alt="Travel policy illustration" className="pkg-card__bg" loading="lazy" />
+        <WorkshopPlate variant="pin" title="Travel policy illustration" />
         <div className="pkg-card__body">
           <p className="pkg-card__desc">
             Work is remote-first. Phone, video, and email handle the vast majority of projects efficiently.
@@ -422,7 +423,7 @@ const ServiceScopePage = () => (
     >
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/scope-process.svg" alt="Essential plan response time illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="hourly" title="Essential plan response time illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">{starterPkg.monthlyPlanName}</h3>
             <p className="pkg-card__desc">
@@ -431,7 +432,7 @@ const ServiceScopePage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/scope-process.svg" alt="Growth plan response time illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="hourly" title="Growth plan response time illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">{growthPkg.monthlyPlanName}</h3>
             <p className="pkg-card__desc">
@@ -440,7 +441,7 @@ const ServiceScopePage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/scope-process.svg" alt="Search plan response time illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="hourly" title="Search plan response time illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">{leadEnginePkg.monthlyPlanName}</h3>
             <p className="pkg-card__desc">

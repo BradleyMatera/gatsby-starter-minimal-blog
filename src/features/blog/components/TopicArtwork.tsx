@@ -1,5 +1,6 @@
 import * as React from "react";
-import BrandArtwork from "../../../site/components/BrandArtwork";
+import WorkshopPlate from "../../workshop/WorkshopPlate";
+import type { WorkshopPlateVariant } from "../../workshop/WorkshopPlate";
 import type { BrandArtworkVariant } from "../../../site/components/BrandArtwork";
 import { projectMedia } from "../../projects/projectMedia";
 import { getArticleCover } from "../article-covers";
@@ -87,7 +88,14 @@ const TopicArtwork = ({ context, title = "", slug = "", image, imageAlt = "", ea
       </picture>
     );
   }
-  return <BrandArtwork variant={topicArtwork(context, title)} className="topic-artwork" eager={eager} />;
+  const plateByArtwork: Partial<Record<BrandArtworkVariant, WorkshopPlateVariant>> = {
+    "editorial-security": "shield", "editorial-ai": "signal", "editorial-cloud": "engine",
+    "editorial-development": "engine", "accessible-interface": "shield", "performance-engine": "gauge",
+    "site-renovation": "refresh", "website-repair": "refresh", "care-monitoring": "growthcare",
+    "pricing-toolkit": "toolkit", "local-discovery": "pin", "engineering-craft": "studio",
+    "about-workshop": "journal", "process-blueprint": "blueprint", "web-design-studio": "studio",
+  };
+  return <WorkshopPlate variant={plateByArtwork[topicArtwork(context, title)] ?? "studio"} title={title || context} />;
 };
 
 export default TopicArtwork;

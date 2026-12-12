@@ -1,6 +1,5 @@
 import TableScroll from "../../features/demos/TableScroll";
 import * as React from "react";
-import BrandArtwork from "../../site/components/BrandArtwork";
 import ServiceVisual from "../../features/services/ServiceVisual";
 import type { HeadFC } from "gatsby";
 import Layout from "../../@lekoarts/gatsby-theme-minimal-blog/components/layout";
@@ -10,6 +9,7 @@ import { Card, Link, Section, FAQAccordion, AnchorNav } from "../../ui";
 import { SERVICE_AREA_CITIES, CITY_IMAGES } from "../../shared/city-data";
 import { LOCAL_SEO_MONTHLY_PRICE, LOCAL_SEO_GROWTH_MONTHLY_PRICE } from "../../site/legal/business-identity";
 
+import WorkshopPlate from "../../features/workshop/WorkshopPlate";
 const pathname = "/services/local-seo/";
 const pageTitle = "Local SEO Services for Northwest Illinois Businesses | Bradley Matera";
 const pageDescription =
@@ -73,7 +73,7 @@ const LocalSeoPage = () => (
       id="section-local-seo"
       eyebrow="Local SEO"
       titleAs="h1"
-      visual={<BrandArtwork variant="local-discovery" eager />}
+      visual={<WorkshopPlate variant="pin" className="workshop-plate--visual" />}
       title={
         <>
           <strong>Local SEO Services</strong> for Northwest Illinois Businesses
@@ -99,7 +99,7 @@ const LocalSeoPage = () => (
       <ServiceVisual kind="local-seo" />
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/seo-price.svg" alt={`Starting at $${LOCAL_SEO_MONTHLY_PRICE}/month illustration`} className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="ticket" title={`Starting at $${LOCAL_SEO_MONTHLY_PRICE}/month illustration`} />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Starting at ${LOCAL_SEO_MONTHLY_PRICE}/month</h2>
             <p className="pkg-card__desc">
@@ -111,7 +111,7 @@ const LocalSeoPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/seo-gbp.svg" alt="Google Business Profile illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="pin" title="Google Business Profile illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Google Business Profile</h2>
             <p className="pkg-card__desc">
@@ -123,7 +123,7 @@ const LocalSeoPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/seo-reports.svg" alt="Monthly reports illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="growth" title="Monthly reports illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Monthly reports</h2>
             <p className="pkg-card__desc">
@@ -163,7 +163,7 @@ const LocalSeoPage = () => (
     >
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/step-1-diagnose.svg" alt="1. Audit and research illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="gauge" title="1. Audit and research illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">1. Audit and research</h3>
             <p className="pkg-card__desc">
@@ -172,7 +172,7 @@ const LocalSeoPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/step-2-build.svg" alt="2. Optimize and submit illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="engine" title="2. Optimize and submit illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">2. Optimize and submit</h3>
             <p className="pkg-card__desc">
@@ -181,7 +181,7 @@ const LocalSeoPage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/step-3-launch.svg" alt="3. Track and adjust illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="launch" title="3. Track and adjust illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">3. Track and adjust</h3>
             <p className="pkg-card__desc">

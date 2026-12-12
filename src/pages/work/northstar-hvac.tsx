@@ -7,6 +7,7 @@ import Seo from "../../@lekoarts/gatsby-theme-minimal-blog/components/seo";
 import useSiteMetadata from "../../@lekoarts/gatsby-theme-minimal-blog/hooks/use-site-metadata";
 import { Card, Link, Section } from "../../ui";
 
+import WorkshopPlate from "../../features/workshop/WorkshopPlate";
 const pathname = "/work/northstar-hvac/";
 const pageTitle = "Example: HVAC Service Area Website | Bradley Matera";
 const pageDescription =
@@ -52,21 +53,21 @@ const ExamplePage = () => (
       <figure className="work-case-preview"><img src="/images/demos/previews/hvac.webp" alt="Illustrative hvac website concept" width={1440} height={1000} loading="eager" /><figcaption>Concept website · fictional business · <Link to="/demos/hvac/">Explore the interactive demo</Link></figcaption></figure>
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/work-industry.svg" alt="Industry illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="engine" title="Industry illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Industry</h2>
             <p className="pkg-card__desc">HVAC installation and repair</p>
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/city-location-pin.svg" alt="Location illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="pin" title="Location illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Location</h2>
             <p className="pkg-card__desc">Beloit, Wisconsin (Rock County)</p>
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/work-hvac.svg" alt="Example type: HVAC website illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="gauge" title="Example type: HVAC website illustration" />
           <div className="pkg-card__body">
             <h2 className="pkg-card__title">Example type: HVAC website</h2>
             <p className="pkg-card__desc">Service area website</p>
@@ -134,21 +135,21 @@ const ExamplePage = () => (
     <Section eyebrow="Common starting point" title="What a typical HVAC business looks like before getting a website">
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/starter-presence.svg" alt="Web presence illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="blueprint" title="Web presence illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Web presence</h3>
             <p className="pkg-card__desc">No website. Unclaimed or outdated Google Business Profile. Not indexed for any service keyword.</p>
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/lead-engine.svg" alt="Lead sources illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="growth" title="Lead sources illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Lead sources</h3>
             <p className="pkg-card__desc">Phone book ads, word of mouth, repeat customers. No online lead capture. No way to schedule service outside business hours.</p>
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/city-service-area.svg" alt="Service area illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="pin" title="Service area illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Service area</h3>
             <p className="pkg-card__desc">Serving multiple cities and counties, but with no way to communicate this online or capture searches for each location.</p>
@@ -190,7 +191,7 @@ const ExamplePage = () => (
     <Section id="project-details" eyebrow="Technical work" title="Accessibility, performance, and SEO">
       <div className="grid-three">
         <div className="pkg-card">
-          <img src="/package-images/speed-lcp.svg" alt="Performance illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="gauge" title="Performance illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Performance</h3>
             <p className="pkg-card__desc">
@@ -199,7 +200,7 @@ const ExamplePage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/a11y-audit.svg" alt="Accessibility illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="shield" title="Accessibility illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Accessibility</h3>
             <p className="pkg-card__desc">
@@ -208,7 +209,7 @@ const ExamplePage = () => (
           </div>
         </div>
         <div className="pkg-card">
-          <img src="/package-images/seo-gbp.svg" alt="Local SEO illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="pin" title="Local SEO illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Local SEO</h3>
             <p className="pkg-card__desc">
@@ -221,7 +222,7 @@ const ExamplePage = () => (
 
     <Section eyebrow="Q&A" title="Common questions about HVAC websites">
       <div className="pkg-card">
-        <img src="/package-images/why-fixed.svg" alt="Why does an HVAC business need service area pages? illustration" className="pkg-card__bg" loading="lazy" />
+        <WorkshopPlate variant="ticket" title="Why does an HVAC business need service area pages? illustration" />
         <div className="pkg-card__body">
           <h3 className="pkg-card__title">Why does an HVAC business need service area pages?</h3>
           <p className="pkg-card__desc">
@@ -231,7 +232,7 @@ const ExamplePage = () => (
       </div>
       <div style={{ marginTop: "1.5rem" }}>
         <div className="pkg-card">
-          <img src="/package-images/why-fixed.svg" alt="What is a financing calculator and why include one? illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="gauge" title="What is a financing calculator and why include one? illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">What is a financing calculator and why include one?</h3>
             <p className="pkg-card__desc">
@@ -242,7 +243,7 @@ const ExamplePage = () => (
       </div>
       <div style={{ marginTop: "1.5rem" }}>
         <div className="pkg-card">
-          <img src="/package-images/why-fixed.svg" alt="Why seasonal promotion pages? illustration" className="pkg-card__bg" loading="lazy" />
+          <WorkshopPlate variant="launch" title="Why seasonal promotion pages? illustration" />
           <div className="pkg-card__body">
             <h3 className="pkg-card__title">Why seasonal promotion pages?</h3>
             <p className="pkg-card__desc">

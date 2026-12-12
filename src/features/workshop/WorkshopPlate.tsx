@@ -5,16 +5,17 @@
 
 import * as React from "react";
 import {
-  INK, ENAMEL, TEAL, METAL, COPPER, PAPER, PAPER_DARK,
+  INK, ENAMEL, TEAL, METAL, METAL_DARK, COPPER, PAPER, PAPER_DARK,
   EMIT, AMBER, INK_SOFT, SCREEN, SIGNAL_RED, sw,
   Tag, Mug, Cable, TerminalProp, RacksProp, BookStack, OpenJournal,
-  PencilCup, FrameProp, ParcelStack, Plant, Antenna, Envelope,
+  PencilCup, FrameProp, ParcelStack, Plant, Antenna, Envelope, Awning,
 } from "./WorkshopBand";
 
 export type WorkshopPlateVariant =
   | "blueprint" | "growth" | "engine" | "toolkit"
   | "ticket" | "checklist" | "gauge" | "agreement"
-  | "refresh" | "hourly" | "shield" | "growthcare" | "signal";
+  | "refresh" | "hourly" | "shield" | "growthcare" | "signal"
+  | "launch" | "pin" | "mobile" | "form" | "archive" | "diner" | "compare" | "studio" | "journal";
 
 type PlateProps = {
   /** Which vignette to render. */
@@ -142,6 +143,64 @@ const TrendBars = ({ x, y }: { x: number; y: number }) => (
     <rect x="20" y="-78" width="26" height="78" rx="3" fill={COPPER} stroke={INK} strokeWidth={sw} />
     <path d="M-56 -58 q40 -22 90 -40" stroke={EMIT} strokeWidth="4" fill="none" strokeLinecap="round" strokeDasharray="1 10" />
     <path d="M30 -98 l14 -6 -2 14" fill={EMIT} />
+  </g>
+);
+
+const ShipParcel = ({ x, y }: { x: number; y: number }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <ParcelStack x={0} y={0} />
+    <path d="M-70 -20 l18 -14 -4 18 4 18 z M-52 -20 h-20" fill={EMIT} stroke={INK} strokeWidth="2" />
+    <path d="M40 -70 q30 -14 44 4" stroke={COPPER} strokeWidth="4" fill="none" strokeLinecap="round" />
+    <path d="M84 -70 l10 -4 -2 12" fill={COPPER} />
+  </g>
+);
+
+const MapPin = ({ x, y }: { x: number; y: number }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <path d="M0 8 q-40 -30 -40 -62 a40 40 0 1 1 80 0 q0 32 -40 62 z" fill={TEAL} stroke={INK} strokeWidth={sw} />
+    <circle cx="0" cy="-54" r="16" fill={PAPER} stroke={INK} strokeWidth="2.5" />
+    <circle cx="0" cy="-54" r="5" fill={COPPER} />
+  </g>
+);
+
+const PhoneFrame = ({ x, y }: { x: number; y: number }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <rect x="-34" y="-80" width="68" height="86" rx="10" fill={ENAMEL} stroke={INK} strokeWidth={sw} />
+    <rect x="-26" y="-68" width="52" height="58" rx="4" fill={SCREEN} stroke={INK} strokeWidth="2" />
+    <rect x="-18" y="-60" width="36" height="5" rx="2" fill={EMIT} />
+    {[0, 1, 2].map(i => (
+      <rect key={i} x="-18" y={-48 + i * 14} width={36 - i * 9} height="6" rx="2" fill={EMIT} opacity=".4" />
+    ))}
+    <rect x="-10" y="-2" width="20" height="4" rx="2" fill={INK} />
+  </g>
+);
+
+const FormSheet = ({ x, y }: { x: number; y: number }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <rect x="-50" y="-70" width="100" height="76" rx="5" fill={PAPER} stroke={INK} strokeWidth={sw} />
+    <rect x="-38" y="-56" width="76" height="12" rx="3" fill="none" stroke={INK} strokeWidth="2" />
+    <rect x="-38" y="-38" width="76" height="12" rx="3" fill="none" stroke={INK} strokeWidth="2" />
+    <rect x="-38" y="-20" width="40" height="12" rx="3" fill={TEAL} stroke={INK} strokeWidth="2" />
+    <path d="M-32 -50 h30 M-32 -32 h44" stroke={EMIT} strokeWidth="2.5" />
+    <path d="M-28 -14 h20" stroke={PAPER} strokeWidth="2.5" />
+  </g>
+);
+
+const ArchiveBox = ({ x, y }: { x: number; y: number }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <rect x="-56" y="-38" width="112" height="38" rx="4" fill={PAPER_DARK} stroke={INK} strokeWidth={sw} />
+    <rect x="-60" y="-50" width="120" height="14" rx="4" fill={METAL} stroke={INK} strokeWidth={sw} />
+    <rect x="-20" y="-30" width="40" height="12" rx="2" fill={PAPER} stroke={INK} strokeWidth="2" />
+    <path d="M-14 -24 h28" stroke={INK_SOFT} strokeWidth="2" />
+  </g>
+);
+
+const SplitFrames = ({ x, y }: { x: number; y: number }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <FrameProp x={-60} y={0} tint={METAL_DARK} />
+    <FrameProp x={60} y={0} tint={TEAL} />
+    <path d="M-12 -44 v50" stroke={INK} strokeWidth="3" strokeDasharray="5 5" />
+    <path d="M-4 -20 l16 8 -16 8" fill="none" stroke={COPPER} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
   </g>
 );
 
@@ -277,6 +336,94 @@ const plates: Record<WorkshopPlateVariant, { nodes: React.ReactNode; tag?: [numb
       </>
     ),
     tag: [60, ["FOUND", "IT"]],
+  },
+  launch: {
+    nodes: (
+      <>
+        <ShipParcel x={160} y={164} />
+        <Mug x={320} y={140} />
+        <BookStack x={70} y={164} />
+      </>
+    ),
+    tag: [330, ["GO", "LIVE"]],
+  },
+  pin: {
+    nodes: (
+      <>
+        <MapPin x={150} y={120} />
+        <Antenna x={300} y={150} />
+      </>
+    ),
+    tag: [60, ["LOCAL", "IL"]],
+  },
+  mobile: {
+    nodes: (
+      <>
+        <PhoneFrame x={140} y={150} />
+        <RacksProp x={300} y={160} s={0.6} />
+      </>
+    ),
+    tag: [320, ["THUMB", "OK"]],
+  },
+  form: {
+    nodes: (
+      <>
+        <FormSheet x={130} y={110} />
+        <Envelope x={290} y={140} />
+        <PencilCup x={350} y={160} />
+      </>
+    ),
+    tag: [60, ["2-DAY", "REPLY"]],
+  },
+  archive: {
+    nodes: (
+      <>
+        <ArchiveBox x={140} y={150} />
+        <RacksProp x={300} y={160} s={0.6} />
+        <BookStack x={60} y={164} />
+      </>
+    ),
+    tag: [330, ["SAFE", "COPY"]],
+  },
+  diner: {
+    nodes: (
+      <>
+        <Awning x={150} y={100} />
+        <Mug x={120} y={140} />
+        <ParcelStack x={250} y={164} />
+        <Plant x={330} y={150} />
+      </>
+    ),
+    tag: [60, ["OPEN", "6AM"]],
+  },
+  compare: {
+    nodes: (
+      <>
+        <SplitFrames x={190} y={140} />
+        <Mug x={340} y={140} />
+      </>
+    ),
+    tag: [60, ["A", "B"]],
+  },
+  studio: {
+    nodes: (
+      <>
+        <FrameProp x={110} y={140} tint={TEAL} />
+        <PencilCup x={220} y={160} />
+        <BlueprintSheet x={320} y={110} />
+      </>
+    ),
+    tag: [60, ["MADE", "HERE"]],
+  },
+  journal: {
+    nodes: (
+      <>
+        <OpenJournal x={150} y={150} />
+        <Mug x={280} y={140} />
+        <PencilCup x={340} y={160} />
+      </>
+    ),
+    tag: [60, ["FIELD", "NOTES"]],
   },
 };
 
