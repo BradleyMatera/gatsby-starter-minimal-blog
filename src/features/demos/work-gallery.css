@@ -1,7 +1,6 @@
 .work-showcase .section-shell, .work-case-study .section-shell { padding-block: clamp(2.5rem, 5vw, 5rem); }
 .work-showcase .section-title, .work-case-study .section-title { letter-spacing: -0.035em; line-height: 1.15; text-wrap: balance; }
 .work-showcase .section-shell:first-of-type .section-title, .work-case-study .section-shell:first-of-type .section-title { font-size: clamp(2.3rem, 4.5vw, 4.25rem); }
-.work-showcase .pkg-card__bg, .work-case-study .pkg-card__bg { display: none; }
 .work-showcase .pkg-card, .work-case-study .pkg-card { background: transparent; border-radius: 4px; box-shadow: none; color: inherit; }
 .work-showcase .section-shell:first-of-type .pkg-card { border: 0; border-top: 2px solid currentColor; }
 .work-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 2rem; }

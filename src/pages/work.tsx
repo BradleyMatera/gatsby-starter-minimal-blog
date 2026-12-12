@@ -15,16 +15,16 @@ const pageDescription =
   "Website examples and demos by Bradley Matera. Live demo sites for restaurants, landscaping, HVAC, auto repair, real estate, and salons, plus project write-ups.";
 
 const demoCards = [
-  { title: "Restaurant", desc: "Menu, reservations, gallery, and location.", href: "/demos/restaurant/", img: "/package-images/work-restaurant.svg" },
-  { title: "Landscaping", desc: "Service packages, project gallery, free quote form.", href: "/demos/landscaping/", img: "/package-images/work-landscaping.svg" },
-  { title: "HVAC", desc: "Financing calculator, service areas, booking form.", href: "/demos/hvac/", img: "/package-images/work-hvac.svg" },
-  { title: "Auto Repair", desc: "VIN lookup, service menu, reviews, appointments.", href: "/demos/auto-repair/", img: "/package-images/city-demo-auto.svg" },
-  { title: "Real Estate", desc: "Property listings, agent profiles, search filters.", href: "/demos/real-estate/", img: "/package-images/city-demo-realestate.svg" },
-  { title: "Manufacturing", desc: "Capabilities, material specifications and a sample RFQ.", href: "/demos/manufacturing/", img: "" },
-  { title: "Agriculture", desc: "Sample inventory, equipment finance and service requests.", href: "/demos/agriculture/", img: "" },
-  { title: "Law firm", desc: "Practice information and a sample consultation interface.", href: "/demos/law-firm/", img: "" },
-  { title: "Dental", desc: "Patient information and an illustrative appointment journey.", href: "/demos/dental/", img: "" },
-  { title: "Salon", desc: "Service menu, stylist bios, gallery, online booking.", href: "/demos/beauty-salon/", img: "/package-images/city-demo-salon.svg" },
+  { title: "Restaurant", desc: "Menu, reservations, gallery, and location.", href: "/demos/restaurant/" },
+  { title: "Landscaping", desc: "Service packages, project gallery, free quote form.", href: "/demos/landscaping/" },
+  { title: "HVAC", desc: "Financing calculator, service areas, booking form.", href: "/demos/hvac/" },
+  { title: "Auto Repair", desc: "VIN lookup, service menu, reviews, appointments.", href: "/demos/auto-repair/" },
+  { title: "Real Estate", desc: "Property listings, agent profiles, search filters.", href: "/demos/real-estate/" },
+  { title: "Manufacturing", desc: "Capabilities, material specifications and a sample RFQ.", href: "/demos/manufacturing/" },
+  { title: "Agriculture", desc: "Sample inventory, equipment finance and service requests.", href: "/demos/agriculture/" },
+  { title: "Law firm", desc: "Practice information and a sample consultation interface.", href: "/demos/law-firm/" },
+  { title: "Dental", desc: "Patient information and an illustrative appointment journey.", href: "/demos/dental/" },
+  { title: "Salon", desc: "Service menu, stylist bios, gallery, online booking.", href: "/demos/beauty-salon/" },
 ];
 
 const WorkPage = () => {

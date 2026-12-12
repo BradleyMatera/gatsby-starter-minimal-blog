@@ -1,7 +1,6 @@
 import * as React from "react";
 import WorkshopPlate from "../../workshop/WorkshopPlate";
 import type { WorkshopPlateVariant } from "../../workshop/WorkshopPlate";
-import type { BrandArtworkVariant } from "../../../site/components/BrandArtwork";
 import { projectMedia } from "../../projects/projectMedia";
 import { getArticleCover } from "../article-covers";
 
@@ -28,37 +27,33 @@ const cityImages: Record<string, TopicImage> = {
   "/website-design-monroe-wisconsin": { src: "/city-images/monroe-wi.jpg", alt: "Monroe, Wisconsin" },
 };
 
-export const topicImage = (slug: string, context: string): TopicImage | undefined => {
+export const topicImage = (slug: string, _context: string): TopicImage | undefined => {
   const path = `/${slug.replace(/^\/+|\/+$/g, "")}`;
   const project = projectMedia[articleProjects[path]];
   if (project?.src) return { src: project.src, alt: project.alt };
   if (cityImages[path]) return cityImages[path];
-  if (/\b(career|combat medic|job search|job hunting)\b/i.test(context)) {
-    return { src: "/career-timeline.webp", alt: "Illustrated career path connecting medical service, cloud work, education and engineering" };
-  }
   return undefined;
 };
 
-export const topicArtwork = (context: string, title = ""): BrandArtworkVariant => {
+export const topicPlate = (context: string, title = ""): WorkshopPlateVariant => {
   if (title && title !== context) {
-    const titleArtwork = topicArtwork(title);
-    if (titleArtwork !== "web-design-studio") return titleArtwork;
+    const titlePlate = topicPlate(title);
+    if (titlePlate !== "studio") return titlePlate;
   }
-  if (/\b(security|authentication|cognito|jwt|tokens?|secrets?)\b/i.test(context)) return "editorial-security";
-  if (/\b(ai|gpt|llm|machine learning|artificial intelligence|agents?)\b/i.test(context)) return "editorial-ai";
-  if (/\b(aws|azure|cloud|docker|containers?|containerization|serverless|devops|orchestration|deployment|hosting)\b/i.test(context)) return "editorial-cloud";
-  if (/\b(accessibility|accessible|wcag|ada)\b/i.test(context)) return "accessible-interface";
-  if (/\b(performance|core web vitals|speed|loading)\b/i.test(context)) return "performance-engine";
-  if (/\b(redesign|migrate|migration|teardown|renovation)\b/i.test(context)) return "site-renovation";
-  if (/\b(repair|debugging|stuck|haunted|hostage|troubleshooting)\b/i.test(context)) return "website-repair";
-  if (/\b(maintenance|monitoring|backups?)\b/i.test(context)) return "care-monitoring";
-  if (/\b(pricing|costs?|budget|freelancer|agency)\b/i.test(context)) return "pricing-toolkit";
-  if (/\b(seo|local citations|google business|direction requests|service.area|landing pages|rankings)\b/i.test(context)) return "local-discovery";
-  if (/\b(open.source|contributions?|pull requests?|code review)\b/i.test(context)) return "engineering-craft";
-  if (/\b(school|university|certifications?|learning|learn by doing)\b/i.test(context)) return "about-workshop";
-  if (/\b(process|planning|case studies|checklist|schedule)\b/i.test(context)) return "process-blueprint";
-  if (/\b(zig|webgpu|testing|parser|code|coding|javascript|typescript|systems?|api|react|software|stack|github|projects?)\b/i.test(context)) return "editorial-development";
-  return "web-design-studio";
+  if (/\b(security|authentication|cognito|jwt|tokens?|secrets?)\b/i.test(context)) return "shield";
+  if (/\b(ai|gpt|llm|machine learning|artificial intelligence|agents?)\b/i.test(context)) return "signal";
+  if (/\b(aws|azure|cloud|docker|containers?|containerization|serverless|devops|orchestration|deployment|hosting)\b/i.test(context)) return "engine";
+  if (/\b(accessibility|accessible|wcag|ada)\b/i.test(context)) return "shield";
+  if (/\b(performance|core web vitals|speed|loading)\b/i.test(context)) return "gauge";
+  if (/\b(redesign|migrate|migration|teardown|renovation|repair|debugging|stuck|haunted|hostage|troubleshooting)\b/i.test(context)) return "refresh";
+  if (/\b(maintenance|monitoring|backups?)\b/i.test(context)) return "growthcare";
+  if (/\b(pricing|costs?|budget|freelancer|agency)\b/i.test(context)) return "toolkit";
+  if (/\b(seo|local citations|google business|direction requests|service.area|landing pages|rankings)\b/i.test(context)) return "pin";
+  if (/\b(open.source|contributions?|pull requests?|code review)\b/i.test(context)) return "studio";
+  if (/\b(school|university|certifications?|learning|learn by doing)\b/i.test(context)) return "journal";
+  if (/\b(process|planning|case studies|checklist|schedule)\b/i.test(context)) return "blueprint";
+  if (/\b(zig|webgpu|testing|parser|code|coding|javascript|typescript|systems?|api|react|software|stack|github|projects?)\b/i.test(context)) return "engine";
+  return "studio";
 };
 
 type TopicArtworkProps = {
@@ -88,14 +83,7 @@ const TopicArtwork = ({ context, title = "", slug = "", image, imageAlt = "", ea
       </picture>
     );
   }
-  const plateByArtwork: Partial<Record<BrandArtworkVariant, WorkshopPlateVariant>> = {
-    "editorial-security": "shield", "editorial-ai": "signal", "editorial-cloud": "engine",
-    "editorial-development": "engine", "accessible-interface": "shield", "performance-engine": "gauge",
-    "site-renovation": "refresh", "website-repair": "refresh", "care-monitoring": "growthcare",
-    "pricing-toolkit": "toolkit", "local-discovery": "pin", "engineering-craft": "studio",
-    "about-workshop": "journal", "process-blueprint": "blueprint", "web-design-studio": "studio",
-  };
-  return <WorkshopPlate variant={plateByArtwork[topicArtwork(context, title)] ?? "studio"} title={title || context} />;
+  return <WorkshopPlate variant={topicPlate(context, title)} title={title || context} />;
 };
 
 export default TopicArtwork;

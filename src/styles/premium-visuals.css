@@ -15,7 +15,6 @@
 .matera-site .business-page .service-visual { margin-block: 24px; }
 .matera-site .business-page .feature-list li { margin-bottom: 8px; }
 .matera-site .business-page .pkg-card__body { padding: 24px; }
-.matera-site .business-page .pkg-card__bg, .matera-site .contact-page .pkg-card__bg { display: block; width: 100%; height: 170px; object-fit: contain; background: #0d1117; margin: 0; border-radius: 0; }
 .matera-site .pricing-page .pricing-packages { gap: 20px; }
 .matera-site .pricing-page .pricing-package-art { height: 150px; border-radius: 0; }
 .matera-site .pricing-page .pricing-packages .pkg-card { overflow: hidden; border: 1px solid var(--color-border-strong); }
@@ -30,19 +29,7 @@
 .matera-site .pricing-page #section-explore-more .grid-two { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .matera-site .pricing-page #section-explore-more .feature-card__title { font-size: 1.15rem; margin-bottom: 12px; }
 .matera-site .pricing-page #section-explore-more .surface-card { padding: 20px; }
-.matera-site .hero-ba { margin: 28px 0 24px; padding: 28px; border: 1px solid var(--color-border); border-radius: 22px; background: var(--color-surface); overflow: hidden; }
-.matera-site .hero-ba__inner { gap: 28px; }
-.matera-site .hero-ba__title { font-size: clamp(2.3rem, 4.1vw, 4rem); max-width: 15ch; margin-block: 16px 20px; }
-.matera-site .hero-ba__visual { padding: 28px 20px 20px; background: #101a2b url('/images/brand/digital-architecture.webp') center / cover; border-radius: 16px; }
-.matera-site .hero-ba__below { background: #101a2b; color: #fff; padding: 12px; border-radius: 10px; margin-top: 16px; }
-:root[data-theme] .matera-site .hero-ba__below :is(.hero-ba__tabs-label,.hero-ba__demo-link) { color: #fff; }
 .matera-site .home-trust-strip { margin: 24px 0 36px; padding: 20px 24px; border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-surface-alt); }
-.matera-site .u-home-hero > .home-snap > .section-shell { margin-block: 40px; }
-.matera-site .u-home-hero .feature-card { overflow: hidden; padding: 0 24px 24px; }
-.matera-site .u-home-hero .feature-card::before { content: ''; display: block; height: 150px; margin: 0 -24px 24px; background: url('/images/brand/web-design-studio-720.webp') center / cover; }
-.matera-site .u-home-hero .feature-card:nth-child(2)::before { background-image: url('/images/brand/local-discovery-720.webp'); }
-.matera-site .u-home-hero .feature-card:nth-child(3)::before { background-image: url('/images/brand/website-repair-720.webp'); }
-.matera-site .u-home-hero .feature-card__icon { margin-bottom: 12px; }
 .matera-site .home-demo-card { border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-surface); overflow: hidden; }
 .matera-site .home-demo-card__preview { border-radius: 0; }
 .matera-site .home-demo-card__body { padding: 24px; }
@@ -96,9 +83,6 @@
  .matera-site .section-shell__header--visual { grid-template-columns: 1fr; }
  .section-shell__visual .brand-artwork { min-height: 0; height: 230px; }
  .matera-site .business-page .section-shell + .section-shell { padding: 20px; }
- .matera-site .hero-ba { padding: 20px; margin-top: 20px; }
- .matera-site .hero-ba__visual { padding: 16px 12px 12px; }
- .matera-site .hero-ba__title { font-size: clamp(2.15rem, 8vw, 3.2rem); }
  .matera-site .home-trust-strip { padding: 20px; }
  .pricing-explainer-grid, .matera-site .pricing-page #section-explore-more .grid-two { grid-template-columns: 1fr; }
  .matera-site .pricing-page #section-what-s-not-included .section-content { background: none; }
