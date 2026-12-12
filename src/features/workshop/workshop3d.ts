@@ -215,12 +215,19 @@ export function createWorkshopScene(THREE: T): WorkshopScene {
 
   const add = (mesh: THREE_NS.Mesh, parent: THREE_NS.Object3D = group, outlineScale = 0) => {
     parent.add(mesh);
-    if (outlineScale > 0) parent.add(inkOutline(THREE, mesh, outlineScale));
+    if (outlineScale > 0) {
+      // Inverted-hull ink on a nearly-flat slab blacks its whole silhouette —
+      // the outline rim balloons far beyond the surface. Only outline volumes.
+      mesh.geometry.computeBoundingBox();
+      const bb = mesh.geometry.boundingBox!;
+      const thin = Math.min(bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z) < 0.15;
+      if (!thin) parent.add(inkOutline(THREE, mesh, outlineScale));
+    }
     return mesh;
   };
 
   /* desk slab */
-  const desk = add(new THREE.Mesh(track(roundedBox(THREE, 4.6, 0.22, 2.6, 0.06)), matDesk), group, 1.012);
+  const desk = add(new THREE.Mesh(track(roundedBox(THREE, 4.6, 0.22, 2.6, 0.06)), matDesk), group);
   desk.position.set(0, -1.05, 0);
 
   /* --- retro terminal ------------------------------------------------ */
@@ -333,10 +340,10 @@ export function createWorkshopScene(THREE: T): WorkshopScene {
   /* --- backdrop wall (depth separation, dark sage panel) --------------- */
   const wallTex = track(paintedTexture(THREE, "#22302b", "#2e4038", "#17211d", 256, 800, 1.1));
   const wall = add(new THREE.Mesh(
-    track(roundedBox(THREE, 5.4, 3.4, 0.16, 0.05)),
+    track(roundedBox(THREE, 5.6, 4.4, 0.16, 0.05)),
     track(new THREE.MeshToonMaterial({ map: wallTex, gradientMap: rampSoft })),
   ), group);
-  wall.position.set(0, 0.55, -1.45);
+  wall.position.set(0, 0.1, -1.45);
 
   /* --- reference books + rolled blueprints ----------------------------- */
   const bookColors = [matCopper, matMetal, matPaper];

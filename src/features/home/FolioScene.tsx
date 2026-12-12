@@ -32,6 +32,7 @@ export default function FolioScene() {
       const renderer = new THREE.WebGLRenderer({ antialias: true });
       renderer.setSize(width, height);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      mount.querySelector("img")?.remove();
       mount.appendChild(renderer.domElement);
 
       const workshop = createWorkshopScene(THREE);
@@ -84,7 +85,7 @@ export default function FolioScene() {
         renderer.dispose();
         if (mount.contains(renderer.domElement)) mount.removeChild(renderer.domElement);
       };
-    }).catch(() => {});
+    }).catch(() => { /* keep the still plate as the no-WebGL fallback */ });
 
     return () => {
       disposed = true;
@@ -93,5 +94,9 @@ export default function FolioScene() {
     };
   }, []);
 
-  return <div ref={mountRef} className="folio-3d" aria-hidden="true" />;
+  return (
+    <div ref={mountRef} className="folio-3d" aria-hidden="true">
+      <img src="/art/workbench-still.webp" alt="" width="746" height="510" loading="lazy" decoding="async" />
+    </div>
+  );
 }

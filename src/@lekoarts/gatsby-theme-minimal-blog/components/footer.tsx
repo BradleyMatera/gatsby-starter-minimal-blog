@@ -3,7 +3,8 @@ import { Link } from "gatsby";
 import useSiteMetadata from "../hooks/use-site-metadata";
 import useMinimalBlogConfig from "../hooks/use-minimal-blog-config";
 import replaceSlashes from "../utils/replaceSlashes";
-import { BrandLogo, StyleLabToggle, ThemeToggle } from "../../../site/components";
+import { StyleLabToggle, ThemeToggle } from "../../../site/components";
+import Wordmark from "../../../features/workshop/Wordmark";
 import {
   SELLER_IDENTITY_LINE,
   SELLER_DISCLOSURE_SHORT,
@@ -21,7 +22,7 @@ const Footer = () => {
         <div className="footer__brand">
           <div>
             <Link to="/" className="footer__logo-link" aria-label="Matera Digital — Home">
-              <BrandLogo variant="full" alt="Matera Digital" className="footer__logo" />
+              <Wordmark className="footer__logo workshop-wordmark--footer" />
             </Link>
             {siteHeadline ? <p className="footer__description">{siteHeadline}</p> : null}
             <p className="footer__description">

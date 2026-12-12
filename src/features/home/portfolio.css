@@ -80,3 +80,4 @@
   .folio-entry [aria-hidden] { display: none; }
 }
 .folio .folio-mark { vertical-align: -7px; margin-right: 0.6rem; }
+.folio-3d img { width: 100%; height: auto; display: block; border-radius: inherit; }

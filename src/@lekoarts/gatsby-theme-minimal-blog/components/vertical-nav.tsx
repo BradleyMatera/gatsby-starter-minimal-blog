@@ -1,7 +1,7 @@
 import * as React from "react";
 import { Link } from "gatsby";
 import { BrandLogo, ThemeToggle } from "../../../site/components";
-import { MenuIcon, CloseIcon, ArrowRightIcon } from "../../../site/icons";
+import { WMenuIcon as MenuIcon, WCloseIcon as CloseIcon, WArrowRightIcon as ArrowRightIcon } from "../../../features/workshop/icons";
 
 type NavItem = { title: string; slug: string };
 type VerticalNavProps = { nav: NavItem[] };

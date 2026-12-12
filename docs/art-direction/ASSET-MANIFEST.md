@@ -14,8 +14,8 @@
 | marks-tier2 | src/features/workshop/marks.tsx | inline SVG | authored in-repo | repo | homepage section labels | Illustrated category symbols: terminal, cloud-stack, journal, badge, switchboard, drafting, gauge | shipped |
 | band-routes | src/features/workshop/WorkshopBand.tsx | inline SVG | authored in-repo | repo | /projects, /blog, /demos, /work, /for-business, /404 | Illustrated shelf scenes per route (6 variants), swaying tags | shipped |
 | editorial-type | src/styles/workshop.css §Editorial | CSS | authored in-repo | repo | blog posts | Drop cap, marginalia blockquotes, mono meta, framed plates | shipped |
-| pre-render-stills | (pending) scripts/render-workshop.mjs → static/art/ | WebP | headless render of workshop3d | repo | hero/backplates | Pre-rendered painterly stills from same scene | planned |
-| wordmark | (pending) src/features/workshop/Wordmark.tsx | inline SVG | hand-drawn lettering | repo | header/footer | Custom "Bradley Matera" lettering | planned |
-| icons-tier1 | (pending) src/features/workshop/icons/ | inline SVG | hand-authored 24px grid | repo | UI controls | Ink-style micro icons | planned |
+| pre-render-stills | static/art/workbench-still.{png,webp} | PNG/WebP 746×510 | headless Playwright capture of live workshop3d canvas | repo | homepage `.folio-topo` poster/fallback | Pre-rendered still of the diorama for no-WebGL/reduced-data fallback | shipped |
+| wordmark | src/features/workshop/Wordmark.tsx | inline SVG | hand-drawn lettering (Fraunces + ink flourish) | repo | footer | Custom "Bradley Matera" lettering | shipped |
+| icons-tier1 | src/features/workshop/icons.tsx | inline SVG | hand-authored 24px grid | repo | nav toggle, blog search | Ink-style micro icons: menu, close, arrow, search | shipped |
 
 Legend: "reference only" = never shipped to production bundle.

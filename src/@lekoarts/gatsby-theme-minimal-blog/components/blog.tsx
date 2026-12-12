@@ -7,7 +7,7 @@ import useMinimalBlogConfig from "../hooks/use-minimal-blog-config";
 import replaceSlashes from "../utils/replaceSlashes";
 import Seo from "./seo";
 import { Section } from "../../../ui";
-import { SearchIcon, TagIcon, ChevronLeftIcon, ChevronRightIcon } from "../../../site/icons";
+import { WSearchIcon as SearchIcon, WTagIcon as TagIcon, WChevronLeftIcon as ChevronLeftIcon, WChevronRightIcon as ChevronRightIcon } from "../../../features/workshop/icons";
 import WorkshopBand from "../../../features/workshop/WorkshopBand";
 
 import { useUrlState } from "../../../features/blog/useUrlState";
